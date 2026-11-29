@@ -215,9 +215,7 @@ final class DownloadService {
     // MARK: - Notification
     
     private func requestNotificationAuthorization() {
-        if !ProcessInfo.processInfo.arguments.contains("ui-test") {
-            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
-        }
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
     }
 }
 

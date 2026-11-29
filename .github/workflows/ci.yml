@@ -110,7 +110,7 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: test-zim
-          key: ${{ hashFiles('*.zim') }}
+          key: ${{ hashFiles('alpine.zim') }}
 
       - name: Download test ZIM file
         id: download-test-zim

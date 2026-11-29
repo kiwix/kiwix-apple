@@ -30,33 +30,20 @@ import XCTest
         // show sidebar
         app.navigationBars.buttons.firstMatch.tap()
         
-        // select categories (might not be selected)
-        app.buttons["Explore"].tap()
+        // import the test ZIM file
+        app.buttons["Library"].tap()
+        app.buttons["Open..."].tap()
         
-        let searchField = app.navigationBars.searchFields.firstMatch
-        _ = searchField.waitForExistence(timeout: 60)
-        searchField.tap()
-        searchField.typeText("Alpine")
+        let documentsApp = XCUIApplication(bundleIdentifier: "com.apple.DocumentsApp")
+        documentsApp.collectionViews["Browse View"].firstMatch.cells["On My iPad"].firstMatch.tap()
+        documentsApp.cells["alpine.zim, zim"].tap()
         
-        let zimMini = app.buttons["Alpine Linux Wiki"].firstMatch
-        Wait.inApp(app, forElement: zimMini, timeout: 120)
-        zimMini.tap()
-        
-        let downloadButton = app.buttons["Download"].firstMatch
-        Wait.inApp(app, forElement: downloadButton, timeout: 120)
-
-        downloadButton.tap()
-        usleep(500_000)
-        usleep(500_000)
-        let openMainPageButton = app.buttons["Open Main Page"]
-        Wait.inApp(app, forElement: openMainPageButton, timeout: 1200)
-        openMainPageButton.tap()
-
         app.webViews.firstMatch.tap()
         
         switchToAnotherPage(app)
         
         // open another tab as well
+        let openMainPageButton = app.buttons["Open Main Page"]
         app.buttons["opened"].tap()
         app.buttons["Open: Alpine Linux Wiki"].tap()
         Wait.inApp(app, forElement: openMainPageButton)

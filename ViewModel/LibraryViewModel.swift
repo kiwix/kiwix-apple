@@ -83,6 +83,9 @@ final class LibraryViewModel: ObservableObject {
     }
 
     func start(isUserInitiated: Bool) async {
+        guard !ProcessInfo.processInfo.arguments.contains("ui-test") else {
+            return
+        }
         guard process.state != .inProgress else { return }
         do {
             // decide if refresh should proceed
