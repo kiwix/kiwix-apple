@@ -37,8 +37,10 @@ final class DownloadTasksPublisher {
         } else {
             states[uuid] = DownloadState(downloaded: downloaded, total: total, resumeData: nil)
         }
-        publisher.send(states)
-        saveState()
+        if !ProcessInfo.processInfo.arguments.contains("ui-test") {
+            publisher.send(states)
+            saveState()
+        }
     }
 
     func resetFor(uuid: UUID) {

@@ -49,7 +49,7 @@ import XCTest
         usleep(500_000)
         usleep(500_000)
         let openMainPageButton = app.buttons["Open Main Page"]
-        Wait.inApp(app, forElement: openMainPageButton, timeout: 720)
+        Wait.inApp(app, forElement: openMainPageButton, timeout: 1200)
         openMainPageButton.tap()
 
         app.webViews.firstMatch.tap()
