@@ -91,7 +91,7 @@ jobs:
       - name: Run UI Tests on iPhone
         if: matrix.platform == 'iOS'
         env:
-          DEVICE_ID: ${{ steps.iphone-id.uuid }}
+          DEVICE_ID: ${{ steps.iphone-id.outputs.uuid }}
         run: |
             xcrun simctl boot ${{ env.DEVICE_ID }}
             xcrun simctl uninstall ${{ env.DEVICE_ID }} self.Kiwix
@@ -104,6 +104,24 @@ jobs:
           name: Kiwix-UITests-IPhone-${{ github.run_number }}.xcresult
           path: Kiwix-UITests-IPhone.xcresult
 
+      - name: Cache test ZIM file
+        id: cache-test-zim-file
+        if: matrix.platform == 'iOS'
+        uses: actions/cache@v6.1.0
+        with:
+          path: test-zim
+          key: ${{ hashFiles('*.zim') }}
+
+      - name: Download test ZIM file
+        id: download-test-zim
+        if: ${{ matrix.platform == 'iOS' && steps.cache-test-zim-file.outputs.cache-hit != 'true' }}
+        env:
+          DEVICE_ID: ${{ steps.ipad-id.outputs.uuid }}
+        run: |
+          mkdir test-zim
+          cd test-zim
+          curl -L -o alpine.zim https://lb.download.kiwix.org/zim/other/alpinelinux_en_all_maxi_2026-10.zim
+
       - name: Get iPad Device ID
         if: matrix.platform == 'iOS'
         id: ipad-id
@@ -112,18 +130,22 @@ jobs:
           DEVICE_NAME: "iPad (A16)"
           DEVICE_OS: "27.0"
 
-      - name: Run UI Tests on iPad
+      - name: Prepare iPad simulator with test ZIM file
         if: matrix.platform == 'iOS'
         env:
           DEVICE_ID: ${{ steps.ipad-id.uuid }}
         run: |
             xcrun simctl boot ${{ env.DEVICE_ID }}
             xcrun simctl bootstatus ${{ env.DEVICE_ID }} -b
-            echo "Waiting for Simulator services..."
-            sleep 30
             xcrun simctl uninstall ${{ env.DEVICE_ID }} self.Kiwix
-            echo "Waiting for Simulator services..."
-            sleep 30
+            FILES_PATH=$(xcrun simctl listapps $DEVICE_ID | grep LocalStorage | awk -F'"' '{print $4}' | sed -e "s/^file:\/\///")
+            cp test-zim/alpine.zim $FILES_PATH/File\ Provider\ Storage
+
+      - name: Run UI Tests on iPad
+        if: matrix.platform == 'iOS'
+        env:
+          DEVICE_ID: ${{ steps.ipad-id.uuid }}
+        run: |
             xcodebuild test -scheme UITests_iPad -destination "platform=iOS Simulator,id=${{ env.DEVICE_ID }}" -resultBundlePath Kiwix-UITests-IPad.xcresult -retry-tests-on-failure
 
       - name: Upload UI Tests xcresult file
