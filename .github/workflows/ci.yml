@@ -82,17 +82,16 @@ jobs:
 
       - name: Get iPhone Device ID
         if: matrix.platform == 'iOS'
-        env:
+        id: iphone-id
+        uses: ./.github/actions/find-simulator
+        with:
           DEVICE_NAME: "iPhone 17 "
           DEVICE_OS: "27.0"
-        run: |
-          xcrun simctl list devices available '${{ env.DEVICE_OS }}'
-          echo "IPHONE_DEVICE_ID=`xcrun simctl list devices available '${{ env.DEVICE_OS }}' | grep '${{ env.DEVICE_NAME }}' | sort -r | head -1 | awk -F'[()]' '{print $2}'`" >> $GITHUB_ENV
 
       - name: Run UI Tests on iPhone
         if: matrix.platform == 'iOS'
         env:
-          DEVICE_ID: ${{ env.IPHONE_DEVICE_ID }}
+          DEVICE_ID: ${{ steps.iphone-id.uuid }}
         run: |
             xcrun simctl boot ${{ env.DEVICE_ID }}
             xcrun simctl uninstall ${{ env.DEVICE_ID }} self.Kiwix
@@ -107,16 +106,16 @@ jobs:
 
       - name: Get iPad Device ID
         if: matrix.platform == 'iOS'
-        env:
+        id: ipad-id
+        uses: ./.github/actions/find-simulator
+        with:
           DEVICE_NAME: "iPad (A16)"
           DEVICE_OS: "27.0"
-        run: |
-          echo "IPAD_DEVICE_ID=`xcrun simctl list devices available '${{ env.DEVICE_OS }}' | grep '${{ env.DEVICE_NAME }}' | sort -r | head -1 | awk -F'[()]' '{print $4}'`" >> $GITHUB_ENV
 
       - name: Run UI Tests on iPad
         if: matrix.platform == 'iOS'
         env:
-          DEVICE_ID: ${{ env.IPAD_DEVICE_ID }}
+          DEVICE_ID: ${{ steps.ipad-id.uuid }}
         run: |
             xcrun simctl boot ${{ env.DEVICE_ID }}
             xcrun simctl bootstatus ${{ env.DEVICE_ID }} -b
