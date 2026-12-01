@@ -2,16 +2,22 @@
 // Exported from translatewiki.net
 // Author: Akmaie Ajam
 // Author: Bennylin
+// Author: Exploraz
 // Author: Penyuwangi
 
-// Fuzzy
-"library_refresh_error.retrieve.description" = "Ada kesalahan saat mengambil data perpustakaan.";
-// Fuzzy
-"library_refresh_error.parse.description" = "Ada kesalahan saat mengurai data perpustakaan.";
-// Fuzzy
-"library_refresh_error.process.description" = "Ada kesalahan saat mengolah data perpustakaan.";
+"library_refresh_error.retrieve.description" = "Terjadi galat saat mengambil data katalog.";
+"library_refresh_error.parse.description" = "Terjadi galat saat mengurai data katalog.";
+"library_refresh_error.process.description" = "Terjadi galat saat mengolah data katalog.";
 "download_service.complete.title" = "Unduh Selesai";
 "download_service.complete.description" = "%@ berhasil diunduh.";
+"download_service.error.general.title" = "Unduhan gagal diselesaikan.";
+"download_service.error.zimfile.title" = "Tidak dapat mengunduh \"%@\"";
+"download_service.error.footer" = "Unduhan tidak dapat diselesaikan.";
+"download_service.error.option_http_status" = "Kode status HTTP: %@";
+"download_service.error.option_directory" = "Direktori unduhan tidak dapat ditemukan";
+"download_service.error.option_invalid_taskid" = "ID downloadTask tidak valid";
+"download_service.error.option_invalid_response" = "Tanggapan tidak sah";
+"download_service.error.option_unable_to_move_file" = "Tidak dapat memindahkan berkas yang diunduh.";
 "common.dialog.button.open" = "Buka";
 "common.dialog.button.open_in_new_tab" = "Buka di Tab Baru";
 "common.dialog.button.add_bookmark" = "Tambahkan Markah";
@@ -22,11 +28,19 @@
 "common.button.go_forward" = "Maju";
 "common.button.done" = "Selesai";
 "common.button.cancel" = "Batal";
+"common.button.ok" = "Ok";
 "common.button.yes" = "Ya";
 "common.button.no" = "tidak";
 "common.button.print" = "Cetak";
+"common.button.copy" = "Salin";
+"common.button.copied" = "Disalin";
 "common.button.share" = "Bagikan";
+"common.button.share_as_pdf" = "Bagikan sebagai PDF";
 "common.search" = "Cari";
+"common.search.inpage" = "Cari di halaman";
+"common.find_next" = "Cari berikutnya";
+"common.find_previous" = "Cari sebelumnya";
+"common.search.suggestion" = "Mungkin maksud Anda:";
 "common.tab.manager.title" = "Pengelola Tab";
 "common.tab.navigation.title" = "Tab";
 "common.tab.menu.new_tab" = "Tab Baru";
@@ -39,22 +53,15 @@
 "common.export_file.alert.description" = "Apakah Anda ingin mengekspor berkas %@?";
 "common.export_file.alert.button.title" = "Ekspor";
 "outline_button.outline.title" = "Garis besar";
-// Fuzzy
-"outline_button.outline.help" = "Tampilkan garis besar artikel";
+"outline_button.outline.help" = "Tampilkan kerangka halaman";
 "outline_button.outline.empty.message" = "Tidak ada garis besar yang tersedia";
-// Fuzzy
-"bookmark_button.show.help" = "Menampilkan lembar markah buku, artikel saat ini dapat ditambahkan atau dihapus dari markah buku.";
-// Fuzzy
-"article_shortcut.main.button.title" = "Artikel Utama";
-// Fuzzy
-"article_shortcut.main.button.help" = "Tampilkan artikel utama";
-// Fuzzy
-"article_shortcut.random.button.title.mac" = "Artikel Acak";
+"bookmark_button.show.help" = "Menampilkan lembar markah buku, halaman saat ini dapat ditambahkan atau dihapus dari markah buku.";
+"article_shortcut.main.button.title" = "Halaman Utama";
+"article_shortcut.main.button.help" = "Tampilkan halaman utama";
+"article_shortcut.random.button.title.mac" = "Halaman Acak";
 "article_shortcut.random.button.title.ios" = "Halaman Acak";
-// Fuzzy
-"article_shortcut.random.button.help" = "Tampilkan artikel acak";
-// Fuzzy
-"alert_handler.alert.failed.title" = "Tidak dapat memuat artikel yang diminta.";
+"article_shortcut.random.button.help" = "Tampilkan halaman acak";
+"alert_handler.alert.failed.title" = "Tidak dapat memuat halaman yang diminta.";
 "bookmark_context_menu.view.title" = "Lihat";
 "bookmark_context_menu.remove.title" = "Hapus";
 "external_link_handler.alert.title" = "Pranala Luar";
@@ -67,21 +74,43 @@
 "download_task_cell.status.failed" = "Gagal";
 "download_task_cell.status.downloading" = "Mengunduh...";
 "download_task_cell.status.paused" = "Dijeda";
-// Fuzzy
-"flavor_tag.help.max" = "semua kecuali berkas media besar seperti video/audio";
-// Fuzzy
-"flavor_tag.help.no_pic" = "sebagian besar gambar telah dihapus";
-// Fuzzy
-"flavor_tag.help.mini" = "hanya sebagian kecil teks yang tersedia, mungkin bagian pertama";
+"download_task_cell.status.paused.device_offline" = "Dijeda (perangkat sedang di luar jaringan)";
+"download_task_cell.status.paused.waiting_for_wifi" = "Dijeda (menunggu Wi-Fi)";
+"download_again.question.title" = "Anda sudah memiliki berkas ini.";
+"download_again.question.description_part_1" = "Tampaknya %@ sudah diunduh.";
+"download_again.question.description_part_2" = "Apakah Anda masih ingin mengunduh \"%@\"? Berkas yang sudah ada tidak akan dihapus.";
+"flavor_tag.help.max" = "Semua kecuali berkas media besar seperti video/audio";
+"flavor_tag.help.no_pic" = "Sebagian besar gambar telah dihapus";
+"flavor_tag.help.mini" = "Hanya sebagian kecil teks yang tersedia, mungkin bagian pertama";
 "library_refresh_time.last" = "Baru Saja";
 "library_refresh_time.never" = "Tidak pernah";
+"zim_file_cell.page_count" = "%@ halaman";
+"zim_file_cell.media_count" = "%@ media";
 "zim_file_missing_indicator.help" = "Berkas Zim hilang.";
+"explore.categories.section.title" = "Kategori";
+"hotspot.action.start_hotspot.title" = "Mulai Hotspot";
+"hotspot.action.stop_hotspot.title" = "Hentikan Hotspot";
+"hotspot.select_zim_files.message" = "Pilih file ZIM untuk memulai layanan Hotspot Anda.";
+"hotspot.settings.recommended_port_range" = "Port jaringan yang ingin digunakan oleh Hotspot harus di antara %@ dan %@";
+"hotspot.error.port_already_used_by_another_app_title" = "Hotspot tidak dapat dimulai karena port %@ sedang digunakan.";
+"hotspot.error.port_already_used_by_another_app_description" = "Untuk memperbaiki ini, tutup aplikasi yang menggunakannya atau ubah port Kiwix Hotspot di pengaturan.";
+"hotspot.server_full_explanation" = "Untuk menelusuri berkas ZIM ini pada perangkat lain, pastikan semua perangkat berada di jaringan WiFi yang sama atau terhubung ke Hotspot Pribadi Anda.";
+"hotspot.server_active_warning" = "Hotspot tetap aktif hanya saat aplikasi terbuka dan digunakan.";
+"hotspot.server_wifi_only_explanation" = "Untuk menelusuri berkas ZIM ini pada perangkat lain, pastikan semua perangkat berada di jaringan WiFi yang sama.";
 "library.zim_file_details.side_panel.message" = "Pilih berkas ZIM untuk melihat detailnya";
 "library.zim_file_context.main_page.label" = "Halaman Utama";
 "library.zim_file_context.random.label" = "Halaman Acak";
 "library.zim_file_context.copy_url" = "Salin URL";
+"zim_file_opened.overlay.no-zim-files-at-all.message" = "Tidak ada berkas ZIM yang ditemukan.";
+"zim_file_opened.overlay.no-available-zim-files.message" = "Tidak ada berkas ZIM yang tersedia ditemukan.";
+"zim_file_opened.overlay.no-missing-zim-files.message" = "Tidak ada berkas ZIM yang hilang ditemukan.";
 "zim_file_opened.toolbar.open.title" = "Buka...";
 "zim_file_opened.toolbar.open.help" = "Buka berkas ZIM";
+"zim_file_opened.toolbar.filter.show_all" = "Tampilkan semua";
+"zim_file_opened.toolbar.filter.show_only_available" = "Tampilkan hanya yang tersedia";
+"zim_file_opened.toolbar.filter.show_only_missing" = "Tampilkan hanya yang hilang";
+"zim_file_opened.toolbar.sort_by.name" = "Urutkan berdasarkan nama";
+"zim_file_opened.toolbar.sort_by.size" = "Urutkan berdasarkan ukuran";
 "zim_file_catalog.fetching.message" = "Mengambil Katalog ...";
 "zim_file_category.section.empty.message" = "Tidak ada berkas ZIM dalam kategori ini.";
 "zim_file_downloads.overlay.empty.message" = "Tidak ada tugas unduhan";
@@ -89,26 +118,28 @@
 "zim_file.list.description.text" = "Deskripsi";
 "zim_file.list.actions.text" = "Tindakan";
 "zim_file.list.info.text" = "Info";
+"zim_file.list.content.text" = "Isi";
 "zim_file.action.locate.title" = "Lokasikan";
 "zim_file.action.open_main_page.title" = "Buka Halaman Utama";
 "zim_file.action.reveal_in_finder.title" = "Tampilkan di Finder";
 "zim_file.action.toggle_cellular" = "Unduh menggunakan seluler";
 "zim_file.action.unlink.title" = "Hapus tautan";
-// Fuzzy
-"zim_file.action.unlink.message" = "Semua artikel yang dimarkah dan ditautkan ke berkas ZIM ini akan dihapus, namun berkas asli akan tetap ada.";
+"zim_file.action.unlink.message" = "Semua halaman yang dimarkah dan ditautkan ke berkas ZIM ini akan dihapus, namun berkas asli akan tetap ada.";
 "zim_file.action.unlink.multi_title" = "Hapus tautan berkas %@ ZIM";
-// Fuzzy
-"zim_file.action.unlink.multi_message" = "Semua artikel yang dimarkah dan ditautkan ke %@ berkas ZIM tersebut akan dihapus, namun berkas asli akan tetap ada.";
+"zim_file.action.unlink.multi_message" = "Semua halaman yang dimarkah dan ditautkan ke %@ berkas ZIM tersebut akan dihapus, namun berkas asli akan tetap ada.";
 "zim_file.action.unlink.button.title" = "Hapus tautan";
 "zim_file.action.delete.title" = "Hapus";
-// Fuzzy
-"zim_file.action.delete.message" = "Berkas ZIM dan semua artikel yang dimarkah dan ditautkan ke berkas ZIM ini akan dihapus.";
+"zim_file.action.delete.message" = "Berkas ZIM dan semua halaman yang dimarkah dan ditautkan ke berkas ZIM ini akan dihapus.";
 "zim_file.action.delete.button.title" = "Hapus";
 "zim_file.action.download.title" = "Unduh";
 "zim_file.action.download.warning.title" = "Peringatan Ruang Penyimpanan";
 "zim_file.action.download.warning.message" = "Mungkin tidak ada cukup ruang pada perangkat Anda untuk berkas ZIM ini.";
 "zim_file.action.download.warning.message1" = "Kurang dari 1GB ruang akan tersisa setelah berkas ZIM diunduh.";
 "zim_file.action.download.button.anyway" = "Unduh Saja";
+"zim_file.action.integrity_check.title" = "Periksa";
+"zim_file.action.integrity_recheck.title" = "Periksa ulang";
+"zim_file.action.integrity_check.alert.title" = "Ini mungkin memakan waktu beberapa menit. Kiwix tidak akan tersedia sampai pemeriksaan integritas selesai.";
+"zim_file.integrity_check.in_progress" = "Pemeriksaan integritas: \"%@\" ...";
 "zim_file.base_info.attribute.language" = "Bahasa";
 "zim_file.base_info.attribute.category" = "Kategori";
 "zim_file.base_info.attribute.size" = "Ukuran";
@@ -117,6 +148,8 @@
 "zim_file.bool_info.videos" = "Video";
 "zim_file.bool_info.details" = "Rincian";
 "zim_file.bool_info.require_service_workers" = "Membutuhkan Pekerja Layanan";
+"zim_file.bool_info.zim_archive_integrity" = "Integritas arsip ZIM";
+"zim_file.counts.pages_count" = "Jumlah halaman";
 "zim_file.counts.media_count" = "Jumlah Media";
 "zim_file.detail.id.title" = "ID";
 "zim_file.download_task.action.title.cancel" = "Batal";
@@ -128,6 +161,10 @@
 "service_worker_warning.label.description" = "Berkas Zim yang memerlukan pekerja layanan tidak didukung.";
 "multi.zim_files_selected.sidebar_title" = "Dipilih";
 "multi.zim_files_selected.description_count" = "Berkas ZIM";
+"theme_settings.title" = "Tema";
+"theme_settings.option.dark" = "Gelap";
+"theme_settings.option.light" = "Terang";
+"theme_settings.option.system" = "Sistem";
 "reading_settings.zoom.title" = "Pembesaran halaman";
 "reading_settings.zoom.reset.button" = "Atur ulang";
 "reading_settings.external_link.title" = "Pranala Luar";
@@ -173,10 +210,19 @@
 "settings.about.our_website.button" = "Situs Web Kami";
 "settings.about.source.title" = "Sumber";
 "settings.about.button.license" = "Lisensi Publik Umum GNU v3";
+"download_mac_settings.tab.title" = "Unduhan";
+"download_mac_folder.button.change" = "Ubah";
+"download_mac_folder.button.reset" = "Kembalikan seperti semula";
+"download_mac_folder.unknown" = "Tidak diketahui";
+"download_mac_folder.panel.message" = "Pilih folder untuk unduhan ZIM";
+"download_mac_folder.error.title" = "Tidak dapat menggunakan folder ini.";
+"download_mac_folder.error.not_writable" = "Anda tidak memiliki izin untuk menyimpan berkas di sini.";
+"download_mac_folder.error.save_failed" = "Tidak dapat mengatur folder unduhan. Coba lagi.";
 "bookmark.navigation.title" = "Markah";
 "bookmark.overlay.empty.title" = "Tidak Ada Markah";
 "search_result.zimfile.empty.message" = "Tidak ada berkas ZIM yang dibuka";
 "search_result.zimfile.no_result.message" = "Tidak ada hasil";
+"search_result.zimfile.voice_over_count" = "Hasil yang ditemukan: %@";
 "search_result.sidebar.button.remove" = "Hapus";
 "search_result.header.text" = "Pencarian Terbaru";
 "search_result.button.clear" = "Kosongkan";
@@ -194,6 +240,7 @@
 "comments.button.zoom_out" = "Perkecil";
 "app_macos_commands.open_file" = "Buka...";
 "app_macos_commands.new" = "Tab Baru";
+"app_macos_navigation.button.restore_previous_session" = "Pulihkan Sesi Sebelumnya";
 "sidebar_view.navigation.button.close" = "Tutup";
 "enum.category.wikibooks" = "Wikibuku";
 "enum.category.wikinews" = "Wikiberita";
@@ -209,12 +256,16 @@
 "enum.library_language_sorting_model.a-z" = "A-Z";
 "enum.library_language_sorting_model.by_count" = "Berdasarkan Hitungan";
 "enum.libray_tab_item.library" = "Perpustakaan";
+"enum.libray_tab_item.explore" = "Jelajahi";
 "enum.libray_tab_item.downloads" = "Unduhan";
 "enum.navigation_item.reading" = "Membaca";
 "enum.navigation_item.bookmarks" = "Markah";
 "enum.navigation_item.new_tab" = "Tab Baru";
+"enum.navigation_item.library" = "Perpustakaan";
+"enum.navigation_item.explore" = "Jelajahi";
 "enum.navigation_item.downloads" = "Unduhan";
 "enum.navigation_item.settings" = "Pengaturan";
+"enum.navigation_item.hotspot" = "Hotspot";
 "enum.search_result_snippet_mode.disabled" = "Nonaktif";
 "enum.search_result_snippet_mode.matches" = "Cocok Dengan";
 "payment.donate.title" = "Sumbangi";
@@ -224,15 +275,18 @@
 "payment.monthly_support.label" = "Dukungan bulanan untuk Kiwix";
 "payment.summary.title" = "Kiwix";
 "payment.textfield.custom_amount.label" = "Jumlah khusus";
+"payment.continue.button.title" = "Lanjutkan";
 "payment.selection.option.one_time" = "Sekali saja";
 "payment.selection.option.monthly" = "Bulanan";
 "payment.support_fallback_message" = "Maaf, perangkat Anda tidak mendukung Apple Pay.";
-// Fuzzy
-"payment.success.title" = "Terima kasih banyak atas sumbangan Anda.";
-// Fuzzy
-"payment.success.description" = "Kemurahan hati Anda sangat berarti bagi kami.";
+"payment.success.title" = "Terima kasih atas sumbangan Anda.";
+"payment.success.description" = "Dukungan Anda membantu menjaga pengetahuan bebas dan dapat diakses secara luring.";
 "payment.error.title" = "Wah, itu aneh.";
 "payment.error.description" = "Ada masalah dengan pembayaran Anda. Silakan coba lagi.";
+"payment.error_already_subscribed.title" = "Anda sudah memiliki sumbangan bulanan";
+"payment.error_already_subscribed.description" = "Gunakan instruksi di surel yang telah kami kirim sebelumnya untuk memperbaruinya.";
+"payment.donation_reason.title" = "Bantu kami menjaga Kiwix dan berkas ZIM diperbarui.";
+"payment.donation_cell.description" = "Tidak ada iklan, tidak ada pelacak, dibiayai oleh sumbangan";
 "download_service.error.client.backgroundSessionInUseByAnotherProcess" = "Tidak dapat berkomunikasi dengan layanan transfer latar belakang";
 "download_service.error.client.backgroundSessionWasDisconnected" = "Koneksi ke layanan transfer latar belakang hilang";
 "download_service.error.client.cancelled" = "dibatalkan";
@@ -276,3 +330,5 @@
 "download_service.error.client.cannotMoveFile" = "Tidak dapat memindahkan file";
 "download_service.error.client.downloadDecodingFailedMidStream" = "Dekode pengunduhan gagal";
 "download_service.error.client.downloadDecodingFailedToComplete" = "Dekode pengunduhan gagal";
+"geolocation_error.permission_denied" = "Pengguna menolak izin geolokasi.";
+"geolocation_error.position_unavailable" = "Lokasi tidak tersedia.";
