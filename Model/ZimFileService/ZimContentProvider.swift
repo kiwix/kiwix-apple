@@ -26,7 +26,7 @@ struct ZimContentProvider: DataProvider {
         self.url = url
     }
 
-    func data(from start: UInt, to end: UInt) async -> URLContent? {
+    func data(from start: UInt, to end: UInt) async throws -> URLContent? {
         await ZimFileService.shared.getURLContent(url: url, start: start, end: end)
     }
 }
@@ -44,21 +44,43 @@ struct ZimDirectContentProvider: DataProvider {
         self.contentSize = contentSize
     }
 
-    func data(from start: UInt, to end: UInt) async -> URLContent? {
-        return await withCheckedContinuation { continuation in
+    func data(from start: UInt, to end: UInt) async throws -> URLContent? {
+        try await withCheckedThrowingContinuation { continuation in
             Task.detached(priority: .utility) {
-                let handle = FileHandle(forReadingAtPath: directAccess.path)
-                try? handle?.seek(toOffset: UInt64(directAccess.offset + start))
-                let dataLength = Int(min(contentSize - start, end - start + 1))
-                let data = handle?.readData(ofLength: dataLength)
-                try? handle?.close()
-                let urlContent: URLContent?
-                if let data {
-                    urlContent = URLContent(data: data, start: start, end: end)
-                } else {
-                    urlContent = nil
+                do {
+                    guard start < contentSize, start <= end else {
+                        throw DataStreamError.missingChunk(start: start, end: end)
+                    }
+                    guard let handle = FileHandle(forReadingAtPath: directAccess.path) else {
+                        throw DataStreamError.missingChunk(start: start, end: end)
+                    }
+                    defer { try? handle.close() }
+                    let (seekOffset, seekOverflow) = directAccess.offset.addingReportingOverflow(start)
+                    guard !seekOverflow else {
+                        throw DataStreamError.missingChunk(start: start, end: end)
+                    }
+                    try handle.seek(toOffset: UInt64(seekOffset))
+                    let remaining = contentSize - start
+                    let requestedSpan = end - start
+                    let byteCount = remaining - 1 <= requestedSpan ? remaining : requestedSpan + 1
+                    guard let dataLength = Int(exactly: byteCount) else {
+                        throw DataStreamError.missingChunk(start: start, end: end)
+                    }
+                    let readData = try handle.read(upToCount: dataLength)
+                    guard let data = readData, data.count == dataLength else {
+                        throw DataStreamError.truncatedChunk(
+                            start: start,
+                            end: end,
+                            expected: dataLength,
+                            actual: readData?.count ?? 0
+                        )
+                    }
+                    let contentEnd = start + UInt(data.count) - 1
+                    let content: URLContent? = URLContent(data: data, start: start, end: contentEnd)
+                    continuation.resume(returning: content)
+                } catch {
+                    continuation.resume(throwing: error)
                 }
-                continuation.resume(returning: urlContent)
             }
         }
     }
