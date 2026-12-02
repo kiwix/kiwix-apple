@@ -46,6 +46,14 @@ final class DownloadTasksPublisher {
         publisher.send(states)
         saveState()
     }
+    
+    func removeNotMatching(_ uuids: Set<UUID>) {
+        let progressIds = Set(states.keys)
+        let notMatching = progressIds.subtracting(uuids)
+        for uuid in notMatching {
+            resetFor(uuid: uuid)
+        }
+    }
 
     func isEmpty() -> Bool {
         states.isEmpty
