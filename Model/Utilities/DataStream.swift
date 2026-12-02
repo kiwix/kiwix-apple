@@ -15,6 +15,11 @@
 
 import Foundation
 
+enum DataStreamError: Error, Equatable, Sendable {
+    case missingChunk(start: UInt, end: UInt)
+    case truncatedChunk(start: UInt, end: UInt, expected: Int, actual: Int)
+}
+
 /// Returns an async sequence of data in chunks defined by range size
 struct DataStream<Element>: AsyncSequence {
     typealias AsyncIterator = DataStreamIterator<Element>
@@ -48,7 +53,18 @@ struct DataStreamIterator<Element>: AsyncIteratorProtocol {
             return nil
         }
         let range = ranges.removeFirst()
-        return await dataProvider.data(from: range.lowerBound, to: range.upperBound)
+        let chunk: Element?
+        do {
+            chunk = try await dataProvider.data(from: range.lowerBound, to: range.upperBound)
+        } catch {
+            ranges.removeAll()
+            throw error
+        }
+        guard let chunk else {
+            ranges.removeAll()
+            throw DataStreamError.missingChunk(start: range.lowerBound, end: range.upperBound)
+        }
+        return chunk
     }
 }
 
@@ -59,6 +75,6 @@ protocol DataProvider<Element> {
     /// - Parameters:
     ///   - start: range start
     ///   - end: range end
-    /// - Returns: data chunk
-    func data(from start: UInt, to end: UInt) async -> Element?
+    /// - Returns: data chunk, or throws if reading fails
+    func data(from start: UInt, to end: UInt) async throws -> Element?
 }
