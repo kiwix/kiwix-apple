@@ -104,6 +104,21 @@ struct StripeKiwix {
     }
 }
 
+enum Currency {
+    // Amount intended to be collected by this PaymentIntent.
+    // A positive integer representing how much to charge in the smallest currency unit
+    // (e.g., 100 cents to charge $1.00 or 100 to charge ¥100, a zero-decimal currency).
+    // The minimum amount is $0.50 US or equivalent in charge currency.
+    // NOTE: to be updated if we ever start supporting a zero-decimal currency, such as ¥
+    static func inSmallestUnit(_ value: Double) -> Int {
+        assert(value.isFinite)
+        let scaled = (value * 100.0).rounded()
+        assert(scaled >= Double(Int.min))
+        assert(scaled < Double(Int.max))
+        return Int(scaled)
+    }
+}
+
 /// Response structure for GET {endPoint}/config
 /// {"publishable_key":"pk_test_..."}
 private struct PublishableKey: Decodable {
@@ -124,11 +139,7 @@ private struct SelectedPaymentAmount: Encodable {
     let lang: String = Locale.current.language.languageCode?.identifier ?? ""
 
     init(from selectedAmount: SelectedAmount, emailAddress: String, deviceName: String) {
-        // Amount intended to be collected by this PaymentIntent.
-        // A positive integer representing how much to charge in the smallest currency unit
-        // (e.g., 100 cents to charge $1.00 or 100 to charge ¥100, a zero-decimal currency).
-        // The minimum amount is $0.50 US or equivalent in charge currency.
-        amount = Int(selectedAmount.value * 100.0)
+        amount = Currency.inSmallestUnit(selectedAmount.value)
         currency = selectedAmount.currency.rawValue
         origin = deviceName
         email = emailAddress
