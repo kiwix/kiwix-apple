@@ -36,8 +36,9 @@ struct CategoriesGrid: View {
         Group {
             if searchText.isEmpty {
                 CategorySection(title: LocalString.explore_categories_section_title) {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 160, maximum: 320)),
-                                        GridItem(.adaptive(minimum: 160, maximum: 320))]) {
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 9),
+                                        GridItem(.flexible())],
+                              spacing: 8) {
                         ForEach(categories) { category in
                             NavigationLink {
 #if os(macOS)
@@ -150,20 +151,91 @@ struct CategorySection<Content: View>: View {
 
 struct CategoryGridCell: View {
     let category: Category
+    @Environment(\.colorScheme) private var colorScheme
     
     var body: some View {
-        HStack {
+        VStack(alignment: .leading, spacing: 5) {
+            Favicon(category: category, imageAspectRatio: iconAspectRatio)
+                .frame(width: iconSize.width, height: iconSize.height)
+                .frame(width: 30, height: 30)
+                .background(
+                    category.iconBackgroundColor.opacity(colorScheme == .dark ? 0.24 : 0.1),
+                    in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                )
+                .accessibilityHidden(true)
+
             Text(category.name)
-                .padding()
-            Spacer()
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Color.primary)
+                .lineLimit(2)
+                .fixedSize(horizontal: false, vertical: true)
+
+            Spacer(minLength: 0)
         }
-        #if os(iOS)
-        .background(CellBackground.colorFor(isHovering: false),
-                    in: RoundedRectangle(
-                        cornerSize: CGSize(width: 4, height: 4),
-                        style: .continuous
-                    ))
-        #endif
+        .padding(10)
+        .frame(maxWidth: .infinity, minHeight: 73, alignment: .leading)
+        .background(
+            colorScheme == .dark ? Color.secondaryBackground : Color.background,
+            in: RoundedRectangle(cornerRadius: 15, style: .continuous)
+        )
+        .overlay {
+            RoundedRectangle(cornerRadius: 15, style: .continuous)
+                .strokeBorder(Color.primary.opacity(colorScheme == .dark ? 0.1 : 0.06))
+        }
+        .shadow(color: .black.opacity(colorScheme == .dark ? 0.12 : 0.045), radius: 4, y: 2)
+        .contentShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
     }
-    
+
+    private var iconSize: CGSize {
+        let artworkHeight: CGFloat = 24
+        switch category {
+        case .ted:
+            return CGSize(width: artworkHeight * 324 / 119, height: artworkHeight)
+        // Vikidia's visible bounds are 128 × 63 within a 128 × 69 image.
+        case .vikidia:
+            return CGSize(width: artworkHeight * 128 / 63, height: artworkHeight * 69 / 63)
+        default:
+            return CGSize(width: 24, height: 24)
+        }
+    }
+
+    private var iconAspectRatio: CGFloat {
+        switch category {
+        case .ted:
+            return 324 / 119
+        case .vikidia:
+            return 128 / 69
+        default:
+            return 1
+        }
+    }
+}
+
+private extension Category {
+    var iconBackgroundColor: Color {
+        switch self {
+        case .wikipedia, .stackExchange:
+            return .blue
+        case .wikibooks:
+            return .orange
+        case .wikinews:
+            return .indigo
+        case .wikiquote:
+            return .purple
+        case .wikisource:
+            return .brown
+        case .wikiversity:
+            return .teal
+        case .wikivoyage:
+            return .green
+        case .wiktionary:
+            return .cyan
+        case .vikidia:
+            return .yellow
+        case .ted:
+            return .red
+        case .other:
+            return .secondary
+        }
+    }
 }
