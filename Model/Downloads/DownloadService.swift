@@ -69,8 +69,6 @@ final class DownloadService {
                                     total: task.countOfBytesExpectedToReceive)
             }
         }
-        // remove old progresses without a downloadTask:
-        progress.removeNotMatching(inProgressIDs)
     }
     
     // MARK: - Download Actions
@@ -207,20 +205,29 @@ final class DownloadService {
     }
     
     // MARK: - Free space
-    func availableFreeSpace() -> Int64? {
-        let fullFreeSpace = try? FileManager.default
+    func availableFreeSpaceForDownload(fileSize: Int64) async -> SpaceForDownload.State {
+        let totalFreeSpace = try? FileManager.default
             .urls(for: .documentDirectory, in: .userDomainMask)
             .first?.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
             .volumeAvailableCapacityForImportantUsage
-        guard let fullFreeSpace else { return nil }
-        let totalDownloadSize = progress.totalDownloadSize()
+        guard let totalFreeSpace else { return .unknown }
         
-        let freeSpaceDesc = ByteCountFormatter.string(fromByteCount: fullFreeSpace, countStyle: .file)
-        let downloadDesc = ByteCountFormatter.string(fromByteCount: totalDownloadSize, countStyle: .file)
+        let (_, _, downloadTasks) = await session.tasks
+        let zimFileIds: [UUID] = downloadTasks.compactMap { task in
+            guard let desc = task.taskDescription,
+                  let uuid = UUID(uuidString: desc) else {
+                return nil
+            }
+            return uuid
+        }
+        let inProgressDownloads = progress.totalDownloadSize(filterBy: Set(zimFileIds))
         
-        Log.DownloadService.debug("free space: \(freeSpaceDesc) vs: already downloading: \(downloadDesc)")
-
-        return fullFreeSpace - totalDownloadSize
+        let spaceForDownload = SpaceForDownload(
+            totalFree: totalFreeSpace,
+            inProgressDownloads: inProgressDownloads,
+            downloadFile: fileSize
+        )
+        return spaceForDownload.state()
     }
     
     // MARK: - Notification
@@ -229,5 +236,3 @@ final class DownloadService {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
     }
 }
-
-// swiftlint:enable file_length

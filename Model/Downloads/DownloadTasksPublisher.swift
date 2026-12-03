@@ -46,14 +46,6 @@ final class DownloadTasksPublisher {
         publisher.send(states)
         saveState()
     }
-    
-    func removeNotMatching(_ uuids: Set<UUID>) {
-        let progressIds = Set(states.keys)
-        let notMatching = progressIds.subtracting(uuids)
-        for uuid in notMatching {
-            resetFor(uuid: uuid)
-        }
-    }
 
     func isEmpty() -> Bool {
         states.isEmpty
@@ -63,8 +55,12 @@ final class DownloadTasksPublisher {
         states[uuid]?.resumeData
     }
     
-    func totalDownloadSize() -> Int64 {
-        states.reduce(Int64(0)) { partialResult, state in
+    func totalDownloadSize(filterBy zimFileIds: Set<UUID>) -> Int64 {
+        states
+            .filter { dict in
+                zimFileIds.contains(dict.key)
+            }
+            .reduce(Int64(0)) { partialResult, state in
             let download = state.value
             if download.isPaused {
                 return partialResult
