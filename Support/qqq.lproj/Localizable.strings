@@ -135,6 +135,9 @@
 "zim_file.action.download.warning.title" = "Title of the alert popup on low disk space availabe";
 "zim_file.action.download.warning.message" = "Description of the alert popup on low disk space";
 "zim_file.action.download.warning.message1" = "Alternative description of the alert popup on low disk space";
+"zim_file.action.download.warning.free_space" = "Part of the download alert pop up, shows the available disk space on the device";
+"zim_file.action.download.warning.downloads_in_progress" = "Part of the download alert pop up, shows the total size of downloads already in progress";
+"zim_file.action.download.warning.to_be_downloaded" = "Part of the download alert pop up, shows the file size to be downloaded";
 "zim_file.action.download.button.anyway" = "Confirmation button title on the alert popup on low disk space";
 "zim_file.action.integrity_check.title" = "Button title to check the integrity of a ZIM file (using checksum)";
 "zim_file.action.integrity_recheck.title" = "Button title to recheck the integrity of a ZIM file (using checksum)";
