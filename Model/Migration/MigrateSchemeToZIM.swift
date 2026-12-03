@@ -22,17 +22,26 @@ extension Migrations {
     /// - Returns: Migration - general struct
     static func schemeToZIM(using context: NSManagedObjectContext) -> Migration {
         Migration(userDefaultsKey: "migrate_scheme_to_zim") {
-            // bookmarks:
             let bookmarkPredicate = NSPredicate(format: "articleURL BEGINSWITH[cd] %@", "kiwix://")
             let bookmarkRequest = Bookmark.fetchRequest(predicate: bookmarkPredicate)
-            let bookmarks: [Bookmark] = (try? context.fetch(bookmarkRequest)) ?? []
-            for bookmark in bookmarks {
-                bookmark.articleURL = bookmark.articleURL.updatedToZIMSheme()
+            var updatedBookmarks: [Bookmark] = []
+            do {
+                let bookmarks = try context.fetch(bookmarkRequest)
+                for bookmark in bookmarks {
+                    let migratedURL = bookmark.articleURL.updatedToZIMSheme()
+                    if migratedURL != bookmark.articleURL {
+                        bookmark.articleURL = migratedURL
+                        updatedBookmarks.append(bookmark)
+                    }
+                }
+                if context.hasChanges {
+                    try context.save()
+                }
+                return true
+            } catch {
+                updatedBookmarks.forEach { context.refresh($0, mergeChanges: false) }
+                return false
             }
-            if context.hasChanges {
-                try? context.save()
-            }
-            return true
         }
     }
 }
