@@ -22,7 +22,6 @@ enum Migrations {
     @MainActor static func all() -> [Migration] {
         [
             Self.languageCodes(),
-            Self.schemeToZIM(using: Database.shared.viewContext),
             Self.tags(using: Database.shared.viewContext)
         ]
     }
