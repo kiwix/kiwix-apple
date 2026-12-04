@@ -27,18 +27,20 @@ import XCTest
             XCUIDevice.shared.orientation = .landscapeLeft
         }
         
-        // show sidebar
-        app.navigationBars.buttons.firstMatch.tap()
+        if !app.buttons["opened"].exists {
+            // show sidebar if needed
+            app.navigationBars.buttons.firstMatch.tap()
+        }
         
-        // import the test ZIM file
-        app.buttons["Library"].tap()
-        app.buttons["Open..."].tap()
+        let closeAllBtn = app.buttons["close-all-tabs-menu-button"]
+        if closeAllBtn.exists {
+            closeAllBtn.tap()
+            let closeBtn = app.buttons["close-all-tabs-button"]
+            closeBtn.tap()
+        }
         
-        let documentsApp = XCUIApplication(bundleIdentifier: "com.apple.DocumentsApp")
-        documentsApp.collectionViews["Browse View"].firstMatch.cells["On My iPad"].firstMatch.tap()
-        documentsApp.cells["alpine.zim, zim"].tap()
-        
-        app.webViews.firstMatch.tap()
+        // launch Files, and open the test ZIM file
+        openTestZIM()
         
         switchToAnotherPage(app)
         
@@ -48,27 +50,22 @@ import XCTest
         app.buttons["Open: Alpine Linux Wiki"].tap()
         Wait.inApp(app, forElement: openMainPageButton)
         openMainPageButton.tap()
-        usleep(500_000)
-        usleep(500_000)
-        usleep(500_000)
-        // RESTART THE APP
+        // wait for the page to load
+        let installLink = app.links["Installation"].firstMatch
+        Wait.inApp(app, forElement: installLink)
+
+        testAfterRelaunch(app)
+        foregroundViaFinderDeeplink(app)
+        launchViaDeeplink(app)
+    }
+    
+    // MARK: launch variants
+    
+    private func testAfterRelaunch(_ app: XCUIApplication) {
         app.terminate()
         app.activate()
         
-        if !XCUIDevice.shared.orientation.isLandscape {
-            XCUIDevice.shared.orientation = .landscapeLeft
-        }
-        usleep(750_000)
-        testAfterRelaunch(app)
-        testForegroundViaFinderDeeplink(app)
-        testLaunchViaDeeplink(app)
-    }
-    
-    private func testAfterRelaunch(_ app: XCUIApplication) {
-        let zimFileTab = app.collectionViews["Sidebar"].cells.buttons["Main Page"].firstMatch
-        Wait.inApp(app, forElement: zimFileTab)
-        usleep(900_000)
-        XCTAssert(zimFileTab.isSelected)
+        assertMainPageSelected(app)
         switchToAnotherPage(app)
         
         app.buttons["bookmarks"].tap()
@@ -81,59 +78,44 @@ import XCTest
         app.buttons["close_payment_button"].tap()
     }
     
-    private func testForegroundViaFinderDeeplink(_ app: XCUIApplication) {
+    private func foregroundViaFinderDeeplink(_ app: XCUIApplication) {
         XCUIDevice.shared.press(.home)
         XCUIDevice.shared.press(.home)
 
-        let documentsApp = XCUIApplication(bundleIdentifier: "com.apple.DocumentsApp")
-        documentsApp.activate()
-        documentsApp.collectionViews["Browse View"].firstMatch.cells["On My iPad"].firstMatch.tap()
-        documentsApp.cells["Kiwix, Container"].firstMatch.tap()
-        // find the zim file, something like: alpinelinux_en_all_maxi_2026-07.zim
-        let alpineFile = documentsApp.cells.matching(
-            NSPredicate(format: "identifier MATCHES[c] %@",
-                        String(format: ".*\\b%@.*", "alpinelinux"))
-        ).firstMatch
-        
-        alpineFile.tap()
-        usleep(500_000)
-        let zimFileTab = app.collectionViews["Sidebar"].cells.buttons["Main Page"].firstMatch
-        Wait.inApp(app, forElement: zimFileTab)
-        XCTAssert(zimFileTab.isSelected)
+        openTestZIM()
+        assertMainPageSelected(app)
         switchToAnotherPage(app)
     }
     
-    private func testLaunchViaDeeplink(_ app: XCUIApplication) {
-        
+    private func launchViaDeeplink(_ app: XCUIApplication) {
         app.terminate()
         XCUIDevice.shared.press(.home)
-        usleep(50_000)
         
+        openTestZIM()
+        assertMainPageSelected(app)
+        switchToAnotherPage(app)
+    }
+    
+    // MARK: helpers
+    
+    private func openTestZIM() {
         let documentsApp = XCUIApplication(bundleIdentifier: "com.apple.DocumentsApp")
         documentsApp.activate()
-        // find the zim file, something like: alpinelinux_en_all_maxi_2026-07.zim
-        let alpineFile = documentsApp.cells.matching(
-            NSPredicate(format: "identifier MATCHES[c] %@",
-                        String(format: ".*\\b%@.*", "alpinelinux"))
-        ).firstMatch
-        
-        alpineFile.tap()
-        usleep(500_000)
+        documentsApp.collectionViews["Browse View"].firstMatch.cells["On My iPad"].firstMatch.tap()
+        documentsApp.cells["alpine.zim, zim"].tap()
+    }
+    
+    private func assertMainPageSelected(_ app: XCUIApplication) {
         let zimFileTab = app.collectionViews["Sidebar"].cells.buttons["Main Page"].firstMatch
         Wait.inApp(app, forElement: zimFileTab)
-        usleep(500_000)
-        usleep(500_000)
-        usleep(500_000)
         XCTAssert(zimFileTab.isSelected)
-        usleep(50_000)
-        switchToAnotherPage(app)
     }
     
     private func switchToAnotherPage(_ app: XCUIApplication) {
         let installLink = app.links["Installation"].firstMatch
         Wait.inApp(app, forElement: installLink)
         installLink.tap()
-        usleep(500_000)
-        usleep(500_000)
+        // make sure that the Installation page is loaded
+        Wait.inApp(app, forElement: app.links["Requirements"].firstMatch, timeout: 180)
     }
 }

@@ -85,3 +85,6 @@ Brewfile_CI.lock.json
 
 # Generated localization swift file:
 Support/LocalString.swift
+
+# include the iPad UI test ZIM file:
+!test-zim/alpine.zim

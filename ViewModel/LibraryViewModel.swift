@@ -82,8 +82,10 @@ final class LibraryViewModel: ObservableObject {
         }.store(in: &cancellables)
     }
 
+    // swiftlint:disable:next function_body_length
     func start(isUserInitiated: Bool) async {
         guard !ProcessInfo.processInfo.arguments.contains("ui-test") else {
+            process.state = .complete
             return
         }
         guard process.state != .inProgress else { return }
