@@ -1,0 +1,25 @@
+name: Find simulator UUID
+description: Find a single simulator's UUID by name and os version
+
+inputs:
+  DEVICE_NAME:
+    required: true
+  DEVICE_OS:
+    required: true
+outputs:
+  uuid:
+    description: "Found UUID of the simulator"
+    value: ${{steps.find-sim-uuid.outputs.uuid }}
+
+runs:
+  using: composite
+  steps:
+    - name: Find simulator UUID
+      id: find-sim-uuid
+      shell: bash
+      env:
+        DEVICE_NAME: ${{ inputs.DEVICE_NAME }}
+        DEVICE_OS: ${{ inputs.DEVICE_OS }}
+      run: |
+        xcrun simctl list devices available '${{ env.DEVICE_OS }}'
+        echo "uuid=`xcrun simctl list devices available '${{ env.DEVICE_OS }}' | grep '${{ env.DEVICE_NAME }}' | sort -r | head -1 | grep -oE '[0-9A-F]{8}(-[0-9A-F]{4}){3}-[0-9A-F]{12}'`" >> $GITHUB_OUTPUT

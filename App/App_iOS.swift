@@ -40,7 +40,8 @@ struct Kiwix: App {
         }
         UNUserNotificationCenter.current().delegate = appDelegate
         // MARK: - migrations
-        if !ProcessInfo.processInfo.arguments.contains("testing") {
+        let arguments = ProcessInfo.processInfo.arguments
+        if !arguments.contains("testing") && !arguments.contains("ui-test") {
             _ = MigrationService().migrateAll()
         }
     }

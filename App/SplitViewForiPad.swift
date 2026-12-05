@@ -76,9 +76,10 @@ struct SplitViewForiPad: View { // swiftlint:disable:this type_body_length
                         } label: {
                             Label(LocalString.common_tab_menu_close_all, systemImage: "xmark.square.fill")
                         }
+                        .accessibilityIdentifier("close-all-tabs-button")
                     } label: {
                         Label(LocalString.common_tab_menu_close_all, systemImage: "xmark.square")
-                    }
+                    }.accessibilityIdentifier("close-all-tabs-menu-button")
                 }
             }
         } detail: {
