@@ -255,5 +255,5 @@ schemes:
         - script: |
             xcrun simctl uninstall booted self.Kiwix
             FILES_PATH=$(xcrun simctl listapps booted | grep LocalStorage | awk -F'"' '{print $4}' | sed -e "s/^file:\/\///")
-            cp ${PROJECT_DIR}/test-zim/alpine.zim $FILES_PATH/File\ Provider\ Storage
+            cp ${PROJECT_DIR}/test-zim/test.zim $FILES_PATH/File\ Provider\ Storage
           settingsTarget: Kiwix

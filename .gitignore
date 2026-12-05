@@ -88,3 +88,4 @@ Support/LocalString.swift
 
 # include the iPad UI test ZIM file:
 !test-zim/alpine.zim
+!test-zim/test.zim

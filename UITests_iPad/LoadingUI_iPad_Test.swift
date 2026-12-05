@@ -47,11 +47,11 @@ import XCTest
         // open another tab as well
         let openMainPageButton = app.buttons["Open Main Page"]
         app.buttons["opened"].tap()
-        app.buttons["Open: Alpine Linux Wiki"].tap()
+        app.buttons["Open: Kiwix iOS #1835 reproduction"].tap()
         Wait.inApp(app, forElement: openMainPageButton)
         openMainPageButton.tap()
         // wait for the page to load
-        let installLink = app.links["Installation"].firstMatch
+        let installLink = app.links["Test A"].firstMatch
         Wait.inApp(app, forElement: installLink)
 
         testAfterRelaunch(app)
@@ -102,20 +102,20 @@ import XCTest
         let documentsApp = XCUIApplication(bundleIdentifier: "com.apple.DocumentsApp")
         documentsApp.activate()
         documentsApp.collectionViews["Browse View"].firstMatch.cells["On My iPad"].firstMatch.tap()
-        documentsApp.cells["alpine.zim, zim"].tap()
+        documentsApp.cells["test.zim, zim"].tap()
     }
     
     private func assertMainPageSelected(_ app: XCUIApplication) {
-        let zimFileTab = app.collectionViews["Sidebar"].cells.buttons["Main Page"].firstMatch
+        let zimFileTab = app.collectionViews["Sidebar"].cells.buttons["Kiwix iOS issue #1835 reproduction"].firstMatch
         Wait.inApp(app, forElement: zimFileTab)
         XCTAssert(zimFileTab.isSelected)
     }
     
     private func switchToAnotherPage(_ app: XCUIApplication) {
-        let installLink = app.links["Installation"].firstMatch
+        let installLink = app.links["Test A"].firstMatch
         Wait.inApp(app, forElement: installLink)
         installLink.tap()
         // make sure that the Installation page is loaded
-        Wait.inApp(app, forElement: app.links["Requirements"].firstMatch, timeout: 180)
+        Wait.inApp(app, forElement: app.links["« index"].firstMatch)
     }
 }

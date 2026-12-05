@@ -122,7 +122,7 @@ jobs:
           xcrun simctl bootstatus ${{ env.DEVICE_ID }} -b
           FILES_PATH=$(xcrun simctl listapps $DEVICE_ID | grep LocalStorage | awk -F'"' '{print $4}' | sed -e "s/^file:\/\///")
           echo "Found path: $FILES_PATH"
-          cp test-zim/alpine.zim $FILES_PATH/File\ Provider\ Storage
+          cp test-zim/test.zim $FILES_PATH/File\ Provider\ Storage
           ls -la $FILES_PATH/File\ Provider\ Storage
           xcrun simctl terminate $DEVICE_ID com.apple.DocumentsApp 2>/dev/null || true
 
