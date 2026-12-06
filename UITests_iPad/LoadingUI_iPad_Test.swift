@@ -128,9 +128,12 @@ import XCTest
     private func switchToAnotherPage(_ app: XCUIApplication) {
         print(app.wait(for: .runningForeground, timeout: 30))
         print(app.state.rawValue)
+        let webView = app.webViews.firstMatch
+        Wait.inApp(app, forElement: webView)
         let installLink = app.links["Test A"].firstMatch
         Wait.inApp(app, forElement: installLink, timeout: 120)
         installLink.tap()
+        Wait.inApp(app, forElement: webView)
         // make sure that the page is loaded
         Wait.inApp(app, forElement: app.links["« index"].firstMatch, timeout: 180)
     }
