@@ -25,14 +25,16 @@ final class LoadingUI_iPhone_Test: XCTestCase {
         }
         
         let app = XCUIApplication()
+        app.launchArguments = ["ui-test"]
         app.activate()
-        let exploreButton = app.buttons["explore-tab"]
+        let tabBar = app.tabBars.firstMatch
+        let exploreButton = tabBar.buttons["Explore"]
         Wait.inApp(app, forElement: exploreButton)
         XCTAssertTrue(exploreButton.isSelected)
         
-        app.buttons["downloads-tab"].tap()
-        app.buttons["library-tab"].tap()
-        app.buttons["hotspot-tab"].tap()
+        tabBar.buttons["Downloads"].tap()
+        tabBar.buttons["Library"].tap()
+        tabBar.buttons["Hotspot"].tap()
         exploreButton.tap()
         app.buttons["Done"].tap()
         
