@@ -113,18 +113,13 @@ jobs:
           DEVICE_NAME: "iPad mini"
           DEVICE_OS: "27.0"
 
-      - name: Prepare iPad simulator with test ZIM file
+      - name: Prepare iPad simulator
         if: matrix.platform == 'iOS'
         env:
           DEVICE_ID: ${{ steps.ipad-id.outputs.uuid }}
         run: |
           xcrun simctl boot ${{ env.DEVICE_ID }}
           xcrun simctl bootstatus ${{ env.DEVICE_ID }} -b
-          FILES_PATH=$(xcrun simctl listapps $DEVICE_ID | grep LocalStorage | awk -F'"' '{print $4}' | sed -e "s/^file:\/\///")
-          echo "Found path: $FILES_PATH"
-          cp test-zim/test.zim $FILES_PATH/File\ Provider\ Storage
-          ls -la $FILES_PATH/File\ Provider\ Storage
-          xcrun simctl terminate $DEVICE_ID com.apple.DocumentsApp 2>/dev/null || true
 
       - name: Run UI Tests on iPad
         if: matrix.platform == 'iOS'

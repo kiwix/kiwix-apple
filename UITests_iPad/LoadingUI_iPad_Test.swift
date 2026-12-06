@@ -17,8 +17,8 @@ import XCTest
 
 // swiftlint:disable:next type_name
 @MainActor final class LoadingUI_iPad_Test: XCTestCase {
-
-    func testLaunchingApp_on_iPad() throws {
+    
+    func testClearApp() throws {
         let app = XCUIApplication()
         app.launchArguments = ["ui-test"]
         app.activate()
@@ -38,9 +38,17 @@ import XCTest
             let closeBtn = app.buttons["close-all-tabs-button"]
             closeBtn.tap()
         }
+        print("Finished: \(#function)")
         
-        // launch Files, and open the test ZIM file
-        openTestZIM()
+        app.terminate()
+        
+        try launchingViaURL(app)
+    }
+
+    func launchingViaURL(_ app: XCUIApplication) throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["ui-test"]
+        openTestZIM(app)
         
         switchToAnotherPage(app)
         
@@ -53,17 +61,16 @@ import XCTest
         // wait for the page to load
         print(app.state.rawValue)
         let installLink = app.links["Test A"].firstMatch
-        Wait.inApp(app, forElement: installLink, timeout: 120)
+        Wait.inApp(app, forElement: installLink)
 
-        testAfterRelaunch(app)
-        foregroundViaFinderDeeplink(app)
-        launchViaDeeplink(app)
+        print("Finished: \(#function)")
+        
+        app.terminate()
+        
+        try afterRelaunch(app)
     }
     
-    // MARK: launch variants
-    
-    private func testAfterRelaunch(_ app: XCUIApplication) {
-        app.terminate()
+    func afterRelaunch(_ app: XCUIApplication) throws {
         app.activate()
         
         assertMainPageSelected(app)
@@ -77,33 +84,37 @@ import XCTest
         app.buttons["settings"].tap()
         app.buttons["donation"].tap()
         app.buttons["close_payment_button"].tap()
+        
+        print("Finished: \(#function)")
+        
+        app.terminate()
+        
+        try foregroundViaDeeplink(app)
     }
     
-    private func foregroundViaFinderDeeplink(_ app: XCUIApplication) {
+    func foregroundViaDeeplink(_ app: XCUIApplication) throws {
+        app.activate()
         XCUIDevice.shared.press(.home)
         XCUIDevice.shared.press(.home)
 
-        openTestZIM()
+        openTestZIM(app)
         assertMainPageSelected(app)
-        switchToAnotherPage(app)
-    }
-    
-    private func launchViaDeeplink(_ app: XCUIApplication) {
-        app.terminate()
-        XCUIDevice.shared.press(.home)
         
-        openTestZIM()
-        assertMainPageSelected(app)
-        switchToAnotherPage(app)
+        print("Finished: \(#function)")
     }
     
     // MARK: helpers
     
-    private func openTestZIM() {
-        let documentsApp = XCUIApplication(bundleIdentifier: "com.apple.DocumentsApp")
-        documentsApp.activate()
-        documentsApp.collectionViews["Browse View"].firstMatch.cells["On My iPad"].firstMatch.tap()
-        documentsApp.cells["test.zim, zim"].tap()
+    private func openTestZIM(_ app: XCUIApplication) {
+        let testURL = Bundle.init(for: LoadingUI_iPad_Test.self).url(
+            forResource: "test",
+            withExtension: "zim",
+            subdirectory: nil,
+            localization: nil
+        )
+        XCTAssertNotNil(testURL)
+        app.open(testURL!)
+        print(app.wait(for: .runningForeground, timeout: 30))
     }
     
     private func assertMainPageSelected(_ app: XCUIApplication) {
