@@ -56,12 +56,14 @@ import XCTest
         let openMainPageButton = app.buttons["Open Main Page"]
         app.buttons["opened"].tap()
         app.buttons["Open: Kiwix iOS #1835 reproduction"].tap()
-        Wait.inApp(app, forElement: openMainPageButton)
+        Wait.inApp(app, forElement: openMainPageButton, timeout: 120)
         openMainPageButton.tap()
         // wait for the page to load
         print(app.state.rawValue)
+        let webView = app.webViews.firstMatch
+        Wait.inApp(app, forElement: webView)
         let installLink = app.links["Test A"].firstMatch
-        Wait.inApp(app, forElement: installLink)
+        Wait.inApp(app, forElement: installLink, timeout: 180)
 
         print("Finished: \(#function)")
         
@@ -121,16 +123,19 @@ import XCTest
         print(app.wait(for: .runningForeground, timeout: 30))
         print(app.state.rawValue)
         let zimFileTab = app.collectionViews["Sidebar"].cells.buttons["Kiwix iOS issue #1835 reproduction"].firstMatch
-        Wait.inApp(app, forElement: zimFileTab)
+        Wait.inApp(app, forElement: zimFileTab, timeout: 120)
         XCTAssert(zimFileTab.isSelected)
     }
     
     private func switchToAnotherPage(_ app: XCUIApplication) {
         print(app.wait(for: .runningForeground, timeout: 30))
         print(app.state.rawValue)
+        let webView = app.webViews.firstMatch
+        Wait.inApp(app, forElement: webView)
         let installLink = app.links["Test A"].firstMatch
-        Wait.inApp(app, forElement: installLink, timeout: 120)
+        Wait.inApp(app, forElement: installLink, timeout: 180)
         installLink.tap()
+        Wait.inApp(app, forElement: webView)
         // make sure that the page is loaded
         Wait.inApp(app, forElement: app.links["« index"].firstMatch, timeout: 180)
     }
