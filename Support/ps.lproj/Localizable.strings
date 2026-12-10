@@ -84,7 +84,7 @@
 "service_worker_warning.label.description" = "زيم دوتنې چې چوپړ کارگرو ته اړتيا لري، نه ملاتړ کېږي.";
 "multi.zim_files_selected.sidebar_title" = "ټاکلې";
 "multi.zim_files_selected.description_count" = "ZIM دوتنې";
-"theme_settings.title" = "شاليد";
+"theme_settings.title" = "پوښۍ";
 "theme_settings.option.dark" = "تياره";
 "theme_settings.option.light" = "روښانه";
 "theme_settings.option.system" = "غونډال";

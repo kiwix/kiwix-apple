@@ -86,6 +86,8 @@
 "flavor_tag.help.mini" = "텍스트의 일부, 아마도 첫 번째 부분만 이용 가능";
 "library_refresh_time.last" = "즉시";
 "library_refresh_time.never" = "없음";
+"zim_file_cell.page_count" = "문서 %@개";
+"zim_file_cell.media_count" = "미디어 %@개";
 "zim_file_missing_indicator.help" = "Zim 파일이 없습니다.";
 "explore.categories.section.title" = "분류";
 "hotspot.action.start_hotspot.title" = "핫스팟 시작";
@@ -289,6 +291,7 @@
 "payment.error_already_subscribed.title" = "이미 월간 기부를 하는 중입니다";
 "payment.error_already_subscribed.description" = "앞서 보내드린 이메일의 안내에 따라 업데이트해 주세요.";
 "payment.donation_reason.title" = "Kiwix와 ZIM 파일이 최신 상태로 유지될 수 있도록 도와주세요.";
+"payment.donation_cell.description" = "광고 없음, 추적 없음. 기부금으로 운영되고 있습니다";
 "payment.donation_is_encrypted" = "기부는 Apple의 내장 보안 기능으로 암호화됩니다.";
 "download_service.error.client.backgroundSessionInUseByAnotherProcess" = "백그라운드 전송 서비스와 통신할 수 없음";
 "download_service.error.client.backgroundSessionWasDisconnected" = "백그라운드 전송 서비스와의 연결이 끊어짐";
