@@ -75,7 +75,7 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
     @MainActor
     private func handle(task urlSchemeTask: WKURLSchemeTask) async {
         let request = urlSchemeTask.request
-        guard let url = request.url?.updatedToZIMSheme(), url.isZIMURL else {
+        guard let url = request.url, url.isZIMURL else {
             urlSchemeTask.didFailWithError(URLError(.unsupportedURL))
             stopFor(urlSchemeTask.hash)
             return
