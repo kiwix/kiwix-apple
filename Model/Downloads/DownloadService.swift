@@ -56,17 +56,17 @@ final class DownloadService {
     // MARK: - Heartbeat
     
     /// Restart heartbeat if there are unfinished download task
-    func restartHeartbeatIfNeeded() {
-        session.getTasksWithCompletionHandler { [weak progress] _, _, downloadTasks in
-            guard downloadTasks.count > 0 else { return }
-            for task in downloadTasks {
-                guard let taskDescription = task.taskDescription,
-                      let zimFileID = UUID(uuidString: taskDescription) else { continue }
-                Task { @MainActor [weak progress] in
-                    progress?.updateFor(uuid: zimFileID,
-                                        downloaded: task.countOfBytesReceived,
-                                        total: task.countOfBytesExpectedToReceive)
-                }
+    func restartHeartbeatIfNeeded() async {
+        var inProgressIDs = Set<UUID>()
+        let (_, _, downloadTasks) = await session.tasks
+        for task in downloadTasks {
+            guard let taskDescription = task.taskDescription,
+                  let zimFileID = UUID(uuidString: taskDescription) else { continue }
+            inProgressIDs.insert(zimFileID)
+            Task { @MainActor [weak progress] in
+                progress?.updateFor(uuid: zimFileID,
+                                    downloaded: task.countOfBytesReceived,
+                                    total: task.countOfBytesExpectedToReceive)
             }
         }
     }
@@ -155,6 +155,8 @@ final class DownloadService {
         let (_, _, downloadTasks) = await session.tasks
         if let task = downloadTasks.filter({ $0.taskDescription == zimFileID.uuidString }).first {
             task.cancel()
+        } else {
+            progress.resetFor(uuid: zimFileID)
         }
         downloadManager.deleteDownloadTask(zimFileID: zimFileID)
     }
@@ -203,13 +205,29 @@ final class DownloadService {
     }
     
     // MARK: - Free space
-    func availableFreeSpace() -> Int64? {
-        let fullFreeSpace = try? FileManager.default
+    func availableFreeSpaceForDownload(fileSize: Int64) async -> SpaceForDownload.State {
+        let totalFreeSpace = try? FileManager.default
             .urls(for: .documentDirectory, in: .userDomainMask)
             .first?.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
             .volumeAvailableCapacityForImportantUsage
-        guard let fullFreeSpace else { return nil }
-        return fullFreeSpace - progress.totalDownloadSize()
+        guard let totalFreeSpace else { return .unknown }
+        
+        let (_, _, downloadTasks) = await session.tasks
+        let zimFileIds: [UUID] = downloadTasks.compactMap { task in
+            guard let desc = task.taskDescription,
+                  let uuid = UUID(uuidString: desc) else {
+                return nil
+            }
+            return uuid
+        }
+        let inProgressDownloads = progress.totalDownloadSize(filterBy: Set(zimFileIds))
+        
+        let spaceForDownload = SpaceForDownload(
+            totalFree: totalFreeSpace,
+            inProgressDownloads: inProgressDownloads,
+            downloadFile: fileSize
+        )
+        return spaceForDownload.state()
     }
     
     // MARK: - Notification
@@ -218,5 +236,3 @@ final class DownloadService {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
     }
 }
-
-// swiftlint:enable file_length
