@@ -36,8 +36,9 @@ struct CategoriesGrid: View {
         Group {
             if searchText.isEmpty {
                 CategorySection(title: LocalString.explore_categories_section_title) {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 160, maximum: 320)),
-                                        GridItem(.adaptive(minimum: 160, maximum: 320))]) {
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 9),
+                                        GridItem(.flexible())],
+                              spacing: 8) {
                         ForEach(categories) { category in
                             NavigationLink {
 #if os(macOS)
@@ -150,20 +151,71 @@ struct CategorySection<Content: View>: View {
 
 struct CategoryGridCell: View {
     let category: Category
+    @Environment(\.colorScheme) private var colorScheme
     
     var body: some View {
-        HStack {
+        HStack(spacing: 9) {
+            Image(category.icon)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 32, height: 24)
+                .background(
+                    colorScheme == .dark ? Color.white : Color.clear,
+                    in: RoundedRectangle(cornerRadius: 3, style: .continuous)
+                )
+                .frame(width: 36, height: 36)
+                .background(
+                    category.iconBackgroundColor.opacity(colorScheme == .dark ? 0.24 : 0.1),
+                    in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                )
+                .accessibilityHidden(true)
+
             Text(category.name)
-                .padding()
-            Spacer()
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Color.primary)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
-        #if os(iOS)
-        .background(CellBackground.colorFor(isHovering: false),
-                    in: RoundedRectangle(
-                        cornerSize: CGSize(width: 4, height: 4),
-                        style: .continuous
-                    ))
-        #endif
+        .padding(10)
+        .frame(maxWidth: .infinity, minHeight: 60, maxHeight: 60)
+        .background(
+            CellBackground.colorFor(isHovering: false),
+            in: CellBackground.clipShapeRectangle
+        )
+        .overlay {
+            CellBackground.clipShapeRectangle
+                .strokeBorder(Color.primary.opacity(colorScheme == .dark ? 0.1 : 0.06))
+        }
+        .contentShape(CellBackground.clipShapeRectangle)
     }
-    
+}
+
+private extension Category {
+    var iconBackgroundColor: Color {
+        switch self {
+        case .wikipedia, .stackExchange:
+            return .blue
+        case .wikibooks:
+            return .orange
+        case .wikinews:
+            return .indigo
+        case .wikiquote:
+            return .purple
+        case .wikisource:
+            return .brown
+        case .wikiversity:
+            return .teal
+        case .wikivoyage:
+            return .green
+        case .wiktionary:
+            return .cyan
+        case .vikidia:
+            return .yellow
+        case .ted:
+            return .red
+        case .other:
+            return .secondary
+        }
+    }
 }
