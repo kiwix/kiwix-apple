@@ -21,17 +21,10 @@ struct Favicon: View {
 
     private let category: Category
     private let imageURL: URL?
-    private let imageAspectRatio: CGFloat
 
-    init(
-        category: Category,
-        imageData: Data? = nil,
-        imageURL: URL? = nil,
-        imageAspectRatio: CGFloat = 1
-    ) {
+    init(category: Category, imageData: Data? = nil, imageURL: URL? = nil) {
         self.category = category
         self.imageURL = imageURL
-        self.imageAspectRatio = imageAspectRatio
         self._imageData = State(wrappedValue: imageData)
     }
 
@@ -40,10 +33,10 @@ struct Favicon: View {
             if colorScheme == .dark {
                 RoundedRectangle(cornerSize: CGSize(width: 3, height: 3))
                     .fill(Color.white)
-                    .aspectRatio(1, contentMode: .fit)
+                    .scaledToFit()
             }
             image.scaledToFit().cornerRadius(3)
-                .aspectRatio(imageAspectRatio, contentMode: .fit)
+                .aspectRatio(1, contentMode: .fit)
         }
         .task {
             guard let imageURL = imageURL, imageData == nil else { return }
