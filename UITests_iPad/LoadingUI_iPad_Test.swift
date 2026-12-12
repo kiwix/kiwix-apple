@@ -17,76 +17,65 @@ import XCTest
 
 // swiftlint:disable:next type_name
 @MainActor final class LoadingUI_iPad_Test: XCTestCase {
-
-    func testLaunchingApp_on_iPad() throws {
+    
+    func testClearApp() throws {
         let app = XCUIApplication()
+        app.launchArguments = ["ui-test"]
         app.activate()
         
         if !XCUIDevice.shared.orientation.isLandscape {
             XCUIDevice.shared.orientation = .landscapeLeft
         }
         
-        // show sidebar
-        app.navigationBars.buttons.firstMatch.tap()
-        
-        // select categories (might not be selected)
-        app.buttons["Explore"].tap()
-        
-        let searchField = app.navigationBars.searchFields.firstMatch
-        _ = searchField.waitForExistence(timeout: 60)
-        searchField.tap()
-        searchField.typeText("Alpine")
-        
-        let zimMini = app.buttons["Alpine Linux Wiki"].firstMatch
-        Wait.inApp(app, forElement: zimMini, timeout: 120)
-        zimMini.tap()
-        
-        let downloadButton = app.buttons["Download"].firstMatch
-        Wait.inApp(app, forElement: downloadButton, timeout: 120)
-
-        addUIInterruptionMonitor(withDescription: "\"Kiwix\" Would Like To Send You Notifications") { (alert) -> Bool in
-            let alertButton = alert.buttons["Allow"]
-            if alertButton.exists {
-                alertButton.tap()
-                return true
-            }
-            return false
+        if !app.buttons["opened"].exists {
+            // show sidebar if needed
+            app.navigationBars.buttons.firstMatch.tap()
         }
-        downloadButton.tap()
-        usleep(500_000)
-        usleep(500_000)
-        let openMainPageButton = app.buttons["Open Main Page"]
-        Wait.inApp(app, forElement: openMainPageButton, timeout: 360)
-        openMainPageButton.tap()
+        
+        let closeAllBtn = app.buttons["close-all-tabs-menu-button"]
+        if closeAllBtn.exists {
+            closeAllBtn.tap()
+            let closeBtn = app.buttons["close-all-tabs-button"]
+            closeBtn.tap()
+        }
+        print("Finished: \(#function)")
+        
+        app.terminate()
+        
+        try launchingViaURL(app)
+    }
 
-        app.webViews.firstMatch.tap()
+    func launchingViaURL(_ app: XCUIApplication) throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["ui-test"]
+        openTestZIM(app)
         
         switchToAnotherPage(app)
         
         // open another tab as well
+        let openMainPageButton = app.buttons["Open Main Page"]
         app.buttons["opened"].tap()
-        app.buttons["Open: Alpine Linux Wiki"].tap()
-        Wait.inApp(app, forElement: openMainPageButton)
+        app.buttons["Open: Kiwix iOS #1835 reproduction"].tap()
+        Wait.inApp(app, forElement: openMainPageButton, timeout: 120)
         openMainPageButton.tap()
-        usleep(500_000)
-        // RESTART THE APP
-        app.terminate()
-        app.activate()
+        // wait for the page to load
+        print(app.state.rawValue)
+        let webView = app.webViews.firstMatch
+        Wait.inApp(app, forElement: webView)
+        let installLink = app.links["Test A"].firstMatch
+        Wait.inApp(app, forElement: installLink, timeout: 180)
+
+        print("Finished: \(#function)")
         
-        if !XCUIDevice.shared.orientation.isLandscape {
-            XCUIDevice.shared.orientation = .landscapeLeft
-        }
-        usleep(750_000)
-        testAfterRelaunch(app)
-        testForegroundViaFinderDeeplink(app)
-        testLaunchViaDeeplink(app)
+        app.terminate()
+        
+        try afterRelaunch(app)
     }
     
-    private func testAfterRelaunch(_ app: XCUIApplication) {
-        let zimFileTab = app.collectionViews["Sidebar"].cells.buttons["Main Page"].firstMatch
-        Wait.inApp(app, forElement: zimFileTab)
-        usleep(900_000)
-        XCTAssert(zimFileTab.isSelected)
+    func afterRelaunch(_ app: XCUIApplication) throws {
+        app.activate()
+        
+        assertMainPageSelected(app)
         switchToAnotherPage(app)
         
         app.buttons["bookmarks"].tap()
@@ -97,61 +86,57 @@ import XCTest
         app.buttons["settings"].tap()
         app.buttons["donation"].tap()
         app.buttons["close_payment_button"].tap()
+        
+        print("Finished: \(#function)")
+        
+        app.terminate()
+        
+        try foregroundViaDeeplink(app)
     }
     
-    private func testForegroundViaFinderDeeplink(_ app: XCUIApplication) {
+    func foregroundViaDeeplink(_ app: XCUIApplication) throws {
+        app.activate()
         XCUIDevice.shared.press(.home)
         XCUIDevice.shared.press(.home)
 
-        let documentsApp = XCUIApplication(bundleIdentifier: "com.apple.DocumentsApp")
-        documentsApp.activate()
-        documentsApp.collectionViews["Browse View"].firstMatch.cells["On My iPad"].firstMatch.tap()
-        documentsApp.cells["Kiwix, Container"].firstMatch.tap()
-        // find the zim file, something like: alpinelinux_en_all_maxi_2026-07.zim
-        let alpineFile = documentsApp.cells.matching(
-            NSPredicate(format: "identifier MATCHES[c] %@",
-                        String(format: ".*\\b%@.*", "alpinelinux"))
-        ).firstMatch
+        openTestZIM(app)
+        assertMainPageSelected(app)
         
-        alpineFile.tap()
-        usleep(500_000)
-        let zimFileTab = app.collectionViews["Sidebar"].cells.buttons["Main Page"].firstMatch
-        Wait.inApp(app, forElement: zimFileTab)
-        XCTAssert(zimFileTab.isSelected)
-        switchToAnotherPage(app)
+        print("Finished: \(#function)")
     }
     
-    private func testLaunchViaDeeplink(_ app: XCUIApplication) {
-        
-        app.terminate()
-        XCUIDevice.shared.press(.home)
-        usleep(50_000)
-        
-        let documentsApp = XCUIApplication(bundleIdentifier: "com.apple.DocumentsApp")
-        documentsApp.activate()
-        // find the zim file, something like: alpinelinux_en_all_maxi_2026-07.zim
-        let alpineFile = documentsApp.cells.matching(
-            NSPredicate(format: "identifier MATCHES[c] %@",
-                        String(format: ".*\\b%@.*", "alpinelinux"))
-        ).firstMatch
-        
-        alpineFile.tap()
-        usleep(500_000)
-        let zimFileTab = app.collectionViews["Sidebar"].cells.buttons["Main Page"].firstMatch
-        Wait.inApp(app, forElement: zimFileTab)
-        usleep(500_000)
-        usleep(500_000)
-        usleep(500_000)
+    // MARK: helpers
+    
+    private func openTestZIM(_ app: XCUIApplication) {
+        let testURL = Bundle.init(for: LoadingUI_iPad_Test.self).url(
+            forResource: "test",
+            withExtension: "zim",
+            subdirectory: nil,
+            localization: nil
+        )
+        XCTAssertNotNil(testURL)
+        app.open(testURL!)
+        print(app.wait(for: .runningForeground, timeout: 30))
+    }
+    
+    private func assertMainPageSelected(_ app: XCUIApplication) {
+        print(app.wait(for: .runningForeground, timeout: 30))
+        print(app.state.rawValue)
+        let zimFileTab = app.collectionViews["Sidebar"].cells.buttons["Kiwix iOS issue #1835 reproduction"].firstMatch
+        Wait.inApp(app, forElement: zimFileTab, timeout: 120)
         XCTAssert(zimFileTab.isSelected)
-        usleep(50_000)
-        switchToAnotherPage(app)
     }
     
     private func switchToAnotherPage(_ app: XCUIApplication) {
-        let installLink = app.links["Installation"].firstMatch
-        Wait.inApp(app, forElement: installLink)
+        print(app.wait(for: .runningForeground, timeout: 30))
+        print(app.state.rawValue)
+        let webView = app.webViews.firstMatch
+        Wait.inApp(app, forElement: webView)
+        let installLink = app.links["Test A"].firstMatch
+        Wait.inApp(app, forElement: installLink, timeout: 180)
         installLink.tap()
-        usleep(500_000)
-        usleep(500_000)
+        Wait.inApp(app, forElement: webView)
+        // make sure that the page is loaded
+        Wait.inApp(app, forElement: app.links["« index"].firstMatch, timeout: 180)
     }
 }

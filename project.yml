@@ -202,6 +202,7 @@ targets:
     sources:
       - path: UITests_iPad
       - path: UITests_common
+      - path: test-zim
     dependencies:
       - target: Kiwix
 
@@ -251,6 +252,3 @@ schemes:
         - UITests_iPad
       commandLineArguments:
         testing: true
-      preActions:
-        - script: xcrun simctl uninstall booted self.Kiwix
-          settingsTarget: Kiwix
