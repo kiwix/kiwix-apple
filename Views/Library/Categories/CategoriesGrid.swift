@@ -154,10 +154,16 @@ struct CategoryGridCell: View {
     @Environment(\.colorScheme) private var colorScheme
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 5) {
-            Favicon(category: category, imageAspectRatio: iconAspectRatio)
-                .frame(width: iconSize.width, height: iconSize.height)
-                .frame(width: 30, height: 30)
+        HStack(spacing: 9) {
+            Image(category.icon)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 32, height: 24)
+                .background(
+                    colorScheme == .dark ? Color.white : Color.clear,
+                    in: RoundedRectangle(cornerRadius: 3, style: .continuous)
+                )
+                .frame(width: 36, height: 36)
                 .background(
                     category.iconBackgroundColor.opacity(colorScheme == .dark ? 0.24 : 0.1),
                     in: RoundedRectangle(cornerRadius: 10, style: .continuous)
@@ -168,46 +174,20 @@ struct CategoryGridCell: View {
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(Color.primary)
                 .lineLimit(2)
-                .fixedSize(horizontal: false, vertical: true)
-
-            Spacer(minLength: 0)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(10)
-        .frame(maxWidth: .infinity, minHeight: 73, alignment: .leading)
+        .frame(maxWidth: .infinity, minHeight: 60, maxHeight: 60)
         .background(
-            colorScheme == .dark ? Color.secondaryBackground : Color.background,
-            in: RoundedRectangle(cornerRadius: 15, style: .continuous)
+            CellBackground.colorFor(isHovering: false),
+            in: CellBackground.clipShapeRectangle
         )
         .overlay {
-            RoundedRectangle(cornerRadius: 15, style: .continuous)
+            CellBackground.clipShapeRectangle
                 .strokeBorder(Color.primary.opacity(colorScheme == .dark ? 0.1 : 0.06))
         }
-        .shadow(color: .black.opacity(colorScheme == .dark ? 0.12 : 0.045), radius: 4, y: 2)
-        .contentShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
-    }
-
-    private var iconSize: CGSize {
-        let artworkHeight: CGFloat = 24
-        switch category {
-        case .ted:
-            return CGSize(width: artworkHeight * 324 / 119, height: artworkHeight)
-        // Vikidia's visible bounds are 128 × 63 within a 128 × 69 image.
-        case .vikidia:
-            return CGSize(width: artworkHeight * 128 / 63, height: artworkHeight * 69 / 63)
-        default:
-            return CGSize(width: 24, height: 24)
-        }
-    }
-
-    private var iconAspectRatio: CGFloat {
-        switch category {
-        case .ted:
-            return 324 / 119
-        case .vikidia:
-            return 128 / 69
-        default:
-            return 1
-        }
+        .contentShape(CellBackground.clipShapeRectangle)
     }
 }
 
