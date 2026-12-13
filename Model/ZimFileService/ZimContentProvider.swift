@@ -27,7 +27,7 @@ struct ZimContentProvider: DataProvider {
     }
 
     func data(from start: UInt, to end: UInt) async -> URLContent? {
-        await ZimFileService.shared.getURLContent(url: url, start: start, end: end)
+        await ZimFileService.shared.getURLContent(url: url, range: start...end)
     }
 }
 

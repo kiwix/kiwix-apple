@@ -16,17 +16,6 @@
 import os
 import WebKit
 
-enum RangeRequestError: Error {
-    case invalidRange
-}
-
-/// Skipping handling for HTTP 206 Partial Content
-/// For video playback, WebKit makes a large amount of requests with small byte range (e.g. 8 bytes)
-/// to retrieve content of the video.
-/// As a result of the large volume of small requests, CPU usage will be very high,
-/// which can result in app or webpage frozen.
-/// To mitigate, opting for the less "broken" behavior of ignoring Range header
-/// until WebKit behavior is changed.
 final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
     static let ZIMScheme = "zim"
     @MainActor private var startedTasks: [Int: Bool] = [:]
@@ -86,7 +75,11 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
         }
         let requestedRange: ClosedRange<UInt>?
         do {
-            requestedRange = try rangeFrom(request)
+            requestedRange = try ByteRanges.requestedRange(in: request, contentLength: metaData.size)
+        } catch ByteRanges.RequestError.unsatisfiable {
+            sendHTTPErrorResponse(urlSchemeTask, url: url, status: .code416,
+                                  headers: ["Content-Range": "bytes */\(metaData.size)"])
+            return
         } catch {
             sendHTTPErrorResponse(urlSchemeTask, url: url, status: .code400)
             return
@@ -122,20 +115,6 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
         stopFor(urlSchemeTask.hash)
     }
 
-    // MARK: Range request detection
-
-    private func rangeFrom(_ request: URLRequest) throws -> ClosedRange<UInt>? {
-        guard let range = request.allHTTPHeaderFields?["Range"] as? String else {
-            return nil
-        }
-        let parts = range.components(separatedBy: ["=", "-"])
-        guard parts.count > 1, let rangeStart = UInt(parts[1]) else {
-            throw RangeRequestError.invalidRange
-        }
-        let rangeEnd = parts.count == 3 ? UInt(parts[2]) ?? 0 : 0
-        return rangeStart...rangeEnd+1
-    }
-
     // MARK: Reading content
 
     private func dataStream(
@@ -157,7 +136,7 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
     /// The list of ranges we should use to stream data
     /// - Parameter metaData: the URLContentMetaData from the ZIM file content
     /// - Returns: If the data is larger than 2MB, it returns the "chunks" that should be read,
-    /// otherwise returns the full range 0...metaData.size
+    /// otherwise returns a single chunk for the requested bytes.
     private func rangesForDataStreaming(
         _ metaData: URLContentMetaData,
         requestedRange: ClosedRange<UInt>?
@@ -165,7 +144,7 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
         let size2MB: UInt = 2_097_152 // 2MB
         if let requested = requestedRange {
             return ByteRanges.rangesFor(
-                contentLength: requested.upperBound - requested.lowerBound,
+                contentLength: requested.fullRangeSize,
                 rangeSize: size2MB,
                 start: requested.lowerBound
             )
@@ -199,13 +178,18 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
     // MARK: Error response
 
     @MainActor
-    private func sendHTTPErrorResponse(_ urlSchemeTask: WKURLSchemeTask, url: URL, status: StatusCode) {
+    private func sendHTTPErrorResponse(
+        _ urlSchemeTask: WKURLSchemeTask,
+        url: URL,
+        status: StatusCode,
+        headers: [String: String]? = nil
+    ) {
         guard isStartedFor(urlSchemeTask.hash) else { return }
         if let response = HTTPURLResponse(
             url: url,
             statusCode: status.rawValue,
             httpVersion: "HTTP/1.1",
-            headerFields: nil
+            headerFields: headers
         ) {
             urlSchemeTask.didReceive(response)
             urlSchemeTask.didFinish()
@@ -218,5 +202,6 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
     private enum StatusCode: Int {
         case code400 = 400
         case code404 = 404
+        case code416 = 416
     }
 }

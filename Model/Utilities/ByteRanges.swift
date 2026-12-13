@@ -16,6 +16,42 @@
 import Foundation
 
 enum ByteRanges {
+    enum RequestError: Error {
+        case invalid
+        case unsatisfiable
+    }
+
+    static func requestedRange(in request: URLRequest, contentLength: UInt) throws -> ClosedRange<UInt>? {
+        guard request.httpMethod == "GET",
+              let header = request.value(forHTTPHeaderField: "Range"),
+              header.prefix(6).lowercased() == "bytes=",
+              !header.contains(",") else {
+            // Serve the full response for unsupported units and multipart requests.
+            return nil
+        }
+        let bounds = header.dropFirst(6).split(separator: "-", omittingEmptySubsequences: false)
+        guard bounds.count == 2 else { throw RequestError.invalid }
+
+        if bounds[0].isEmpty {
+            let suffix = try bytePosition(bounds[1])
+            guard suffix > 0, contentLength > 0 else { throw RequestError.unsatisfiable }
+            return (contentLength - min(suffix, contentLength))...(contentLength - 1)
+        }
+
+        let start = try bytePosition(bounds[0])
+        let end = bounds[1].isEmpty ? UInt.max : try bytePosition(bounds[1])
+        guard start <= end else { throw RequestError.invalid }
+        guard start < contentLength else { throw RequestError.unsatisfiable }
+        return start...min(end, contentLength - 1)
+    }
+
+    private static func bytePosition(_ value: Substring) throws -> UInt {
+        guard !value.isEmpty, value.allSatisfy({ $0.isASCII && $0.isNumber }) else {
+            throw RequestError.invalid
+        }
+        // A decimal position may exceed UInt, but cannot address a byte beyond the item.
+        return UInt(value) ?? .max
+    }
 
     static func rangesFor(contentLength: UInt, rangeSize size: UInt, start: UInt = 0) -> [ClosedRange<UInt>] {
         guard size > 0 else {
