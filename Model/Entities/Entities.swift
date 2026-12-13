@@ -206,7 +206,7 @@ struct URLContentMetaData {
 
 extension ClosedRange<UInt> {
     var fullRangeSize: UInt {
-        upperBound - lowerBound
+        upperBound - lowerBound + 1
     }
 }
 
