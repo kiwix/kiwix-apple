@@ -218,6 +218,7 @@ due to: \(error.localizedDescription, privacy: .public)
             DownloadUI.showAlert(.downloadErrorZIM(zimFileID: zimFileID,
                                                    errorMessage: errorMessage))
             downloadManager.deleteDownloadTask(zimFileID: zimFileID)
+            return
         }
         Log.DownloadService.info(
             "Completed moving zimFile: \(zimFileID.uuidString, privacy: .public)"
