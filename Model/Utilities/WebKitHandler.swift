@@ -57,6 +57,7 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
         guard isStartedFor(urlSchemeTask.hash) == false else { return }
         startFor(urlSchemeTask.hash)
         Task { @MainActor in
+            guard isStartedFor(urlSchemeTask.hash) else { return }
             await handle(task: urlSchemeTask)
         }
     }
@@ -73,6 +74,7 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
             sendHTTPErrorResponse(urlSchemeTask, url: url, error: .notFound)
             return
         }
+        guard isStartedFor(urlSchemeTask.hash) else { return }
         let requestedRange: ClosedRange<UInt>?
         do {
             requestedRange = try ByteRanges.requestedRange(in: request, contentLength: metaData.size)
@@ -101,7 +103,11 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
 
         // send the data
         do {
-            try await writeContent(to: urlSchemeTask, from: dataStream)
+            try await Self.writeContent(
+                from: dataStream,
+                isActive: { isStartedFor(urlSchemeTask.hash) },
+                receive: urlSchemeTask.didReceive
+            )
             guard isStartedFor(urlSchemeTask.hash) else { return }
             urlSchemeTask.didFinish()
         } catch {
@@ -159,15 +165,17 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
 
     // MARK: Writing content
     
-    private func writeContent(
-        to urlSchemeTask: WKURLSchemeTask,
-        from dataStream: DataStream<URLContent>
+    @MainActor
+    static func writeContent(
+        from dataStream: sending DataStream<URLContent>,
+        isActive: () -> Bool,
+        receive: (Data) -> Void
     ) async throws {
-        for try await urlContent in dataStream {
-            await MainActor.run {
-                guard isStartedFor(urlSchemeTask.hash) else { return }
-                urlSchemeTask.didReceive(urlContent.data)
-            }
+        var iterator = dataStream.makeAsyncIterator()
+        while isActive(), let content = try await iterator.next() {
+            // WebKit can stop the task while the read is in progress.
+            guard isActive() else { return }
+            receive(content.data)
         }
     }
 
@@ -178,6 +186,7 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
         guard isStartedFor(urlSchemeTask.hash) else { return }
         if let response = error.response(for: url) {
             urlSchemeTask.didReceive(response)
+            guard isStartedFor(urlSchemeTask.hash) else { return }
             urlSchemeTask.didFinish()
         } else {
             urlSchemeTask.didFailWithError(URLError(.badServerResponse, userInfo: ["url": url]))
