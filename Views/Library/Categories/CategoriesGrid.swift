@@ -36,9 +36,8 @@ struct CategoriesGrid: View {
         Group {
             if searchText.isEmpty {
                 CategorySection(title: LocalString.explore_categories_section_title) {
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 9),
-                                        GridItem(.flexible())],
-                              spacing: 8) {
+                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 12),
+                                        GridItem(.flexible())], spacing: 12) {
                         ForEach(categories) { category in
                             NavigationLink {
 #if os(macOS)
@@ -151,71 +150,37 @@ struct CategorySection<Content: View>: View {
 
 struct CategoryGridCell: View {
     let category: Category
-    @Environment(\.colorScheme) private var colorScheme
     
     var body: some View {
-        HStack(spacing: 9) {
-            Image(category.icon)
-                .resizable()
-                .scaledToFit()
-                .frame(width: 32, height: 24)
-                .background(
-                    colorScheme == .dark ? Color.white : Color.clear,
-                    in: RoundedRectangle(cornerRadius: 3, style: .continuous)
-                )
-                .frame(width: 36, height: 36)
-                .background(
-                    category.iconBackgroundColor.opacity(colorScheme == .dark ? 0.24 : 0.1),
-                    in: RoundedRectangle(cornerRadius: 10, style: .continuous)
-                )
-                .accessibilityHidden(true)
-
-            Text(category.name)
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Color.primary)
-                .lineLimit(2)
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
+        HStack {
+            Label(title: {
+                Text(category.name)
+            }, icon: {
+                Favicon(category: category).frame(width: 32, height: 32)
+            })
+            .padding()
+            Spacer()
         }
-        .padding(10)
-        .frame(maxWidth: .infinity, minHeight: 60, maxHeight: 60)
-        .background(
-            CellBackground.colorFor(isHovering: false),
-            in: CellBackground.clipShapeRectangle
-        )
-        .overlay {
-            CellBackground.clipShapeRectangle
-                .strokeBorder(Color.primary.opacity(colorScheme == .dark ? 0.1 : 0.06))
-        }
-        .contentShape(CellBackground.clipShapeRectangle)
+//        Label(title: category.name, icon: Favicon(category: category))
+//        HStack {
+//            Favicon(category: category)
+//                .scaledToFit()
+////            Image(category.icon)
+////                .scaledToFit()
+//                .frame(width: 32, height: 32)
+//                .padding(.leading, 16)
+//                .padding(.trailing, 8)
+//            Text(category.name)
+//                .padding(.vertical)
+//            Spacer()
+//        }
+        #if os(iOS)
+        .background(CellBackground.colorFor(isHovering: false),
+                    in: RoundedRectangle(
+                        cornerSize: CGSize(width: 4, height: 4),
+                        style: .continuous
+                    ))
+        #endif
     }
-}
-
-private extension Category {
-    var iconBackgroundColor: Color {
-        switch self {
-        case .wikipedia, .stackExchange:
-            return .blue
-        case .wikibooks:
-            return .orange
-        case .wikinews:
-            return .indigo
-        case .wikiquote:
-            return .purple
-        case .wikisource:
-            return .brown
-        case .wikiversity:
-            return .teal
-        case .wikivoyage:
-            return .green
-        case .wiktionary:
-            return .cyan
-        case .vikidia:
-            return .yellow
-        case .ted:
-            return .red
-        case .other:
-            return .secondary
-        }
-    }
+    
 }
