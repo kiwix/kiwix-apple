@@ -44,7 +44,11 @@ import CoreKiwix
 
     static func purgeCache() {
         Task { @MainActor in
-            cache?.removeOlderThan(Date.now.advanced(by: -360)) // 6 minutes
+            if let cache {
+                for browser in cache.removeOlderThan(Date.now.advanced(by: -360)) { // 6 minutes
+                    await browser.destroy()
+                }
+            }
         }
     }
     

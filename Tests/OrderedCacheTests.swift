@@ -33,9 +33,9 @@ final class OrderedCacheTests: XCTestCase {
         XCTAssertEqual(cache.count, 1)
         XCTAssertNil(cache.findBy(key: "not to be found"))
         XCTAssertEqual(cache.findBy(key: "keyOne"), "test_value")
-        cache.removeOlderThan(pastDate)
+        XCTAssertTrue(cache.removeOlderThan(pastDate).isEmpty)
         XCTAssertEqual(cache.count, 1)
-        cache.removeOlderThan(Date.now)
+        XCTAssertEqual(cache.removeOlderThan(Date.now), ["test_value"])
         XCTAssertEqual(cache.count, 0)
     }
 
@@ -46,8 +46,9 @@ final class OrderedCacheTests: XCTestCase {
         cache.setValue("test_value", forKey: "keyOne", dated: nowDate)
         cache.setValue("old_value", forKey: "keyOld", dated: Date.distantPast)
         XCTAssertEqual(cache.count, 2)
-        cache.removeOlderThan(nowDate.advanced(by: -1))
+        let removed = cache.removeOlderThan(nowDate.advanced(by: -1))
         XCTAssertEqual(cache.count, 1)
+        XCTAssertEqual(removed, ["old_value"])
     }
 
     @MainActor

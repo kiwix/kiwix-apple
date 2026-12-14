@@ -40,9 +40,13 @@ final class OrderedCache<Key: Hashable, Value> {
         dict = [:]
     }
 
-    func removeOlderThan(_ pastDate: Date) {
-        dict = dict.filter { (_, value: ValueDated<Value>) in
-            value.date >= pastDate
+    @discardableResult
+    func removeOlderThan(_ pastDate: Date) -> [Value] {
+        let removableKeys = dict.compactMap { key, value in
+            value.date < pastDate ? key : nil
+        }
+        return removableKeys.compactMap { key in
+            dict.removeValue(forKey: key)?.value
         }
     }
 
