@@ -23,6 +23,7 @@ struct CategoriesGrid: View {
     @State private var selectedLanguage: String
     @Default(.libraryLanguageCodes) private var libraryLanguageCodes
     @State private var categories: [Category]
+    @EnvironmentObject private var libraryViewModel: LibraryViewModel
     let dismiss: (@MainActor @Sendable () -> Void)?
     
     init(dismiss: (@MainActor @Sendable () -> Void)?) {
@@ -34,55 +35,59 @@ struct CategoriesGrid: View {
     
     var body: some View {
         Group {
-            if searchText.isEmpty {
-                CategorySection(title: LocalString.explore_categories_section_title) {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 160, maximum: 320)),
-                                        GridItem(.adaptive(minimum: 160, maximum: 320))]) {
-                        ForEach(categories) { category in
-                            NavigationLink {
+            if libraryViewModel.state == .inProgress {
+                LoadingProgressView()
+            } else {
+                if searchText.isEmpty {
+                    CategorySection(title: LocalString.explore_categories_section_title) {
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 160, maximum: 320)),
+                                            GridItem(.adaptive(minimum: 160, maximum: 320))]) {
+                            ForEach(categories) { category in
+                                NavigationLink {
 #if os(macOS)
-                                DetailSidePanel(content: {
+                                    DetailSidePanel(content: {
+                                        ZimFileSingleCategory(
+                                            category: category,
+                                            selectedLanguage: $selectedLanguage,
+                                            libraryLanguageCodes: $libraryLanguageCodes,
+                                            dimiss: self.dismiss
+                                        )})
+#else
                                     ZimFileSingleCategory(
                                         category: category,
                                         selectedLanguage: $selectedLanguage,
                                         libraryLanguageCodes: $libraryLanguageCodes,
                                         dimiss: self.dismiss
-                                    )})
-#else
-                                ZimFileSingleCategory(
-                                    category: category,
-                                    selectedLanguage: $selectedLanguage,
-                                    libraryLanguageCodes: $libraryLanguageCodes,
-                                    dimiss: self.dismiss
-                                )
+                                    )
 #endif
-                            } label: {
-                                CategoryGridCell(category: category)
+                                } label: {
+                                    CategoryGridCell(category: category)
+                                }
+#if os(macOS)
+                                .tint(Color.accentColor)
+#endif
                             }
-                            #if os(macOS)
-                            .tint(Color.accentColor)
-                            #endif
                         }
                     }
-                }
-                .modifier(GridCommon(edges: .all))
-                .navigationTitle(MenuItem.explore.name)
-            } else { // searching
+                    .modifier(GridCommon(edges: .all))
+                    .navigationTitle(MenuItem.explore.name)
+                } else { // searching
 #if os(macOS)
-                DetailSidePanel(content: {
+                    DetailSidePanel(content: {
+                        ZimFilesCategoryResult(categoryBy: CategoryBy.search(searchText),
+                                               selectedLanguage: $selectedLanguage,
+                                               dismiss: self.dismiss
+                        )
+                    })
+                    .navigationTitle(CategoryBy.search(searchText).navTitle())
+#else
                     ZimFilesCategoryResult(categoryBy: CategoryBy.search(searchText),
                                            selectedLanguage: $selectedLanguage,
                                            dismiss: self.dismiss
                     )
-                })
-                .navigationTitle(CategoryBy.search(searchText).navTitle())
-#else
-                ZimFilesCategoryResult(categoryBy: CategoryBy.search(searchText),
-                                       selectedLanguage: $selectedLanguage,
-                                       dismiss: self.dismiss
-                )
-                .navigationTitle(CategoryBy.search(searchText).navTitle())
+                    .navigationTitle(CategoryBy.search(searchText).navTitle())
 #endif
+                }
             }
         }
         
