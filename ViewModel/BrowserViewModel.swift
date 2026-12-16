@@ -28,9 +28,11 @@ import CoreKiwix
                               NSFetchedResultsControllerDelegate {
 
     private static var cache: OrderedCache<NSManagedObjectID, BrowserViewModel>?
+    private static var activeTabCounts: [NSManagedObjectID: Int] = [:]
 
     static func getCached(tabID: NSManagedObjectID) -> BrowserViewModel {
         if let cachedModel = cache?.findBy(key: tabID) {
+            cache?.refreshDate(forKey: tabID)
             return cachedModel
         }
         if cache == nil {
@@ -42,10 +44,27 @@ import CoreKiwix
         return viewModel
     }
 
+    static func retainActiveTab(_ tabID: NSManagedObjectID) {
+        activeTabCounts[tabID, default: 0] += 1
+        cache?.refreshDate(forKey: tabID)
+    }
+
+    static func releaseActiveTab(_ tabID: NSManagedObjectID) {
+        guard let count = activeTabCounts[tabID] else { return }
+        if count > 1 {
+            activeTabCounts[tabID] = count - 1
+        } else {
+            activeTabCounts.removeValue(forKey: tabID)
+            cache?.refreshDate(forKey: tabID)
+        }
+    }
+
     static func purgeCache() {
         Task { @MainActor in
             if let cache {
-                for browser in cache.removeOlderThan(Date.now.advanced(by: -360)) { // 6 minutes
+                let activeTabIDs = Set(activeTabCounts.keys)
+                let evicted = cache.removeOlderThan(Date.now.advanced(by: -360), excluding: activeTabIDs) // 6 minutes
+                for browser in evicted {
                     await browser.destroy()
                 }
             }
@@ -54,6 +73,7 @@ import CoreKiwix
     
     nonisolated static func destroyTabById(id: NSManagedObjectID) {
         Task { @MainActor in
+            activeTabCounts.removeValue(forKey: id)
             if let browserViewModel = cache?.findBy(key: id) {
                 await browserViewModel.destroy()
                 cache?.removeValue(forKey: id)
@@ -63,6 +83,7 @@ import CoreKiwix
 
     nonisolated static func keepOnlyTabsByIds(_ ids: Set<NSManagedObjectID>) {
         Task { @MainActor in
+            activeTabCounts = activeTabCounts.filter { ids.contains($0.key) }
             if let cache {
                 for browser in cache.removeNotMatchingWith(keys: ids) {
                     await browser.destroy()

@@ -41,12 +41,18 @@ final class OrderedCache<Key: Hashable, Value> {
     }
 
     @discardableResult
-    func removeOlderThan(_ pastDate: Date) -> [Value] {
+    func removeOlderThan(_ pastDate: Date, excluding excludedKeys: Set<Key> = []) -> [Value] {
         let removableKeys = dict.compactMap { key, value in
-            value.date < pastDate ? key : nil
+            !excludedKeys.contains(key) && value.date < pastDate ? key : nil
         }
         return removableKeys.compactMap { key in
             dict.removeValue(forKey: key)?.value
+        }
+    }
+
+    func refreshDate(forKey key: Key, dated: Date = Date.now) {
+        if let existing = dict[key] {
+            dict[key] = ValueDated(value: existing.value, date: dated)
         }
     }
 
