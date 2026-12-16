@@ -235,16 +235,14 @@
 }
 
 - (NSDictionary *)getContent:(NSUUID *)zimFileID contentPath:(NSString *)contentPath
-                       start:(NSUInteger)start end:(NSUInteger)end {
+                       start:(NSUInteger)start length:(NSUInteger)length {
     try {
         zim::Item item = [self itemIn:zimFileID contentPath:contentPath];
         zim::Blob blob;
-        if (start == 0 && end == 0) {
-            blob = item.getData();
-        } else if (end == 0) {
-            blob = item.getData(start, item.getSize() - start);
+        if (length == 0) {
+            blob = item.getData(start);
         } else {
-            blob = item.getData(start, fmin(item.getSize() - start, end - start + 1));
+            blob = item.getData(start, length);
         }
         return @{
             @"data": [NSData dataWithBytes: blob.data() length:blob.size()],
