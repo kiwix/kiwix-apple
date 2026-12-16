@@ -191,9 +191,10 @@ struct ZimFileService {
     }
 
     func getURLContent(url: URL, range: ClosedRange<UInt>? = nil) -> URLContent? {
-        guard let zimFileID = url.zimFileID,
-              let content = instance.__getContent(zimFileID, contentPath: url.contentPath,
-                                                  start: range?.lowerBound ?? 0, length: range?.fullRangeSize ?? 0),
+        guard let id = url.zimFileID else { return nil }
+        let offset = range?.lowerBound ?? 0
+        let length = range.map(ByteRanges.length(of:)) ?? 0
+        guard let content = instance.__getContent(id, contentPath: url.contentPath, start: offset, length: length),
               let data = content["data"] as? Data,
               let start = content["start"] as? UInt,
               let end = content["end"] as? UInt else { return nil }
