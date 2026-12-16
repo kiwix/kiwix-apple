@@ -31,7 +31,9 @@ struct StripeKiwix {
     let endPoint: URL
 
     func publishableKey() async throws -> String {
-        let (data, response) = try await URLSession.shared.data(from: endPoint.appending(path: "config"))
+        let session = URLSession.shared
+        session.configuration.requiresDNSSECValidation = true
+        let (data, response) = try await session.data(from: endPoint.appending(path: "config"))
         guard let httpResponse = response as? HTTPURLResponse,
               (200..<300).contains(httpResponse.statusCode) else {
             throw StripeError.serverError
@@ -61,7 +63,9 @@ struct StripeKiwix {
                 .encode(SelectedPaymentAmount(from: selectedAmount,
                                               emailAddress: email,
                                               deviceName: deviceName))
-            let (data, response) = try await URLSession.shared.data(for: request)
+            let session = URLSession.shared
+            session.configuration.requiresDNSSECValidation = true
+            let (data, response) = try await session.data(for: request)
             guard let httpResponse = response as? HTTPURLResponse else {
                 throw StripeError.serverError
             }
