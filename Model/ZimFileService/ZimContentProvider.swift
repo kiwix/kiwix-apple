@@ -49,7 +49,7 @@ struct ZimDirectContentProvider: DataProvider {
             Task.detached(priority: .utility) {
                 let handle = FileHandle(forReadingAtPath: directAccess.path)
                 try? handle?.seek(toOffset: UInt64(directAccess.offset + start))
-                let dataLength = Int(min(contentSize - start, end - start + 1))
+                let dataLength = Int(min(contentSize - start, ByteRanges.length(of: start...end)))
                 let data = handle?.readData(ofLength: dataLength)
                 try? handle?.close()
                 let urlContent: URLContent?

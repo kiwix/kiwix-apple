@@ -21,31 +21,47 @@ enum ByteRanges {
         case unsatisfiable
     }
 
-    static func requestedRange(in request: URLRequest, contentLength: UInt) throws -> ClosedRange<UInt>? {
-        guard request.httpMethod == "GET",
-              let header = request.value(forHTTPHeaderField: "Range"),
-              header.prefix(6).lowercased() == "bytes=",
-              !header.contains(",") else {
-            // Serve the full response for unsupported units and multipart requests.
+    static func length(of range: ClosedRange<UInt>) -> UInt {
+        range.upperBound - range.lowerBound + 1
+    }
+
+    static func requestedRange(
+        in request: URLRequest,
+        contentLength: UInt
+    ) throws(RequestError) -> ClosedRange<UInt>? {
+        guard request.httpMethod == "GET", let header = request.value(forHTTPHeaderField: "Range") else {
             return nil
         }
-        let bounds = header.dropFirst(6).split(separator: "-", omittingEmptySubsequences: false)
+        let parts = header.split(separator: "=", maxSplits: 1, omittingEmptySubsequences: false)
+        guard parts.count == 2, parts[0].lowercased() == "bytes", !parts[1].contains(",") else {
+            // Unsupported unit or multipart request.
+            // https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Range#syntax
+            return nil
+        }
+        let bounds = parts[1].split(separator: "-", omittingEmptySubsequences: false)
         guard bounds.count == 2 else { throw RequestError.invalid }
 
+        let start: UInt
+        let end: UInt
         if bounds[0].isEmpty {
             let suffix = try bytePosition(bounds[1])
-            guard suffix > 0, contentLength > 0 else { throw RequestError.unsatisfiable }
-            return (contentLength - min(suffix, contentLength))...(contentLength - 1)
+            start = contentLength - min(suffix, contentLength)
+            end = .max
+        } else {
+            start = try bytePosition(bounds[0])
+            if bounds[1].isEmpty {
+                end = .max
+            } else {
+                end = try bytePosition(bounds[1])
+            }
+            guard start <= end else { throw RequestError.invalid }
         }
 
-        let start = try bytePosition(bounds[0])
-        let end = bounds[1].isEmpty ? UInt.max : try bytePosition(bounds[1])
-        guard start <= end else { throw RequestError.invalid }
         guard start < contentLength else { throw RequestError.unsatisfiable }
         return start...min(end, contentLength - 1)
     }
 
-    private static func bytePosition(_ value: Substring) throws -> UInt {
+    private static func bytePosition(_ value: Substring) throws(RequestError) -> UInt {
         guard !value.isEmpty, value.allSatisfy({ $0.isASCII && $0.isNumber }) else {
             throw RequestError.invalid
         }

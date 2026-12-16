@@ -204,12 +204,6 @@ struct URLContentMetaData {
     }
 }
 
-extension ClosedRange<UInt> {
-    var fullRangeSize: UInt {
-        upperBound - lowerBound + 1
-    }
-}
-
 struct URLContent {
     let data: Data
     let start: UInt
