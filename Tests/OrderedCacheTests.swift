@@ -33,9 +33,9 @@ final class OrderedCacheTests: XCTestCase {
         XCTAssertEqual(cache.count, 1)
         XCTAssertNil(cache.findBy(key: "not to be found"))
         XCTAssertEqual(cache.findBy(key: "keyOne"), "test_value")
-        cache.removeOlderThan(pastDate)
+        XCTAssertTrue(cache.removeOlderThan(pastDate).isEmpty)
         XCTAssertEqual(cache.count, 1)
-        cache.removeOlderThan(Date.now)
+        XCTAssertEqual(cache.removeOlderThan(Date.now), ["test_value"])
         XCTAssertEqual(cache.count, 0)
     }
 
@@ -46,8 +46,38 @@ final class OrderedCacheTests: XCTestCase {
         cache.setValue("test_value", forKey: "keyOne", dated: nowDate)
         cache.setValue("old_value", forKey: "keyOld", dated: Date.distantPast)
         XCTAssertEqual(cache.count, 2)
-        cache.removeOlderThan(nowDate.advanced(by: -1))
+        let removed = cache.removeOlderThan(nowDate.advanced(by: -1))
         XCTAssertEqual(cache.count, 1)
+        XCTAssertEqual(removed, ["old_value"])
+    }
+
+    @MainActor
+    func testRemoveOlderThanExcludesKeys() {
+        let cache = OrderedCache<String, String>()
+        let nowDate = Date.now
+        cache.setValue("active_old", forKey: "keyActive", dated: Date.distantPast)
+        cache.setValue("inactive_old", forKey: "keyInactive", dated: Date.distantPast)
+        cache.setValue("fresh_value", forKey: "keyFresh", dated: nowDate)
+
+        let removed = cache.removeOlderThan(nowDate.advanced(by: -1), excluding: ["keyActive"])
+        XCTAssertEqual(removed, ["inactive_old"])
+        XCTAssertEqual(cache.count, 2)
+        XCTAssertEqual(cache.findBy(key: "keyActive"), "active_old")
+        XCTAssertNil(cache.findBy(key: "keyInactive"))
+        XCTAssertEqual(cache.findBy(key: "keyFresh"), "fresh_value")
+    }
+
+    @MainActor
+    func testRefreshDate() {
+        let cache = OrderedCache<String, String>()
+        let nowDate = Date.now
+        cache.setValue("stale_initially", forKey: "keyOne", dated: Date.distantPast)
+        cache.refreshDate(forKey: "keyOne", dated: nowDate)
+        cache.refreshDate(forKey: "missingKey", dated: nowDate)
+
+        XCTAssertTrue(cache.removeOlderThan(nowDate.advanced(by: -1)).isEmpty)
+        XCTAssertEqual(cache.findBy(key: "keyOne"), "stale_initially")
+        XCTAssertNil(cache.findBy(key: "missingKey"))
     }
 
     @MainActor

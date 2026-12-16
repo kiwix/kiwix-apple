@@ -80,11 +80,15 @@ struct BrowserTab: View {
             .task { [weak browser] in
                 await browser?.updateLastOpened()
             }
+            .onAppear { [tabID = browser.tabID] in
+                BrowserViewModel.retainActiveTab(tabID)
+            }
             .onChange(of: browser.articleTitle) { [weak browser] oldTitle, newTitle in
                 guard let browser, newTitle != oldTitle else { return }
                 didChangeTitle?(browser.tabID, newTitle)
             }
-            .onDisappear { [weak browser] in
+            .onDisappear { [weak browser, tabID = browser.tabID] in
+                BrowserViewModel.releaseActiveTab(tabID)
                 browser?.pauseVideoWhenNotInPIP()
                 Task { [weak browser] in
                     await browser?.persistState()
