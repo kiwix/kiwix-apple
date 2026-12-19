@@ -16,7 +16,7 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-extension ZimFileDetail {
+extension ZimFileDetailImp {
     
     struct FileLocator: ViewModifier {
         @Binding var isPresenting: Bool
