@@ -357,31 +357,35 @@ struct ZimFileDetail: View {
                 Log.DownloadService.warning("\(space.debugLog())")
                 downloadSpaceAlert = space
             }
-        }.alert(downloadSpaceAlert?.alertTitle() ?? "", item: $downloadSpaceAlert, actions: { (space: SpaceForDownload) in
-            switch space.state() {
-            case .notEnough:
-                Button(role: .cancel, action: {}, label: { Text(LocalString.common_button_abort) })
-                Button(action: {
-                    goToSystemStorage()
-                }, label: { Text(LocalString.common_button_storage) })
-            case .lessThanAGig:
-                Button(role: .cancel, action: {}, label: { Text(LocalString.common_button_abort) })
-                Button(action: {
-                    let fileID = zimFile.fileID
-                    Task {
-                        await DownloadService.shared.start(
-                            zimFileID: fileID,
-                            allowsCellularAccess: downloadUsingCellular
-                        )
-                    }
-                }, label: { Text(LocalString.zim_file_action_download_button_anyway) })
-                Button(action: {
-                    goToSystemStorage()
-                }, label: { Text(LocalString.common_button_storage) })
-            default:
-                EmptyView()
-            }
-        }, message: { space in Text(space.warningTexts().joined(separator: "\n")) })
+        }.alert(
+            downloadSpaceAlert?.alertTitle() ?? "",
+            item: $downloadSpaceAlert,
+            actions: { (space: SpaceForDownload) in
+                switch space.state() {
+                case .notEnough:
+                    Button(role: .cancel, action: {}, label: { Text(LocalString.common_button_abort) })
+                    Button(action: {
+                        goToSystemStorage()
+                    }, label: { Text(LocalString.common_button_storage) })
+                case .lessThanAGig:
+                    Button(role: .cancel, action: {}, label: { Text(LocalString.common_button_abort) })
+                    Button(action: {
+                        let fileID = zimFile.fileID
+                        Task {
+                            await DownloadService.shared.start(
+                                zimFileID: fileID,
+                                allowsCellularAccess: downloadUsingCellular
+                            )
+                        }
+                    }, label: { Text(LocalString.zim_file_action_download_button_anyway) })
+                    Button(action: {
+                        goToSystemStorage()
+                    }, label: { Text(LocalString.common_button_storage) })
+                default:
+                    EmptyView()
+                }
+            },
+            message: { space in Text(space.warningTexts().joined(separator: "\n")) })
         #if os(macOS)
         .buttonStyle(.borderedProminent)
         #endif

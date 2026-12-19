@@ -73,7 +73,16 @@ struct SpaceForDownload: Identifiable {
     }
 
     func debugLog() -> String {
-        "free storage: \(freeSpaceDesc) vs: already downloading: \(inProgressDesc) vs: to be downloaded: \(toDownloadDesc)"
+        [
+            "free storage:",
+            freeSpaceDesc,
+            "vs already downloading:",
+            inProgressDesc,
+            "vs to be downloaded:",
+            toDownloadDesc
+        ].joined(
+            separator: " "
+        )
     }
     
     private var inProgressDesc: String {
