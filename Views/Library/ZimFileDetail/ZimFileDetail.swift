@@ -381,7 +381,7 @@ struct ZimFileDetail: View {
             default:
                 EmptyView()
             }
-        })
+        }, message: { space in Text(space.warningTexts().joined(separator: "\n")) })
         #if os(macOS)
         .buttonStyle(.borderedProminent)
         #endif
