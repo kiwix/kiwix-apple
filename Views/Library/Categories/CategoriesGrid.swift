@@ -24,8 +24,6 @@ struct CategoriesGrid: View {
     @Default(.libraryLanguageCodes) private var libraryLanguageCodes
     @State private var categories: [Category]
     let dismiss: (@MainActor @Sendable () -> Void)?
-    private static let columns: [GridItem] = [GridItem(.adaptive(minimum: 250, maximum: 500), spacing: 12)]
-    private static let columnSpacing: CGFloat? = nil
     
     init(dismiss: (@MainActor @Sendable () -> Void)?) {
         let selectedCode = Defaults[.libraryLanguageCodes].first ?? "eng"
@@ -37,7 +35,7 @@ struct CategoriesGrid: View {
     var body: some View {
         Group {
             if searchText.isEmpty {
-                LazyVGrid(columns: Self.columns, spacing: Self.columnSpacing) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 250, maximum: 500), spacing: 12)]) {
                     ForEach(categories) { category in
                         NavigationLink {
 #if os(macOS)
@@ -59,9 +57,7 @@ struct CategoriesGrid: View {
                         } label: {
                             CategoryGridCell(category: category)
                         }
-#if os(macOS)
-                        .tint(Color.accentColor)
-#endif
+                        .buttonStyle(.plain)
                     }
                 }
                 .modifier(GridCommon(edges: .all))
@@ -127,38 +123,24 @@ extension ToolbarItemPlacement {
 
 struct CategoryGridCell: View {
     let category: Category
+    @State private var isHovering: Bool = false
     
     var body: some View {
         HStack {
             Label(title: {
-//                Text(category.name)
-                Text("")
+                Text(category.name)
+                    .fontWeight(.semibold)
+                    .foregroundColor(.primary)
+                    .lineLimit(2)
             }, icon: {
-                Favicon(category: category).frame(width: 20, height: 20)
+                Favicon(category: category, includeBackground: false).frame(height: 20)
             })
-            .padding(.vertical)
             Spacer()
         }
-//        Label(title: category.name, icon: Favicon(category: category))
-//        HStack {
-//            Favicon(category: category)
-//                .scaledToFit()
-////            Image(category.icon)
-////                .scaledToFit()
-//                .frame(width: 32, height: 32)
-//                .padding(.leading, 16)
-//                .padding(.trailing, 8)
-//            Text(category.name)
-//                .padding(.vertical)
-//            Spacer()
-//        }
-        #if os(iOS)
-        .background(CellBackground.colorFor(isHovering: false),
-                    in: RoundedRectangle(
-                        cornerSize: CGSize(width: 4, height: 4),
-                        style: .continuous
-                    ))
-        #endif
+        .padding()
+        .background(CellBackground.colorFor(isHovering: isHovering, isSelected: false))
+        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        .onHover { self.isHovering = $0 }
     }
     
 }
