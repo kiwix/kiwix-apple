@@ -41,31 +41,39 @@ struct SpaceForDownload: Identifiable {
         return .plenty
     }
     
+    func alertTitle() -> String {
+        switch state() {
+        case .notEnough:
+            return LocalString.zim_file_action_download_alert_title
+        case .lessThanAGig:
+            return LocalString.zim_file_action_download_alert_title
+        default:
+            assertionFailure("should not be reached")
+            return ""
+        }
+    }
+    
     func warningTexts() -> [String] {
-        let freeSpaceDesc = ByteCountFormatter.string(fromByteCount: totalFree, countStyle: .file)
+        let freeStorageDesc = ByteCountFormatter.string(fromByteCount: totalFree, countStyle: .file)
         var list: [String] = []
         switch state() {
         case .notEnough:
-            list.append(LocalString.zim_file_action_download_warning_message)
+            list.append(LocalString.zim_file_action_download_alert_message)
             
         case .lessThanAGig:
-            list.append(LocalString.zim_file_action_download_warning_message1)
+            list.append(LocalString.zim_file_action_download_warning_message)
         default:
             assertionFailure("should not be reached")
             return []
         }
-        list.append(LocalString.zim_file_action_download_warning_free_space(withArgs: freeSpaceDesc))
-        list.append(LocalString.zim_file_action_download_warning_to_be_downloaded(withArgs: fileDesc))
-        if 0 < inProgressDownloads {
-            list.append(
-                LocalString.zim_file_action_download_warning_downloads_in_progress(withArgs: inProgressDesc)
-            )
-        }
+        list.append("") // create an empty line on purpose
+        list.append(LocalString.zim_file_action_download_warning_free_storage(withArgs: freeStorageDesc))
+        list.append(LocalString.zim_file_action_download_warning_storage_required(withArgs: requiredStorageDesc))
         return list
     }
 
     func debugLog() -> String {
-        "free space: \(freeSpaceDesc) vs: already downloading: \(inProgressDesc) vs: to be downloaded: \(fileDesc)"
+        "free storage: \(freeSpaceDesc) vs: already downloading: \(inProgressDesc) vs: to be downloaded: \(toDownloadDesc)"
     }
     
     private var inProgressDesc: String {
@@ -76,7 +84,11 @@ struct SpaceForDownload: Identifiable {
         ByteCountFormatter.string(fromByteCount: totalFree, countStyle: .file)
     }
     
-    private var fileDesc: String {
+    private var toDownloadDesc: String {
         ByteCountFormatter.string(fromByteCount: downloadFile, countStyle: .file)
+    }
+    
+    private var requiredStorageDesc: String {
+        ByteCountFormatter.string(fromByteCount: downloadFile + inProgressDownloads, countStyle: .file)
     }
 }

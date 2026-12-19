@@ -55,12 +55,8 @@ final class DownloadTasksPublisher {
         states[uuid]?.resumeData
     }
     
-    func totalDownloadSize(filterBy zimFileIds: Set<UUID>) -> Int64 {
-        states
-            .filter { dict in
-                zimFileIds.contains(dict.key)
-            }
-            .reduce(Int64(0)) { partialResult, state in
+    func totalDownloadSize() -> Int64 {
+        states.reduce(Int64(0)) { partialResult, state in
             let download = state.value
             if download.isPaused {
                 return partialResult

@@ -35,6 +35,8 @@
 "common.button.copied" = "Button label for confirming a given item was copied. The context is the same as the system's copy/paste acion.";
 "common.button.share" = "Accessibility label for share button, to share the currently loaded article with an external app.";
 "common.button.share_as_pdf" = "Accesibility label for share button. to share the curretly loadded article with an external application in a PDF file format.";
+"common.button.abort" = "Abort button title";
+"common.button.storage" = "Takes the user to the system device storage section";
 "common.search" = "The default placeholder text for searchbars, when the search input field is empty";
 "common.search.inpage" = "The default placeholder text for searchbar to find something in the current page, when the search input field is empty";
 "common.find_next" = "The accessibility label for the search in page next result button";
@@ -132,12 +134,12 @@
 "zim_file.action.delete.message" = "Description of the popup alert informing about the consequences of removing the ZIM file.";
 "zim_file.action.delete.button.title" = "Confirmation button of the popup alert to Delete the given ZIM file";
 "zim_file.action.download.title" = "Button title to download the selected ZIM file";
-"zim_file.action.download.warning.title" = "Title of the alert popup on low disk space availabe";
-"zim_file.action.download.warning.message" = "Description of the alert popup on low disk space";
-"zim_file.action.download.warning.message1" = "Alternative description of the alert popup on low disk space";
-"zim_file.action.download.warning.free_space" = "Part of the download alert pop up, shows the available disk space on the device";
-"zim_file.action.download.warning.downloads_in_progress" = "Part of the download alert pop up, shows the total size of downloads already in progress";
-"zim_file.action.download.warning.to_be_downloaded" = "Part of the download alert pop up, shows the file size to be downloaded";
+"zim_file.action.download.alert.title" = "Title of the alert popup on no storage availabe on the device";
+"zim_file.action.download.alert.message" = "Description of the alert popup on not enough storage on device to download the book";
+"zim_file.action.download.warning.title" = "Title of the warning popup on possible low storage availabe";
+"zim_file.action.download.warning.message" = "Description of warning popup on possible low storage available on device";
+"zim_file.action.download.warning.free_storage" = "Part of the download alert pop up, shows the available storage on the device";
+"zim_file.action.download.warning.storage_required" = "Part of the download alert pop up, shows the required amount of storage for downloads";
 "zim_file.action.download.button.anyway" = "Confirmation button title on the alert popup on low disk space";
 "zim_file.action.integrity_check.title" = "Button title to check the integrity of a ZIM file (using checksum)";
 "zim_file.action.integrity_recheck.title" = "Button title to recheck the integrity of a ZIM file (using checksum)";

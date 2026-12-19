@@ -356,24 +356,31 @@ struct ZimFileDetail: View {
                 Log.DownloadService.warning("\(space.debugLog())")
                 downloadSpaceAlert = space
             }
-        }.alert(item: $downloadSpaceAlert) { space in
-            Alert(
-                title: Text(LocalString.zim_file_action_download_warning_title),
-                message: Text({
-                    space.warningTexts().joined(separator: "\n")
-                }()),
-                primaryButton: .default(Text(LocalString.zim_file_action_download_button_anyway)) {
+        }.alert(downloadSpaceAlert?.alertTitle() ?? "", item: $downloadSpaceAlert, actions: { (space: SpaceForDownload) in
+            switch space.state() {
+            case .notEnough:
+                Button(role: .cancel, action: {}, label: { Text(LocalString.common_button_abort) })
+                Button(action: {
+                    // TODO
+                }, label: { Text(LocalString.common_button_storage) })
+            case .lessThanAGig:
+                Button(role: .cancel, action: {}, label: { Text(LocalString.common_button_abort) })
+                Button(action: {
                     let fileID = zimFile.fileID
                     Task {
                         await DownloadService.shared.start(
-                                zimFileID: fileID,
-                                allowsCellularAccess: downloadUsingCellular
+                            zimFileID: fileID,
+                            allowsCellularAccess: downloadUsingCellular
                         )
                     }
-                },
-                secondaryButton: .cancel()
-            )
-        }
+                }, label: { Text(LocalString.zim_file_action_download_button_anyway) })
+                Button(action: {
+                    // TODO
+                }, label: { Text(LocalString.common_button_storage) })
+            default:
+                EmptyView()
+            }
+        })
         #if os(macOS)
         .buttonStyle(.borderedProminent)
         #endif
