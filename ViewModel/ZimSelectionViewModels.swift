@@ -20,10 +20,10 @@ import SwiftUI
 final class MultiSelectedZimFilesViewModel: ObservableObject {
     private let persistKey: Defaults.Key<Set<UUID>>?
     
-    @Published private(set) var selectedZimFiles = Set<ZimFile>() {
+    @Published private(set) var selectedZimFileIds = Set<UUID>() {
         didSet {
             if let persistKey {
-                Defaults[persistKey] = Set(selectedZimFiles.map { $0.fileID })
+                Defaults[persistKey] = selectedZimFileIds
             }
         }
     }
@@ -35,51 +35,45 @@ final class MultiSelectedZimFilesViewModel: ObservableObject {
         }
         persistKey = persistUsing
         let savedIds = Defaults[persistUsing].sorted()
-        guard !savedIds.isEmpty else { return }
-        let fetchedZimFiles: [ZimFile] = Database.shared.viewContext.performAndWait {
-            let fetchRequest = ZimFile.fetchRequest(fileIDs: savedIds)
-            return try? fetchRequest.execute()
-        } ?? []
-        
-        selectedZimFiles = Set(fetchedZimFiles)
+        selectedZimFileIds = Set(savedIds)
     }
     
-    func toggleMultiSelect(of zimFile: ZimFile) {
+    func toggleMultiSelect(of zimFileId: UUID) {
         guard FeatureFlags.hasLibrary else { return }
-        if selectedZimFiles.contains(zimFile) {
-            selectedZimFiles.remove(zimFile)
+        if selectedZimFileIds.contains(zimFileId) {
+            selectedZimFileIds.remove(zimFileId)
         } else {
-            selectedZimFiles.insert(zimFile)
+            selectedZimFileIds.insert(zimFileId)
         }
     }
     
-    func singleSelect(zimFile: ZimFile) {
-        selectedZimFiles = Set([zimFile])
+    func singleSelect(zimFileId: UUID) {
+        selectedZimFileIds = Set([zimFileId])
     }
     
     func reset() {
-        selectedZimFiles.removeAll()
+        selectedZimFileIds.removeAll()
     }
     
-    func isSelected(_ zimFile: ZimFile) -> Bool {
+    func isSelected(_ zimFileId: UUID) -> Bool {
         guard FeatureFlags.hasLibrary else { return true }
-        return selectedZimFiles.contains(zimFile)
+        return selectedZimFileIds.contains(zimFileId)
     }
     
-    func intersection(with zimFiles: Set<ZimFile>) {
-        selectedZimFiles = selectedZimFiles.intersection(zimFiles)
+    func intersection(with zimFileIds: Set<UUID>) {
+        selectedZimFileIds = selectedZimFileIds.intersection(zimFileIds)
     }
 }
 
 @MainActor
 final class SelectedZimFileViewModel: ObservableObject {
-    @Published var selectedZimFile: ZimFile?
+    @Published var selectedZimFileId: UUID?
     
     func reset() {
-        selectedZimFile = nil
+        selectedZimFileId = nil
     }
     
-    func isSelected(_ zimFile: ZimFile) -> Bool {
-        selectedZimFile == zimFile
+    func isSelected(_ zimFileId: UUID) -> Bool {
+        selectedZimFileId == zimFileId
     }
 }
