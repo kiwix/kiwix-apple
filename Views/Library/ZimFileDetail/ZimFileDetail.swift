@@ -26,6 +26,7 @@ struct ZimFileDetail: View {
     @Default(.downloadUsingCellular) private var downloadUsingCellular
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var navigation: NavigationViewModel
+    @Environment(\.openURL) private var openURL
     @ObservedObject var zimFile: ZimFile
     @ObservedObject private var zimIntegrityModel = ZimIntegrityModel()
     @State private var integrityTask: Task<Void, Error>?
@@ -361,7 +362,7 @@ struct ZimFileDetail: View {
             case .notEnough:
                 Button(role: .cancel, action: {}, label: { Text(LocalString.common_button_abort) })
                 Button(action: {
-                    // TODO
+                    goToSystemStorage()
                 }, label: { Text(LocalString.common_button_storage) })
             case .lessThanAGig:
                 Button(role: .cancel, action: {}, label: { Text(LocalString.common_button_abort) })
@@ -375,7 +376,7 @@ struct ZimFileDetail: View {
                     }
                 }, label: { Text(LocalString.zim_file_action_download_button_anyway) })
                 Button(action: {
-                    // TODO
+                    goToSystemStorage()
                 }, label: { Text(LocalString.common_button_storage) })
             default:
                 EmptyView()
@@ -432,6 +433,18 @@ struct ZimFileDetail: View {
     @ViewBuilder
     private var id: some View {
         Attribute(title: LocalString.zim_file_detail_id_title, detail: String(zimFile.fileID.uuidString.prefix(8)))
+    }
+    
+    private func goToSystemStorage() {
+        #if os(macOS)
+        if let url = URL(string: "x-apple.systempreferences:com.apple.settings.Storage") {
+            openURL(url)
+        }
+        #else
+        if let url = URL(string: UIApplication.openSettingsURLString) {
+            openURL(url)
+        }
+        #endif
     }
 }
 // swiftlint:enable file_length
