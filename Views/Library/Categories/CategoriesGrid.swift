@@ -24,6 +24,8 @@ struct CategoriesGrid: View {
     @Default(.libraryLanguageCodes) private var libraryLanguageCodes
     @State private var categories: [Category]
     let dismiss: (@MainActor @Sendable () -> Void)?
+    private static let columns: [GridItem] = [GridItem(.adaptive(minimum: 250, maximum: 500), spacing: 12)]
+    private static let columnSpacing: CGFloat? = nil
     
     init(dismiss: (@MainActor @Sendable () -> Void)?) {
         let selectedCode = Defaults[.libraryLanguageCodes].first ?? "eng"
@@ -35,34 +37,31 @@ struct CategoriesGrid: View {
     var body: some View {
         Group {
             if searchText.isEmpty {
-                CategorySection(title: LocalString.explore_categories_section_title) {
-                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 12),
-                                        GridItem(.flexible())], spacing: 12) {
-                        ForEach(categories) { category in
-                            NavigationLink {
+                LazyVGrid(columns: Self.columns, spacing: Self.columnSpacing) {
+                    ForEach(categories) { category in
+                        NavigationLink {
 #if os(macOS)
-                                DetailSidePanel(content: {
-                                    ZimFileSingleCategory(
-                                        category: category,
-                                        selectedLanguage: $selectedLanguage,
-                                        libraryLanguageCodes: $libraryLanguageCodes,
-                                        dimiss: self.dismiss
-                                    )})
-#else
+                            DetailSidePanel(content: {
                                 ZimFileSingleCategory(
                                     category: category,
                                     selectedLanguage: $selectedLanguage,
                                     libraryLanguageCodes: $libraryLanguageCodes,
                                     dimiss: self.dismiss
-                                )
+                                )})
+#else
+                            ZimFileSingleCategory(
+                                category: category,
+                                selectedLanguage: $selectedLanguage,
+                                libraryLanguageCodes: $libraryLanguageCodes,
+                                dimiss: self.dismiss
+                            )
 #endif
-                            } label: {
-                                CategoryGridCell(category: category)
-                            }
-                            #if os(macOS)
-                            .tint(Color.accentColor)
-                            #endif
+                        } label: {
+                            CategoryGridCell(category: category)
                         }
+#if os(macOS)
+                        .tint(Color.accentColor)
+#endif
                     }
                 }
                 .modifier(GridCommon(edges: .all))
@@ -126,39 +125,18 @@ extension ToolbarItemPlacement {
     }
 }
 
-struct CategorySection<Content: View>: View {
-    private let title: String
-    private let contentView: () -> Content
-    
-    init(title: String, @ViewBuilder content: @escaping () -> Content) {
-        self.title = title
-        contentView = content
-    }
-    
-    var body: some View {
-        VStack(alignment: .leading) {
-            Text(title)
-                .font(.title3)
-                .bold()
-                .multilineTextAlignment(.leading)
-                .padding(.leading)
-            contentView()
-        }
-    }
-    
-}
-
 struct CategoryGridCell: View {
     let category: Category
     
     var body: some View {
         HStack {
             Label(title: {
-                Text(category.name)
+//                Text(category.name)
+                Text("")
             }, icon: {
-                Favicon(category: category).frame(width: 32, height: 32)
+                Favicon(category: category).frame(width: 20, height: 20)
             })
-            .padding()
+            .padding(.vertical)
             Spacer()
         }
 //        Label(title: category.name, icon: Favicon(category: category))
