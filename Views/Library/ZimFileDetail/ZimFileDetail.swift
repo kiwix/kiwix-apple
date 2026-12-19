@@ -26,11 +26,12 @@ struct ZimFileDetail: View {
     @Default(.downloadUsingCellular) private var downloadUsingCellular
     @Environment(\.dismiss) var dismiss
     @EnvironmentObject var navigation: NavigationViewModel
+    @Environment(\.openURL) private var openURL
     @ObservedObject var zimFile: ZimFile
     @ObservedObject private var zimIntegrityModel = ZimIntegrityModel()
     @State private var integrityTask: Task<Void, Error>?
     @State private var isPresentingDeleteAlert = false
-    @State private var isPresentingDownloadAlert = false
+    @State private var downloadSpaceAlert: SpaceForDownload?
     @State private var isPresentingFileLocator = false
     @State private var isPresentingUnlinkAlert = false
     @State private var isPresentingIntegrityCheckAlert = false
@@ -343,37 +344,48 @@ struct ZimFileDetail: View {
 
     private var downloadAction: some View {
         Action(title: LocalString.zim_file_action_download_title) {
-            if let freeSpace = freeSpace, zimFile.size >= freeSpace - 1_000_000_000 {
-                isPresentingDownloadAlert = true
-            } else {
+            switch await DownloadService.shared.availableFreeSpaceForDownload(fileSize: zimFile.size) {
+            case .unknown, .plenty:
+                downloadSpaceAlert = nil
+                // start download
                 let fileID = zimFile.fileID
                 Task {
                     await DownloadService.shared.start(zimFileID: fileID,
                                                        allowsCellularAccess: downloadUsingCellular)
                 }
+            case let .lessThanAGig(space), let .notEnough(space):
+                Log.DownloadService.warning("\(space.debugLog())")
+                downloadSpaceAlert = space
             }
-        }.alert(isPresented: $isPresentingDownloadAlert) {
-            Alert(
-                title: Text(LocalString.zim_file_action_download_warning_title),
-                message: Text({
-                    if let freeSpace = freeSpace, zimFile.size > freeSpace {
-                        return LocalString.zim_file_action_download_warning_message
-                    } else {
-                        return LocalString.zim_file_action_download_warning_message1
-                    }
-                }()),
-                primaryButton: .default(Text(LocalString.zim_file_action_download_button_anyway)) {
-                    let fileID = zimFile.fileID
-                    Task {
-                        await DownloadService.shared.start(
+        }.alert(
+            downloadSpaceAlert?.alertTitle() ?? "",
+            item: $downloadSpaceAlert,
+            actions: { (space: SpaceForDownload) in
+                switch space.state() {
+                case .notEnough:
+                    Button(role: .cancel, action: {}, label: { Text(LocalString.common_button_abort) })
+                    Button(action: {
+                        goToSystemStorage()
+                    }, label: { Text(LocalString.common_button_storage) })
+                case .lessThanAGig:
+                    Button(role: .cancel, action: {}, label: { Text(LocalString.common_button_abort) })
+                    Button(action: {
+                        let fileID = zimFile.fileID
+                        Task {
+                            await DownloadService.shared.start(
                                 zimFileID: fileID,
                                 allowsCellularAccess: downloadUsingCellular
-                        )
-                    }
-                },
-                secondaryButton: .cancel()
-            )
-        }
+                            )
+                        }
+                    }, label: { Text(LocalString.zim_file_action_download_button_anyway) })
+                    Button(action: {
+                        goToSystemStorage()
+                    }, label: { Text(LocalString.common_button_storage) })
+                default:
+                    EmptyView()
+                }
+            },
+            message: { space in Text(space.warningTexts().joined(separator: "\n")) })
         #if os(macOS)
         .buttonStyle(.borderedProminent)
         #endif
@@ -426,9 +438,17 @@ struct ZimFileDetail: View {
     private var id: some View {
         Attribute(title: LocalString.zim_file_detail_id_title, detail: String(zimFile.fileID.uuidString.prefix(8)))
     }
-
-    private var freeSpace: Int64? {
-        DownloadService.shared.availableFreeSpace()
+    
+    private func goToSystemStorage() {
+        #if os(macOS)
+        if let url = URL(string: "x-apple.systempreferences:com.apple.settings.Storage") {
+            openURL(url)
+        }
+        #else
+        if let url = URL(string: UIApplication.openSettingsURLString) {
+            openURL(url)
+        }
+        #endif
     }
 }
 // swiftlint:enable file_length

@@ -113,6 +113,7 @@ final class DownloadSessionDelegate: NSObject, URLSessionDownloadDelegate {
         guard !didUserForceQuit else {
             // in case of a download which was cancelled in user force quiting the app,
             // do not show an error, but auto-restart it
+            Log.DownloadService.debug("download will auto-restart for: \(zimFileID)")
             Task { @MainActor in
                 await DownloadService.shared.resume(zimFileID: zimFileID)
             }
