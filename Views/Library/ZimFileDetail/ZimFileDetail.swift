@@ -30,7 +30,7 @@ struct ZimFileDetail: View {
     @ObservedObject private var zimIntegrityModel = ZimIntegrityModel()
     @State private var integrityTask: Task<Void, Error>?
     @State private var isPresentingDeleteAlert = false
-    @State private var isPresentingDownloadAlert = false
+    @State private var downloadSpaceAlert: SpaceForDownload?
     @State private var isPresentingFileLocator = false
     @State private var isPresentingUnlinkAlert = false
     @State private var isPresentingIntegrityCheckAlert = false
@@ -343,24 +343,24 @@ struct ZimFileDetail: View {
 
     private var downloadAction: some View {
         Action(title: LocalString.zim_file_action_download_title) {
-            if let freeSpace = freeSpace, zimFile.size >= freeSpace - 1_000_000_000 {
-                isPresentingDownloadAlert = true
-            } else {
+            switch await DownloadService.shared.availableFreeSpaceForDownload(fileSize: zimFile.size) {
+            case .unknown, .plenty:
+                downloadSpaceAlert = nil
+                // start download
                 let fileID = zimFile.fileID
                 Task {
                     await DownloadService.shared.start(zimFileID: fileID,
                                                        allowsCellularAccess: downloadUsingCellular)
                 }
+            case let .lessThanAGig(space), let .notEnough(space):
+                Log.DownloadService.warning("\(space.debugLog())")
+                downloadSpaceAlert = space
             }
-        }.alert(isPresented: $isPresentingDownloadAlert) {
+        }.alert(item: $downloadSpaceAlert) { space in
             Alert(
                 title: Text(LocalString.zim_file_action_download_warning_title),
                 message: Text({
-                    if let freeSpace = freeSpace, zimFile.size > freeSpace {
-                        return LocalString.zim_file_action_download_warning_message
-                    } else {
-                        return LocalString.zim_file_action_download_warning_message1
-                    }
+                    space.warningTexts().joined(separator: "\n")
                 }()),
                 primaryButton: .default(Text(LocalString.zim_file_action_download_button_anyway)) {
                     let fileID = zimFile.fileID
@@ -425,10 +425,6 @@ struct ZimFileDetail: View {
     @ViewBuilder
     private var id: some View {
         Attribute(title: LocalString.zim_file_detail_id_title, detail: String(zimFile.fileID.uuidString.prefix(8)))
-    }
-
-    private var freeSpace: Int64? {
-        DownloadService.shared.availableFreeSpace()
     }
 }
 // swiftlint:enable file_length

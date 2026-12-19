@@ -56,21 +56,19 @@ final class DownloadService {
     // MARK: - Heartbeat
     
     /// Restart heartbeat if there are unfinished download task
-    func restartHeartbeatIfNeeded() async {
-        var inProgressIDs = Set<UUID>()
-        let (_, _, downloadTasks) = await session.tasks
-        for task in downloadTasks {
-            guard let taskDescription = task.taskDescription,
-                  let zimFileID = UUID(uuidString: taskDescription) else { continue }
-            inProgressIDs.insert(zimFileID)
-            Task { @MainActor [weak progress] in
-                progress?.updateFor(uuid: zimFileID,
-                                    downloaded: task.countOfBytesReceived,
-                                    total: task.countOfBytesExpectedToReceive)
+    func restartHeartbeatIfNeeded() {
+        session.getTasksWithCompletionHandler { [weak progress] _, _, downloadTasks in
+            guard downloadTasks.count > 0 else { return }
+            for task in downloadTasks {
+                guard let taskDescription = task.taskDescription,
+                      let zimFileID = UUID(uuidString: taskDescription) else { continue }
+                Task { @MainActor [weak progress] in
+                    progress?.updateFor(uuid: zimFileID,
+                                        downloaded: task.countOfBytesReceived,
+                                        total: task.countOfBytesExpectedToReceive)
+                }
             }
         }
-        // remove old progresses without a downloadTask:
-        progress.removeNotMatching(inProgressIDs)
     }
     
     // MARK: - Download Actions
@@ -157,8 +155,6 @@ final class DownloadService {
         let (_, _, downloadTasks) = await session.tasks
         if let task = downloadTasks.filter({ $0.taskDescription == zimFileID.uuidString }).first {
             task.cancel()
-        } else {
-            progress.resetFor(uuid: zimFileID)
         }
         downloadManager.deleteDownloadTask(zimFileID: zimFileID)
     }
@@ -213,14 +209,7 @@ final class DownloadService {
             .first?.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
             .volumeAvailableCapacityForImportantUsage
         guard let fullFreeSpace else { return nil }
-        let totalDownloadSize = progress.totalDownloadSize()
-        
-        let freeSpaceDesc = ByteCountFormatter.string(fromByteCount: fullFreeSpace, countStyle: .file)
-        let downloadDesc = ByteCountFormatter.string(fromByteCount: totalDownloadSize, countStyle: .file)
-        
-        Log.DownloadService.debug("free space: \(freeSpaceDesc) vs: already downloading: \(downloadDesc)")
-
-        return fullFreeSpace - totalDownloadSize
+        return fullFreeSpace - progress.totalDownloadSize()
     }
     
     // MARK: - Notification

@@ -171,6 +171,9 @@
 "zim_file.action.download.warning.title" = "Space Warning";
 "zim_file.action.download.warning.message" = "There might not be enough space on your device for this ZIM file.";
 "zim_file.action.download.warning.message1" = "There would be less than 1GB space left after the ZIM file is downloaded.";
+"zim_file.action.download.warning.free_space" = "Free space: %@";
+"zim_file.action.download.warning.downloads_in_progress" = "Downloads already in progress: %@";
+"zim_file.action.download.warning.to_be_downloaded" = "To be downloaded: %@";
 "zim_file.action.download.button.anyway" = "Download Anyway";
 "zim_file.action.integrity_check.title" = "Check";
 "zim_file.action.integrity_recheck.title" = "Recheck";
