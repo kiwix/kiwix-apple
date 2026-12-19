@@ -301,6 +301,9 @@ final class ZimFile: NSManagedObject {
         static func notDownloaded() -> NSPredicate {
             NSPredicate(format: "fileURLBookmark == nil")
         }
+        static func notInDownloadPogress() -> NSPredicate {
+            NSPredicate(format: "downloadTask == nil")
+        }
         static func notMissing() -> NSPredicate {
             NSPredicate(format: "isMissing == false")
         }

@@ -15,7 +15,7 @@
 
 import SwiftUI
 
-extension ZimFileDetail {
+extension ZimFileDetailImp {
     
     struct DownloadTaskDetail: View {
         @ObservedObject var downloadZimFile: ZimFile

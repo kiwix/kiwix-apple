@@ -15,7 +15,7 @@
 
 import SwiftUI
 
-extension ZimFileDetail {
+extension ZimFileDetailImp {
     struct ServiceWorkerWarning: View {
         var body: some View {
             Label {

@@ -268,6 +268,7 @@ total: \(totalCount, privacy: .public)
         return await parser.results()
     }
 
+    // swiftlint:disable:next function_body_length
     private func process(parsed: Parsed) async throws {
         // Sync the local DB entries with the parsed feed:
         // 0) get all downloaded ids from the local DB
@@ -283,20 +284,26 @@ total: \(totalCount, privacy: .public)
     
         do {
             // 1) delete not downloaded entries from the DB
-            let deleteCount: Int = try await Database.shared.viewContext.perform(schedule: .enqueued) {
+            let viewContext = Database.shared.viewContext
+            let deletedObjectIds: [NSManagedObjectID] = try await viewContext.perform(
+                schedule: .enqueued
+            ) {
                 let fetchRequest: NSFetchRequest<NSFetchRequestResult> = ZimFile.fetchRequest()
-                fetchRequest.predicate = ZimFile.Predicate.notDownloaded()
+                fetchRequest.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+                    ZimFile.Predicate.notDownloaded(),
+                    ZimFile.Predicate.notInDownloadPogress()
+                ])
                 let deleteRequest = NSBatchDeleteRequest(fetchRequest: fetchRequest)
-                deleteRequest.resultType = .resultTypeCount
+                deleteRequest.resultType = .resultTypeObjectIDs
                 let context = Database.shared.viewContext
                 if let result = try context.execute(deleteRequest) as? NSBatchDeleteResult {
-                    return result.result as? Int ?? 0
+                    return result.result as? [NSManagedObjectID] ?? []
                 }
-                return 0
+                return []
             }
             
             // 2) insert new entries from the feed, exluding the already downloaded ones
-            let insertCount: Int = try await Database.shared.viewContext.perform(schedule: .enqueued) {
+            let insertedObjectIds: [NSManagedObjectID] = try await viewContext.perform(schedule: .enqueued) {
                 var zimFileIDs = insertIds
                 let insertRequest = NSBatchInsertRequest(
                     entity: ZimFile.entity(),
@@ -311,17 +318,28 @@ total: \(totalCount, privacy: .public)
                         return true
                     }
                 )
-                insertRequest.resultType = .count
-                let context = Database.shared.viewContext
-                if let result = try context.execute(insertRequest) as? NSBatchInsertResult {
-                    return result.result as? Int ?? 0
+                insertRequest.resultType = .objectIDs
+                if let result = try viewContext.execute(insertRequest) as? NSBatchInsertResult {
+                    return result.result as? [NSManagedObjectID] ?? []
                 } else {
-                    return 0
+                    return []
                 }
             }
             
-            syncCount.inserted = UInt(insertCount)
-            syncCount.deleted = UInt(deleteCount)
+            syncCount.inserted = UInt(insertedObjectIds.count)
+            syncCount.deleted = UInt(deletedObjectIds.count)
+            if insertedObjectIds.count > 0 || deletedObjectIds.count > 0 {
+                await MainActor.run {
+                    let context = Database.shared.viewContext
+                    NSManagedObjectContext
+                        .mergeChanges(
+                            fromRemoteContextSave: [
+                                NSDeletedObjectIDsKey: deletedObjectIds,
+                                NSInsertedObjectIDsKey: insertedObjectIds],
+                            into: [context]
+                        )
+                }
+            }
         } catch {
             Log.OPDS.error("Error saving OPDS Data: \(error.localizedDescription, privacy: .public)")
             throw LibraryRefreshError.process

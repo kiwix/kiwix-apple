@@ -60,7 +60,7 @@ struct ZimFilesCategoryResult: View {
                         LibraryZimFileContext(
                             content: { ZimFileCell(
                                 zimFile,
-                                isSelected: selection.isSelected(zimFile)
+                                isSelected: selection.isSelected(zimFile.fileID)
                             )},
                             zimFile: zimFile,
                             selection: selection,
