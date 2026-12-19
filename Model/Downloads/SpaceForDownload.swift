@@ -46,7 +46,7 @@ struct SpaceForDownload: Identifiable {
         case .notEnough:
             return LocalString.zim_file_action_download_alert_title
         case .lessThanAGig:
-            return LocalString.zim_file_action_download_alert_title
+            return LocalString.zim_file_action_download_warning_title
         default:
             assertionFailure("should not be reached")
             return ""
