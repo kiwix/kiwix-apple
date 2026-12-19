@@ -87,7 +87,6 @@
 "zim_file_cell.page_count" = "%@ halaman";
 "zim_file_cell.media_count" = "%@ media";
 "zim_file_missing_indicator.help" = "Berkas Zim hilang.";
-"explore.categories.section.title" = "Kategori";
 "hotspot.action.start_hotspot.title" = "Mulai Hotspot";
 "hotspot.action.stop_hotspot.title" = "Hentikan Hotspot";
 "hotspot.select_zim_files.message" = "Pilih file ZIM untuk memulai layanan Hotspot Anda.";

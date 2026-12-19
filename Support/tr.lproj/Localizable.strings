@@ -87,7 +87,6 @@
 "zim_file_cell.page_count" = "%@ sayfa";
 "zim_file_cell.media_count" = "%@ medya";
 "zim_file_missing_indicator.help" = "Zim dosyası eksik.";
-"explore.categories.section.title" = "Kategoriler";
 "hotspot.action.start_hotspot.title" = "Paylaşım/Hotspot Başlat";
 "hotspot.action.stop_hotspot.title" = "Paylaşım/Hotspot durdur";
 "hotspot.settings.port_number" = "Port numarası";

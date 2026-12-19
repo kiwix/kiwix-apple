@@ -86,7 +86,6 @@
 "zim_file_cell.page_count" = "صفحات %@";
 "zim_file_cell.media_count" = "%@ الوسائط";
 "zim_file_missing_indicator.help" = "ملف زيم مفقود";
-"explore.categories.section.title" = "تصنيفات";
 "zim_file.action.reveal_in_finder.title" = "كشف في الباحث";
 "zim_file.action.unlink.message" = "ستُحذف جميع المقالات المرجعية المرتبطة بهذا الملف، ما عدا الملف الأصلي الذي سيبقى في مكانه.";
 "zim_file.action.unlink.button.title" = "إلغاء الرابط";

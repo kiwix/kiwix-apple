@@ -89,7 +89,6 @@
 "zim_file_cell.page_count" = "문서 %@개";
 "zim_file_cell.media_count" = "미디어 %@개";
 "zim_file_missing_indicator.help" = "Zim 파일이 없습니다.";
-"explore.categories.section.title" = "분류";
 "hotspot.action.start_hotspot.title" = "핫스팟 시작";
 "hotspot.action.stop_hotspot.title" = "핫스팟 중지";
 "hotspot.settings.port_number" = "포트 번호";
