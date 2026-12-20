@@ -97,6 +97,7 @@ struct CategoriesGrid: View {
             placement: SearchFieldPlacement.inNavBarDrawer(),
             prompt: LocalString.common_search
         )
+        .searchPresentationToolbarBehavior(.avoidHidingContent)
         .toolbar {
             ToolbarItem(placement: ToolbarItemPlacement.forLanguageButton()) {
                 ToggleAroundLanguageButton(items: $libraryLanguageCodes, selection: $selectedLanguage)
