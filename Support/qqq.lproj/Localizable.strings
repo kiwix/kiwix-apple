@@ -88,7 +88,6 @@
 "zim_file_cell.page_count" = "Part of the ZIM file description, when we list ZIM files (as card results), eg: '246K articles', the parameter is the number to display";
 "zim_file_cell.media_count" = "Part of the ZIM file description, when we list ZIM files (as card results), eg: '242 media', the paremeter is the number to display";
 "zim_file_missing_indicator.help" = "Accessibility label for a warning (!) icon";
-"explore.categories.section.title" = "Page title where the user can explore the list of categories of the downloadable online content";
 "hotspot.action.start_hotspot.title" = "A button title to start the Kiwix Hotspot with the selected files";
 "hotspot.action.stop_hotspot.title" = "A button title to stop the Kiwix Hotspot";
 "hotspot.settings.port_number" = "Label for setting the default port number for Kiwix Hotspot in settings. Eg: Port number: 4567";

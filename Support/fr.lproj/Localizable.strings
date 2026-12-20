@@ -103,7 +103,6 @@
 "zim_file_cell.page_count" = "%@ pages";
 "zim_file_cell.media_count" = "%@ médias";
 "zim_file_missing_indicator.help" = "Le fichier Zim est manquant.";
-"explore.categories.section.title" = "Catégories";
 "hotspot.action.start_hotspot.title" = "Démarrer le point d’accès";
 "hotspot.action.stop_hotspot.title" = "Arrêter le point d’accès";
 "hotspot.settings.port_number" = "Numéro de port";

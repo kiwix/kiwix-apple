@@ -35,34 +35,29 @@ struct CategoriesGrid: View {
     var body: some View {
         Group {
             if searchText.isEmpty {
-                CategorySection(title: LocalString.explore_categories_section_title) {
-                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 160, maximum: 320)),
-                                        GridItem(.adaptive(minimum: 160, maximum: 320))]) {
-                        ForEach(categories) { category in
-                            NavigationLink {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 250, maximum: 500), spacing: 12)]) {
+                    ForEach(categories) { category in
+                        NavigationLink {
 #if os(macOS)
-                                DetailSidePanel(content: {
-                                    ZimFileSingleCategory(
-                                        category: category,
-                                        selectedLanguage: $selectedLanguage,
-                                        libraryLanguageCodes: $libraryLanguageCodes,
-                                        dimiss: self.dismiss
-                                    )})
-#else
+                            DetailSidePanel(content: {
                                 ZimFileSingleCategory(
                                     category: category,
                                     selectedLanguage: $selectedLanguage,
                                     libraryLanguageCodes: $libraryLanguageCodes,
                                     dimiss: self.dismiss
-                                )
+                                )})
+#else
+                            ZimFileSingleCategory(
+                                category: category,
+                                selectedLanguage: $selectedLanguage,
+                                libraryLanguageCodes: $libraryLanguageCodes,
+                                dimiss: self.dismiss
+                            )
 #endif
-                            } label: {
-                                CategoryGridCell(category: category)
-                            }
-                            #if os(macOS)
-                            .tint(Color.accentColor)
-                            #endif
+                        } label: {
+                            CategoryGridCell(category: category)
                         }
+                        .buttonStyle(.plain)
                     }
                 }
                 .modifier(GridCommon(edges: .all))
@@ -126,44 +121,26 @@ extension ToolbarItemPlacement {
     }
 }
 
-struct CategorySection<Content: View>: View {
-    private let title: String
-    private let contentView: () -> Content
-    
-    init(title: String, @ViewBuilder content: @escaping () -> Content) {
-        self.title = title
-        contentView = content
-    }
-    
-    var body: some View {
-        VStack(alignment: .leading) {
-            Text(title)
-                .font(.title3)
-                .bold()
-                .multilineTextAlignment(.leading)
-                .padding(.leading)
-            contentView()
-        }
-    }
-    
-}
-
 struct CategoryGridCell: View {
     let category: Category
+    @State private var isHovering: Bool = false
     
     var body: some View {
         HStack {
-            Text(category.name)
-                .padding()
+            Label(title: {
+                Text(category.name)
+                    .fontWeight(.semibold)
+                    .foregroundColor(.primary)
+                    .lineLimit(2)
+            }, icon: {
+                Favicon(category: category, includeBackground: false).frame(height: 20)
+            })
             Spacer()
         }
-        #if os(iOS)
-        .background(CellBackground.colorFor(isHovering: false),
-                    in: RoundedRectangle(
-                        cornerSize: CGSize(width: 4, height: 4),
-                        style: .continuous
-                    ))
-        #endif
+        .padding()
+        .background(CellBackground.colorFor(isHovering: isHovering, isSelected: false))
+        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        .onHover { self.isHovering = $0 }
     }
     
 }
