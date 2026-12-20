@@ -147,6 +147,7 @@ targets:
         # see: https://developer.apple.com/documentation/security/accessing-files-from-the-macos-app-sandbox
     sources:
       - path: Tests
+      - path: test-zim/test.zim
     dependencies:
       - target: Kiwix
 

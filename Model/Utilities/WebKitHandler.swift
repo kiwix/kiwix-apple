@@ -16,17 +16,6 @@
 import os
 import WebKit
 
-enum RangeRequestError: Error {
-    case invalidRange
-}
-
-/// Skipping handling for HTTP 206 Partial Content
-/// For video playback, WebKit makes a large amount of requests with small byte range (e.g. 8 bytes)
-/// to retrieve content of the video.
-/// As a result of the large volume of small requests, CPU usage will be very high,
-/// which can result in app or webpage frozen.
-/// To mitigate, opting for the less "broken" behavior of ignoring Range header
-/// until WebKit behavior is changed.
 final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
     static let ZIMScheme = "zim"
     @MainActor private var startedTasks: [Int: Bool] = [:]
@@ -81,19 +70,19 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
             return
         }
         guard let metaData = await contentMetaData(for: url) else {
-            sendHTTPErrorResponse(urlSchemeTask, url: url, status: .code404)
+            sendHTTPErrorResponse(urlSchemeTask, url: url, error: .notFound)
             return
         }
         let requestedRange: ClosedRange<UInt>?
         do {
-            requestedRange = try rangeFrom(request)
+            requestedRange = try ByteRanges.requestedRange(in: request, contentLength: metaData.size)
         } catch {
-            sendHTTPErrorResponse(urlSchemeTask, url: url, status: .code400)
+            sendHTTPErrorResponse(urlSchemeTask, url: url, error: .range(error, contentLength: metaData.size))
             return
         }
 
         guard let dataStream = await dataStream(for: url, metaData: metaData, requestedRange: requestedRange) else {
-            sendHTTPErrorResponse(urlSchemeTask, url: url, status: .code404)
+            sendHTTPErrorResponse(urlSchemeTask, url: url, error: .notFound)
             return
         }
         
@@ -122,20 +111,6 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
         stopFor(urlSchemeTask.hash)
     }
 
-    // MARK: Range request detection
-
-    private func rangeFrom(_ request: URLRequest) throws -> ClosedRange<UInt>? {
-        guard let range = request.allHTTPHeaderFields?["Range"] as? String else {
-            return nil
-        }
-        let parts = range.components(separatedBy: ["=", "-"])
-        guard parts.count > 1, let rangeStart = UInt(parts[1]) else {
-            throw RangeRequestError.invalidRange
-        }
-        let rangeEnd = parts.count == 3 ? UInt(parts[2]) ?? 0 : 0
-        return rangeStart...rangeEnd+1
-    }
-
     // MARK: Reading content
 
     private func dataStream(
@@ -157,7 +132,7 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
     /// The list of ranges we should use to stream data
     /// - Parameter metaData: the URLContentMetaData from the ZIM file content
     /// - Returns: If the data is larger than 2MB, it returns the "chunks" that should be read,
-    /// otherwise returns the full range 0...metaData.size
+    /// otherwise returns a single chunk for the requested bytes.
     private func rangesForDataStreaming(
         _ metaData: URLContentMetaData,
         requestedRange: ClosedRange<UInt>?
@@ -165,7 +140,7 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
         let size2MB: UInt = 2_097_152 // 2MB
         if let requested = requestedRange {
             return ByteRanges.rangesFor(
-                contentLength: requested.upperBound - requested.lowerBound,
+                contentLength: ByteRanges.length(of: requested),
                 rangeSize: size2MB,
                 start: requested.lowerBound
             )
@@ -199,14 +174,9 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
     // MARK: Error response
 
     @MainActor
-    private func sendHTTPErrorResponse(_ urlSchemeTask: WKURLSchemeTask, url: URL, status: StatusCode) {
+    private func sendHTTPErrorResponse(_ urlSchemeTask: WKURLSchemeTask, url: URL, error: HTTPError) {
         guard isStartedFor(urlSchemeTask.hash) else { return }
-        if let response = HTTPURLResponse(
-            url: url,
-            statusCode: status.rawValue,
-            httpVersion: "HTTP/1.1",
-            headerFields: nil
-        ) {
+        if let response = error.response(for: url) {
             urlSchemeTask.didReceive(response)
             urlSchemeTask.didFinish()
         } else {
@@ -215,8 +185,23 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
         stopFor(urlSchemeTask.hash)
     }
 
-    private enum StatusCode: Int {
-        case code400 = 400
-        case code404 = 404
+    enum HTTPError {
+        case notFound
+        case range(ByteRanges.RequestError, contentLength: UInt)
+
+        func response(for url: URL) -> HTTPURLResponse? {
+            let statusCode: Int
+            var headers: [String: String] = [:]
+            switch self {
+            case .notFound:
+                statusCode = 404
+            case .range(.invalid, _):
+                statusCode = 400
+            case .range(.unsatisfiable, let size):
+                statusCode = 416
+                headers["Content-Range"] = "bytes */\(size)"
+            }
+            return HTTPURLResponse(url: url, statusCode: statusCode, httpVersion: "HTTP/1.1", headerFields: headers)
+        }
     }
 }
