@@ -45,8 +45,8 @@ enum LibraryState {
 
 // MARK: LibraryViewModel
 
-@MainActor
-final class LibraryViewModel: ObservableObject {
+// swiftlint:disable:next type_body_length
+@MainActor final class LibraryViewModel: ObservableObject {
     private struct SyncCount {
         var inserted: UInt = 0
         var deleted: UInt = 0
@@ -216,14 +216,21 @@ total: \(totalCount, privacy: .public)
         // the device language is on the list of languages from the feed
         // If all that fails: fallback to English, where most of the content is
         let fallbackToEnglish = "eng"
-        let deviceLang = Locale.current.language.languageCode?.identifier(.alpha3)
+        let deviceLanguages = if #available(macOS 26, iOS 26, *) {
+            Locale.preferredLocales.compactMap { $0.language.languageCode?.identifier(.alpha3) }
+        } else {
+            Locale.preferredLanguages.compactMap { Locale.LanguageCode($0).identifier(.alpha3) }
+        }
         // convert it to a set, so we can use the same validation function
-        let deviceLangSet = Set<String>([deviceLang].compactMap { $0 })
-        let validDefaults = LanguagesConverter.convert(codes: deviceLangSet, validCodes: validCodes)
+        let validDefaults = LanguagesConverter.convert(codes: Set(deviceLanguages), validCodes: validCodes)
         if validDefaults.isEmpty { // meaning the device language isn't valid (or nil)
             defaults[.libraryLanguageCodes] = [fallbackToEnglish]
         } else {
-            defaults[.libraryLanguageCodes] = validDefaults.sorted() // sorted, but just to make it an array
+            // order by system preferences, but filter out the invalid ones:
+            let validDeviceLanguages = deviceLanguages.filter {
+                validDefaults.contains($0)
+            }
+            defaults[.libraryLanguageCodes] = validDeviceLanguages
         }
     }
 
