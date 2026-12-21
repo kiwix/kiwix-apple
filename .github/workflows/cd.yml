@@ -227,7 +227,7 @@ jobs:
         chmod 600 $KIWIX_FILE_UPLOAD_SSH_KEY_PATH
 
     - name: Make DMG read-only to prevent future overwrites
-      if: github.event_name == 'release' && matrix.platform == 'macOS'
+      if: github.event_name == 'release' && matrix.platform == 'macOS' && matrix.destination == 'ftp' && contains(env.UPLOAD_TO, matrix.destination)
       run: chmod 0444 ${PWD}/kiwix-${VERSION}.dmg
 
     - name: Upload DMG
