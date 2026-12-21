@@ -50,6 +50,7 @@ extension Defaults.Keys {
     static let categoriesToLanguages = Key<[Category: Set<String>]>("categoriesToLanguages", default: [:])
     static let hasSeenCategories = Key<Bool>("hasSeenCategories", default: false)
     static let selectedCategory = Key<String?>("selectedCategory", default: nil)
+    static let selectedLanguage = Key<String?>("selectedLanguage", default: nil)
     
     static let hotspotPortNumber = Key<Int>("hotspotPortNumber", default: Hotspot.defaultPort)
     static let selectedHotspotIds = Key<Set<UUID>>("slectedHotspotIds", default: Set<UUID>())

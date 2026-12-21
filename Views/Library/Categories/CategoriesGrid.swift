@@ -23,10 +23,19 @@ struct CategoriesGrid: View {
     @State private var selectedLanguage: String
     @Default(.libraryLanguageCodes) private var libraryLanguageCodes
     @State private var categories: [Category]
+    @State private var selectedCategory: Category?
+    @State private var hasRestoredSelection = false
     let dismiss: (@MainActor @Sendable () -> Void)?
     
     init(dismiss: (@MainActor @Sendable () -> Void)?) {
-        let selectedCode = Defaults[.libraryLanguageCodes].first ?? "eng"
+        let enabledLanguageCodes: [String] = Defaults[.libraryLanguageCodes]
+        let savedLanguageCode: String? = Defaults[.selectedLanguage]
+        let selectedCode: String
+        if let savedLanguageCode, enabledLanguageCodes.contains(savedLanguageCode) {
+            selectedCode = savedLanguageCode
+        } else {
+            selectedCode = enabledLanguageCodes.first ?? "eng"
+        }
         self.dismiss = dismiss
         self.selectedLanguage = selectedCode
         self.categories = CategoriesToLanguages().categoriesIn(languageCode: selectedCode)
@@ -37,23 +46,8 @@ struct CategoriesGrid: View {
             if searchText.isEmpty {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 250, maximum: 500), spacing: 12)]) {
                     ForEach(categories) { category in
-                        NavigationLink {
-#if os(macOS)
-                            DetailSidePanel(content: {
-                                ZimFileSingleCategory(
-                                    category: category,
-                                    selectedLanguage: $selectedLanguage,
-                                    libraryLanguageCodes: $libraryLanguageCodes,
-                                    dimiss: self.dismiss
-                                )})
-#else
-                            ZimFileSingleCategory(
-                                category: category,
-                                selectedLanguage: $selectedLanguage,
-                                libraryLanguageCodes: $libraryLanguageCodes,
-                                dimiss: self.dismiss
-                            )
-#endif
+                        Button {
+                            selectedCategory = category
                         } label: {
                             CategoryGridCell(category: category)
                         }
@@ -80,12 +74,34 @@ struct CategoriesGrid: View {
 #endif
             }
         }
+        .navigationDestination(item: $selectedCategory) { category in
+#if os(macOS)
+            DetailSidePanel(content: {
+                ZimFileSingleCategory(
+                    category: category,
+                    selectedLanguage: $selectedLanguage,
+                    libraryLanguageCodes: $libraryLanguageCodes,
+                    dimiss: self.dismiss
+                )})
+#else
+            ZimFileSingleCategory(
+                category: category,
+                selectedLanguage: $selectedLanguage,
+                libraryLanguageCodes: $libraryLanguageCodes,
+                dimiss: self.dismiss
+            )
+#endif
+        }
         
 #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
 #endif
         .onChange(of: selectedLanguage) { _, newValue in
             categories = CategoriesToLanguages().categoriesIn(languageCode: newValue)
+            Defaults[.selectedLanguage] = newValue
+        }
+        .onChange(of: selectedCategory) { _, newValue in
+            Defaults[.selectedCategory] = newValue?.id
         }
         .onChange(of: libraryLanguageCodes) {
             if !libraryLanguageCodes.contains(selectedLanguage) {
@@ -105,10 +121,22 @@ struct CategoriesGrid: View {
             }
         }
         .onAppear {
+            restoreSelectionIfNeeded()
             Task {
                 await LibraryViewModel().start(isUserInitiated: false)
             }
         }
+    }
+    
+    /// Reopens the category the user was browsing before leaving the Explore tab.
+    /// Only done once per view instance, so that going back to the grid does not push it again.
+    private func restoreSelectionIfNeeded() {
+        guard !hasRestoredSelection else { return }
+        hasRestoredSelection = true
+        guard let savedCategoryId = Defaults[.selectedCategory],
+              let savedCategory = categories.first(where: { $0.id == savedCategoryId })
+        else { return }
+        selectedCategory = savedCategory
     }
 }
 
