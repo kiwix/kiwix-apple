@@ -81,4 +81,51 @@ final class LanguagesConverterTests: XCTestCase {
         ),
         .init(["ita"]))
     }
+
+    func testAlpha3CodeFromBCP47Identifiers() {
+        XCTAssertEqual(LanguagesConverter.alpha3Code(from: "en-US"), "eng")
+        XCTAssertEqual(LanguagesConverter.alpha3Code(from: "en-GB"), "eng")
+        XCTAssertEqual(LanguagesConverter.alpha3Code(from: "fr-FR"), "fra")
+        XCTAssertEqual(LanguagesConverter.alpha3Code(from: "pt-BR"), "por")
+        XCTAssertEqual(LanguagesConverter.alpha3Code(from: "zh-Hans-CN"), "zho")
+        XCTAssertEqual(LanguagesConverter.alpha3Code(from: "zh-Hant-TW"), "zho")
+    }
+
+    func testOrderedValidCodesDeduplicatesWhilePreservingOrder() {
+        XCTAssertEqual(
+            LanguagesConverter.orderedValidCodes(
+                from: ["eng", "eng", "fra"],
+                validCodes: ["eng", "fra"]
+            ),
+            ["eng", "fra"]
+        )
+        XCTAssertEqual(
+            LanguagesConverter.orderedValidCodes(
+                from: ["eng", "eng"],
+                validCodes: ["eng", "fra"]
+            ),
+            ["eng"]
+        )
+        XCTAssertEqual(
+            LanguagesConverter.orderedValidCodes(
+                from: ["jpn", "fra", "eng", "fra"],
+                validCodes: ["eng", "fra"]
+            ),
+            ["fra", "eng"]
+        )
+        XCTAssertEqual(
+            LanguagesConverter.orderedValidCodes(
+                from: ["fr-FR", "en-US", "fr", "invalid 1"],
+                validCodes: ["eng", "fra"]
+            ),
+            ["fra", "eng"]
+        )
+        XCTAssertEqual(
+            LanguagesConverter.orderedValidCodes(
+                from: ["invalid 1", "jpn"],
+                validCodes: ["eng", "fra"]
+            ),
+            []
+        )
+    }
 }

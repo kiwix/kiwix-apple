@@ -195,13 +195,11 @@ total: \(totalCount, privacy: .public)
         let languages = await Languages.fetch()
         let validCodes = Set<String>(languages.map { $0.code })
         // preserve only valid selections by:
-        // converting earlier user selections, and filtering out invalid ones
-        let validForUser = LanguagesConverter.convert(codes: Set(defaults[.libraryLanguageCodes]),
-                                                        validCodes: validCodes)
-        // save it back to user defaults, but preserve the ordering
-        defaults[.libraryLanguageCodes] = defaults[.libraryLanguageCodes].filter { code in
-            validForUser.contains(code)
-        }
+        // converting earlier user selections, filtering out invalid ones, and deduplicating
+        defaults[.libraryLanguageCodes] = LanguagesConverter.orderedValidCodes(
+            from: defaults[.libraryLanguageCodes],
+            validCodes: validCodes
+        )
 
         guard defaults[.libraryLanguageCodes].isEmpty else {
             // what was earlier set by the user or picked by default is valid
@@ -219,17 +217,15 @@ total: \(totalCount, privacy: .public)
         let deviceLanguages = if #available(macOS 26, iOS 26, *) {
             Locale.preferredLocales.compactMap { $0.language.languageCode?.identifier(.alpha3) }
         } else {
-            Locale.preferredLanguages.compactMap { Locale.LanguageCode($0).identifier(.alpha3) }
+            Locale.preferredLanguages.compactMap { LanguagesConverter.alpha3Code(from: $0) }
         }
-        // convert it to a set, so we can use the same validation function
-        let validDefaults = LanguagesConverter.convert(codes: Set(deviceLanguages), validCodes: validCodes)
-        if validDefaults.isEmpty { // meaning the device language isn't valid (or nil)
+        let validDeviceLanguages = LanguagesConverter.orderedValidCodes(
+            from: deviceLanguages,
+            validCodes: validCodes
+        )
+        if validDeviceLanguages.isEmpty { // meaning the device language isn't valid (or nil)
             defaults[.libraryLanguageCodes] = [fallbackToEnglish]
         } else {
-            // order by system preferences, but filter out the invalid ones:
-            let validDeviceLanguages = deviceLanguages.filter {
-                validDefaults.contains($0)
-            }
             defaults[.libraryLanguageCodes] = validDeviceLanguages
         }
     }

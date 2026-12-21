@@ -28,4 +28,25 @@ enum LanguagesConverter {
     static func convertToAlpha3(from alpha2: String) -> String? {
         Locale.LanguageCode(alpha2).identifier(.alpha3)
     }
+
+    static func alpha3Code(from identifier: String) -> String? {
+        Locale.Language(identifier: identifier).languageCode?.identifier(.alpha3)
+    }
+
+    static func orderedValidCodes(from codes: [String], validCodes: Set<String>) -> [String] {
+        let normalized = codes.compactMap { code -> String? in
+            if validCodes.contains(code) {
+                return code
+            }
+            if let alpha3 = convertToAlpha3(from: code), validCodes.contains(alpha3) {
+                return alpha3
+            }
+            if let alpha3 = alpha3Code(from: code), validCodes.contains(alpha3) {
+                return alpha3
+            }
+            return nil
+        }
+        var seen = Set<String>()
+        return normalized.filter { seen.insert($0).inserted }
+    }
 }
