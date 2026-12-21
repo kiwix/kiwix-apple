@@ -129,9 +129,10 @@
 "zim_file.action.delete.message" = "Súbor ZIM a všetky stránky so záložkami prepojené s týmto súborom ZIM budú zmazané.";
 "zim_file.action.delete.button.title" = "Zmazať";
 "zim_file.action.download.title" = "Stiahnuť";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Upozornenie na miesto";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Na vašom zariadení nemusí byť dostatok miesta pre tento súbor ZIM.";
-"zim_file.action.download.warning.message1" = "Po stiahnutí súboru ZIM by zostalo menej ako 1 GB miesta.";
 "zim_file.action.download.button.anyway" = "Napriek tomu stiahnuť";
 "zim_file.action.integrity_check.title" = "Skontrolovať";
 "zim_file.action.integrity_recheck.title" = "Znova skontrolovať";

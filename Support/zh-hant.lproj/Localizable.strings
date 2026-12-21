@@ -134,9 +134,10 @@
 "zim_file.action.delete.message" = "ZIM 檔案與連結到該檔案的所有加入到書籤的頁面都將被刪除。";
 "zim_file.action.delete.button.title" = "刪除";
 "zim_file.action.download.title" = "下載";
+// Fuzzy
 "zim_file.action.download.warning.title" = "空間警告";
+// Fuzzy
 "zim_file.action.download.warning.message" = "您的裝置可能沒有足夠的空間儲存此 ZIM 檔。";
-"zim_file.action.download.warning.message1" = "下載 ZIM 檔案後，剩餘空間會少於 1GB。";
 "zim_file.action.download.button.anyway" = "無論如何都要下載";
 "zim_file.action.integrity_check.title" = "檢查";
 "zim_file.action.integrity_recheck.title" = "重新檢查";

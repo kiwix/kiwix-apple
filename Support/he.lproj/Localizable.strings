@@ -99,9 +99,10 @@
 "zim_file.action.delete.message" = "קובץ ה־ZIM וכל הדפים עם סימניות המקושרים לקובץ ה־zim הזה יימחקו.";
 "zim_file.action.delete.button.title" = "מחיקה";
 "zim_file.action.download.title" = "הורדה";
+// Fuzzy
 "zim_file.action.download.warning.title" = "אזהרת נפח";
+// Fuzzy
 "zim_file.action.download.warning.message" = "ייתכן שאין מספיק נפח במכשיר שלך לקובץ ה־ZIM הזה.";
-"zim_file.action.download.warning.message1" = "יישאר פחות מגיגה אחד של נפח לאחר הורדת קובץ ה־ZIM.";
 "zim_file.action.download.button.anyway" = "להוריד בכל־זאת";
 "zim_file.base_info.attribute.language" = "שפה";
 "zim_file.base_info.attribute.category" = "קטגוריה";

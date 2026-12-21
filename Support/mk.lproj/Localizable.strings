@@ -127,9 +127,10 @@
 "zim_file.action.delete.message" = "ZIM-податотеката и сите обележани статии поврзани со неа ќе бидат избришани.";
 "zim_file.action.delete.button.title" = "Избриши";
 "zim_file.action.download.title" = "Преземи";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Предупредување за простор";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Може да нема доволно место на вашиот уред за оваа ZIM-податотека.";
-"zim_file.action.download.warning.message1" = "Ќе ви преостане помалку од 1 ГБ слободен простор по преземањето на ZIM-податотеката.";
 "zim_file.action.download.button.anyway" = "Сепак преземи";
 "zim_file.action.integrity_check.title" = "Провери";
 "zim_file.action.integrity_recheck.title" = "Провери повторно";

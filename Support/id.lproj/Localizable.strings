@@ -131,9 +131,10 @@
 "zim_file.action.delete.message" = "Berkas ZIM dan semua halaman yang dimarkah dan ditautkan ke berkas ZIM ini akan dihapus.";
 "zim_file.action.delete.button.title" = "Hapus";
 "zim_file.action.download.title" = "Unduh";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Peringatan Ruang Penyimpanan";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Mungkin tidak ada cukup ruang pada perangkat Anda untuk berkas ZIM ini.";
-"zim_file.action.download.warning.message1" = "Kurang dari 1GB ruang akan tersisa setelah berkas ZIM diunduh.";
 "zim_file.action.download.button.anyway" = "Unduh Saja";
 "zim_file.action.integrity_check.title" = "Periksa";
 "zim_file.action.integrity_recheck.title" = "Periksa ulang";

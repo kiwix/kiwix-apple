@@ -128,9 +128,10 @@
 "zim_file.action.delete.message" = "ZIM-filen og alle bogmærkede artikler, der er linket til denne ZIM-fil, vil blive slettet.";
 "zim_file.action.delete.button.title" = "Slet";
 "zim_file.action.download.title" = "Download";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Advarsel om plads";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Der er muligvis ikke nok plads på din enhed til denne ZIM-fil.";
-"zim_file.action.download.warning.message1" = "Der ville være mindre end 1 GB plads tilbage, efter at ZIM-filen er downloadet.";
 "zim_file.action.download.button.anyway" = "Download alligevel";
 "zim_file.action.integrity_check.title" = "Tjek";
 "zim_file.action.integrity_recheck.title" = "Tjek igen";

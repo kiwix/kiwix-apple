@@ -93,9 +93,10 @@
 "zim_file.action.delete.message" = "Zim fasara mini buku'daliŋ lahabaya kam din niŋ jɛndi zim fasara ŋɔ nyɛla din yɛn nyɛhi";
 "zim_file.action.delete.button.title" = "Nyɛhi";
 "zim_file.action.download.title" = "Deebu";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Polo saɣisigu";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Din tooi niŋ ka polo viɛnyɛla kani a bimbuɣisirigu ŋɔ ni zaŋ n- ti zim fasara ŋɔ.";
-"zim_file.action.download.warning.message1" = "Polo shɛli din yɛn be ni ku tooi lahi paai 1GB di yi niŋ ka a deei zim fasara ŋɔ naai.";
 "zim_file.action.download.button.anyway" = "Deemi kam";
 "zim_file.base_info.attribute.language" = "Balli";
 "zim_file.base_info.attribute.category" = "Pubu";

@@ -131,9 +131,10 @@
 "zim_file.action.delete.message" = "پروندهٔ ZIM و همهٔ صفحه‌های نشانک‌گذاری‌شدهٔ مرتبط با آن حذف می‌شوند.";
 "zim_file.action.delete.button.title" = "حذف";
 "zim_file.action.download.title" = "بارگیری";
+// Fuzzy
 "zim_file.action.download.warning.title" = "هشدار فضای ذخیره‌سازی";
+// Fuzzy
 "zim_file.action.download.warning.message" = "ممکن است فضای کافی برای این پروندهٔ ZIM در دستگاه شما وجود نداشته باشد.";
-"zim_file.action.download.warning.message1" = "پس از بارگیری پروندهٔ ZIM، کمتر از ۱ گیگابایت فضای آزاد باقی می‌ماند.";
 "zim_file.action.download.button.anyway" = "درهرصورت بارگیری شود";
 "zim_file.action.integrity_check.title" = "بررسی";
 "zim_file.action.integrity_recheck.title" = "بررسی دوباره";
