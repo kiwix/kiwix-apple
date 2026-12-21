@@ -75,8 +75,8 @@ import CoreKiwix
         Task { @MainActor in
             activeTabCounts.removeValue(forKey: id)
             if let browserViewModel = cache?.findBy(key: id) {
-                await browserViewModel.destroy()
                 cache?.removeValue(forKey: id)
+                await browserViewModel.destroy()
             }
         }
     }

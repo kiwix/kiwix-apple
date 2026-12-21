@@ -83,6 +83,11 @@ struct BrowserTab: View {
             .onAppear { [tabID = browser.tabID] in
                 BrowserViewModel.retainActiveTab(tabID)
             }
+            .onChange(of: browser.tabID) { oldTabID, newTabID in
+                guard newTabID != oldTabID else { return }
+                BrowserViewModel.releaseActiveTab(oldTabID)
+                BrowserViewModel.retainActiveTab(newTabID)
+            }
             .onChange(of: browser.articleTitle) { [weak browser] oldTitle, newTitle in
                 guard let browser, newTitle != oldTitle else { return }
                 didChangeTitle?(browser.tabID, newTitle)
