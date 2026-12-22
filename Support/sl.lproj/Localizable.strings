@@ -33,6 +33,8 @@
 "common.button.copied" = "Kopirano";
 "common.button.share" = "Deli";
 "common.button.share_as_pdf" = "Deli kot PDF";
+"common.button.abort" = "Prekini";
+"common.button.storage" = "Shranjevanje";
 "common.search" = "Iskanje";
 "common.search.inpage" = "Poišči na strani";
 "common.search.suggestion" = "Ste mislili:";
@@ -136,9 +138,12 @@
 "zim_file.action.delete.message" = "Datoteka ZIM in vsi zaznamovani članki, povezani s to datoteko ZIM, bodo odstranjeni.";
 "zim_file.action.delete.button.title" = "Izbriši";
 "zim_file.action.download.title" = "Prenos";
-"zim_file.action.download.warning.title" = "Opozorilo o prostoru";
-"zim_file.action.download.warning.message" = "V vaši napravi morda ni dovolj prostora za to datoteko ZIM.";
-"zim_file.action.download.warning.message1" = "Po prenosu datoteke ZIM bi ostalo manj kot 1 GB prostora.";
+"zim_file.action.download.alert.title" = "Ni dvolj razpoložljivega prostora";
+"zim_file.action.download.alert.message" = "Te knjige ne moremo prenesti";
+"zim_file.action.download.warning.title" = "Primanjkuje razpoložljivega prostora";
+"zim_file.action.download.warning.message" = "Morda ni dovolj razpoložljivega prostora za to knjigo.";
+"zim_file.action.download.warning.free_storage" = "Razpoložljiv prostor za shranjevanje: %@";
+"zim_file.action.download.warning.storage_required" = "Za prenos: %@";
 "zim_file.action.download.button.anyway" = "Vseeno prenesi";
 "zim_file.action.integrity_check.title" = "Preveri";
 "zim_file.action.integrity_recheck.title" = "Znova preveri";

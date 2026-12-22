@@ -148,9 +148,10 @@
 "zim_file.action.delete.message" = "Le fichier ZIM et tous les articles mis en favoris liés à ce fichier ZIM seront supprimés.";
 "zim_file.action.delete.button.title" = "Supprimer";
 "zim_file.action.download.title" = "Télécharger";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Avertissement d’espace";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Il n'y a peut-être pas assez d'espace sur votre appareil pour ce fichier ZIM.";
-"zim_file.action.download.warning.message1" = "Il resterait moins de 1 Go d’espace après le téléchargement du fichier ZIM.";
 "zim_file.action.download.button.anyway" = "Télécharger quand même";
 "zim_file.action.integrity_check.title" = "Vérifier";
 "zim_file.action.integrity_recheck.title" = "Revérifier";

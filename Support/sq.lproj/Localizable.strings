@@ -101,9 +101,10 @@
 "zim_file.action.delete.message" = "Kartela ZIM dhe krejt artikujt e faqeruajtur të lidhur me këtë kartelë ZIM do të fshihen.";
 "zim_file.action.delete.button.title" = "Fshije";
 "zim_file.action.download.title" = "Shkarkoje";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Sinjalizim Hapësire";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Në pajisjen tuaj mund të mos ketë hapësirë të mjaftueshme për këtë kartelë ZIM.";
-"zim_file.action.download.warning.message1" = "Do të ketë më pak se 1GB hapësirë të mbetur, pasi të jetë shkarkuar kartela ZIM.";
 "zim_file.action.download.button.anyway" = "Shkarkoje Sido Qoftë";
 "zim_file.base_info.attribute.language" = "Gjuhë";
 "zim_file.base_info.attribute.category" = "Kategori";

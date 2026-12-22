@@ -27,6 +27,7 @@
 "common.button.copied" = "Kopéiert";
 "common.button.share" = "Deelen";
 "common.button.share_as_pdf" = "Als PDF deelen";
+"common.button.abort" = "Ofbriechen";
 "common.search" = "Sichen";
 "common.find_next" = "Nächst fannen";
 "common.find_previous" = "Vireg fannen";
@@ -89,8 +90,10 @@
 "zim_file.action.delete.title" = "Läschen";
 "zim_file.action.delete.button.title" = "Läschen";
 "zim_file.action.download.title" = "Eroflueden";
-"zim_file.action.download.warning.title" = "Späicherplazwarnung";
-"zim_file.action.download.warning.message" = "Et ass villäicht net genuch Plaz op Ärem Apparat fir dës ZIM-Datei.";
+"zim_file.action.download.alert.title" = "Net genuch disponibel Späicherplaz";
+"zim_file.action.download.warning.title" = "Déi disponibel Späicherplaz gëtt knapp";
+"zim_file.action.download.warning.message" = "Et ass méiglecherweis net genuch Späicherplaz fir dëst Buch disponibel.";
+"zim_file.action.download.warning.free_storage" = "Disponibel Späicherplaz: %@";
 "zim_file.action.download.button.anyway" = "Trotzdeem eroflueden";
 "zim_file.base_info.attribute.language" = "Sprooch";
 "zim_file.base_info.attribute.category" = "Kategorie";

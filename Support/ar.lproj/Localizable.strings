@@ -90,9 +90,10 @@
 "zim_file.action.unlink.message" = "ستُحذف جميع المقالات المرجعية المرتبطة بهذا الملف، ما عدا الملف الأصلي الذي سيبقى في مكانه.";
 "zim_file.action.unlink.button.title" = "إلغاء الرابط";
 "zim_file.action.delete.message" = "سيتم حذف ملف ZIM وجميع الصفحات المرجعية المرتبطة بهذا الملف.";
+// Fuzzy
 "zim_file.action.download.warning.title" = "تحذير عن مساحة القرص {تحذير مساحة القرص منخفضة} {انتبه مساحة القرص منخفضة}";
+// Fuzzy
 "zim_file.action.download.warning.message" = "قد لا تكون هناك مساحة كافية علي جهازك لهذا الملف.";
-"zim_file.action.download.warning.message1" = "بعد تنزبل هذا الملف، سيتبقي لك من المساحة أقل من ١ جيجابايت.";
 "zim_file.action.download.button.anyway" = "تنزيل على أية حال";
 "zim_file.counts.media_count" = "عدد الوسائط";
 "zim_file.detail.id.title" = "المعرف";

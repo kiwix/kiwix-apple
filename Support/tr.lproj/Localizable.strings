@@ -132,9 +132,10 @@
 "zim_file.action.delete.message" = "ZIM dosyası ve bu ZIM dosyasına bağlı yer imlerine eklenmiş tüm makaleler silinecektir.";
 "zim_file.action.delete.button.title" = "Sil";
 "zim_file.action.download.title" = "İndir";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Boş Yer Uyarısı";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Bu ZIM dosyası için cihazınızda yeterli alan olmayabilir.";
-"zim_file.action.download.warning.message1" = "ZIM dosyası indirildikten sonra 1GB'tan az alan kalacaktır.";
 "zim_file.action.download.button.anyway" = "Yine de İndir";
 "zim_file.action.integrity_check.title" = "Kontrol et";
 "zim_file.action.integrity_recheck.title" = "Yeniden kontrol et";

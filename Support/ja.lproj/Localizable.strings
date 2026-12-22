@@ -3,6 +3,7 @@
 // Author: Chqaz
 // Author: Hiroyasu Nishiyama
 // Author: MathXplore
+// Author: Shirayuki
 // Author: Tensama0415
 // Author: Whym
 
@@ -102,9 +103,9 @@
 "zim_file.action.delete.message" = "ZIMファイルとそのブックマーク記事は削除されます。";
 "zim_file.action.delete.button.title" = "削除";
 "zim_file.action.download.title" = "ダウンロード";
+// Fuzzy
 "zim_file.action.download.warning.title" = "警告:領域不足";
-"zim_file.action.download.warning.message" = "このZIMファイルを格納する十分な領域がデバイスに存在しません。";
-"zim_file.action.download.warning.message1" = "ZIMファイルをダウンロードすると、領域の残りが1GB以下になります。";
+"zim_file.action.download.warning.message" = "このブックを保存するための十分な空き容量がない可能性があります。";
 "zim_file.action.download.button.anyway" = "無視してダウンロードする";
 "zim_file.base_info.attribute.language" = "言語";
 "zim_file.base_info.attribute.category" = "カテゴリ";

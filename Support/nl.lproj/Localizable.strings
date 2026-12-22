@@ -131,9 +131,10 @@
 "zim_file.action.delete.message" = "Het ZIM-bestand, en alle aan de bladwijzers toegevoegde pagina's die aan dit ZIM-bestand zijn gekoppeld, worden verwijderd.";
 "zim_file.action.delete.button.title" = "Verwijderen";
 "zim_file.action.download.title" = "Downloaden";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Waarschuwing opslagruimte";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Er is mogelijk niet genoeg ruimte op uw apparaat voor dit ZIM-bestand.";
-"zim_file.action.download.warning.message1" = "Na het downloaden van dit ZIM-bestand zou er minder dan 1 GB ruimte over zijn.";
 "zim_file.action.download.button.anyway" = "Toch downloaden";
 "zim_file.action.integrity_check.title" = "Controleren";
 "zim_file.action.integrity_recheck.title" = "Opnieuw controleren";

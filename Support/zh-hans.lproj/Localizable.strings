@@ -44,6 +44,8 @@
 "common.button.copied" = "已复制";
 "common.button.share" = "分享";
 "common.button.share_as_pdf" = "以PDF格式共享";
+"common.button.abort" = "中止";
+"common.button.storage" = "存储";
 "common.search" = "搜索";
 "common.search.inpage" = "在页面内搜索";
 "common.find_next" = "查找下一个";
@@ -140,9 +142,12 @@
 "zim_file.action.delete.message" = "ZIM 文件和链接到此 ZIM 文件的所有书签页面都将被删除。";
 "zim_file.action.delete.button.title" = "删除";
 "zim_file.action.download.title" = "下载";
-"zim_file.action.download.warning.title" = "存储空间警告";
-"zim_file.action.download.warning.message" = "您的设备上可能没有足够的空间来存储此 ZIM 文件。";
-"zim_file.action.download.warning.message1" = "下载 ZIM 文件后，剩余空间不足 1GB。";
+"zim_file.action.download.alert.title" = "可用存储空间不足";
+"zim_file.action.download.alert.message" = "我们无法下载此书籍";
+"zim_file.action.download.warning.title" = "可用存储空间较少";
+"zim_file.action.download.warning.message" = "可能没有足够的存储空间来存储此书籍。";
+"zim_file.action.download.warning.free_storage" = "可用存储空间：%@";
+"zim_file.action.download.warning.storage_required" = "待下载：%@";
 "zim_file.action.download.button.anyway" = "仍然下载";
 "zim_file.action.integrity_check.title" = "检查";
 "zim_file.action.integrity_recheck.title" = "重新检查";
