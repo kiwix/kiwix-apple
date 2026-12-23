@@ -89,7 +89,7 @@ struct RootView: View {
             case .opened:
                 ZimFilesMultiOpened()
             case .explore:
-                NavigationStack {
+                NavigationStack(path: navigation.pathBinding(for: .explore)) {
                     CategoriesGrid(dismiss: nil)
                 }
                 .modifier(SearchFocused(isSearchFocused: isSearchFocused))

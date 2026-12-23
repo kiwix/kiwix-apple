@@ -45,7 +45,6 @@ struct SplitViewForiPad: View { // swiftlint:disable:this type_body_length
         }
     }
     @State private var selectedLang: String = Defaults[.libraryLanguageCodes].first ?? "eng"
-    @State private var navPath = NavigationPath()
     @State private var titleUpdate: (NSManagedObjectID, String)?
     @FetchRequest(
         sortDescriptors: [NSSortDescriptor(key: "created", ascending: true)],
@@ -83,7 +82,7 @@ struct SplitViewForiPad: View { // swiftlint:disable:this type_body_length
                 }
             }
         } detail: {
-            NavigationStack(path: $navPath) {
+            NavigationStack(path: navigation.pathBinding(for: selection)) {
                 switch selection {
                 case .tab(let tabID):
                     BrowserTab(tabID: tabID, didChangeTitle: { (updatedTabId: NSManagedObjectID, newTitle: String) in
@@ -108,7 +107,11 @@ struct SplitViewForiPad: View { // swiftlint:disable:this type_body_length
                     LoadingDataView()
                         .animation(nil, body: { _ in })
                 }
-            }.animation(.easeInOut(duration: 0.2), value: selection)
+            }
+            // A new stack identity per section, so that restoring the section's
+            // own path happens before its first render, without a pop animation.
+            .id(selection)
+            .animation(.easeInOut(duration: 0.2), value: selection)
         }
         .task {
             if let currentItem = navigation.currentItem {
@@ -140,7 +143,8 @@ struct SplitViewForiPad: View { // swiftlint:disable:this type_body_length
             guard let fileId = notification.userInfo?["fileId"] as? UUID else {
                 return
             }
-            navPath.append(fileId)
+            // the ZIM file details are a destination of the library section
+            navigation.push(.zimFile(fileId), in: .library)
         })
         .onChange(of: columnVisibility) {
             Defaults[.ipadSplitViewVisibility] = columnVisibility
@@ -312,7 +316,6 @@ struct SplitViewForiPad: View { // swiftlint:disable:this type_body_length
             if selection != newSelection {
                 selection = newSelection
                 Defaults[.savedMenuNavigation] = selection
-                navPath = NavigationPath([newSelection])
             }
         }
     }

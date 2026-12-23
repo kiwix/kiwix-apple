@@ -26,7 +26,14 @@ struct CategoriesGrid: View {
     let dismiss: (@MainActor @Sendable () -> Void)?
     
     init(dismiss: (@MainActor @Sendable () -> Void)?) {
-        let selectedCode = Defaults[.libraryLanguageCodes].first ?? "eng"
+        let enabledLanguageCodes: [String] = Defaults[.libraryLanguageCodes]
+        let savedLanguageCode: String? = Defaults[.selectedLanguage]
+        let selectedCode: String
+        if let savedLanguageCode, enabledLanguageCodes.contains(savedLanguageCode) {
+            selectedCode = savedLanguageCode
+        } else {
+            selectedCode = enabledLanguageCodes.first ?? "eng"
+        }
         self.dismiss = dismiss
         self.selectedLanguage = selectedCode
         self.categories = CategoriesToLanguages().categoriesIn(languageCode: selectedCode)
@@ -37,24 +44,7 @@ struct CategoriesGrid: View {
             if searchText.isEmpty {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 250, maximum: 500), spacing: 12)]) {
                     ForEach(categories) { category in
-                        NavigationLink {
-#if os(macOS)
-                            DetailSidePanel(content: {
-                                ZimFileSingleCategory(
-                                    category: category,
-                                    selectedLanguage: $selectedLanguage,
-                                    libraryLanguageCodes: $libraryLanguageCodes,
-                                    dimiss: self.dismiss
-                                )})
-#else
-                            ZimFileSingleCategory(
-                                category: category,
-                                selectedLanguage: $selectedLanguage,
-                                libraryLanguageCodes: $libraryLanguageCodes,
-                                dimiss: self.dismiss
-                            )
-#endif
-                        } label: {
+                        NavigationLink(value: LibraryDestination.category(category)) {
                             CategoryGridCell(category: category)
                         }
                         .buttonStyle(.plain)
@@ -80,12 +70,36 @@ struct CategoriesGrid: View {
 #endif
             }
         }
+        .navigationDestination(for: LibraryDestination.self) { destination in
+            switch destination {
+            case .category(let category):
+#if os(macOS)
+                DetailSidePanel(content: {
+                    ZimFileSingleCategory(
+                        category: category,
+                        selectedLanguage: $selectedLanguage,
+                        libraryLanguageCodes: $libraryLanguageCodes,
+                        dimiss: self.dismiss
+                    )})
+#else
+                ZimFileSingleCategory(
+                    category: category,
+                    selectedLanguage: $selectedLanguage,
+                    libraryLanguageCodes: $libraryLanguageCodes,
+                    dimiss: self.dismiss
+                )
+#endif
+            case .zimFile:
+                EmptyView()
+            }
+        }
         
 #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
 #endif
         .onChange(of: selectedLanguage) { _, newValue in
             categories = CategoriesToLanguages().categoriesIn(languageCode: newValue)
+            Defaults[.selectedLanguage] = newValue
         }
         .onChange(of: libraryLanguageCodes) {
             if !libraryLanguageCodes.contains(selectedLanguage) {

@@ -19,8 +19,10 @@ struct SheetContent<Content: View>: View {
     @Environment(\.dismiss) private var dismiss
 
     let content: Content
+    private let path: Binding<[LibraryDestination]>?
 
-    init(@ViewBuilder content: () -> Content) {
+    init(path: Binding<[LibraryDestination]>? = nil, @ViewBuilder content: () -> Content) {
+        self.path = path
         self.content = content()
     }
 
@@ -28,17 +30,34 @@ struct SheetContent<Content: View>: View {
         #if os(macOS)
         content
         #elseif os(iOS)
-        NavigationStack {
-            content.toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button {
-                        dismiss()
-                    } label: {
-                        Text(LocalString.common_button_done).fontWeight(.semibold)
-                    }
-                }
-            }
-        }.navigationViewStyle(.stack)
+        navigationStack
         #endif
     }
+
+    #if os(iOS)
+    @ViewBuilder
+    private var navigationStack: some View {
+        if let path {
+            NavigationStack(path: path) {
+                navigationContent
+            }.navigationViewStyle(.stack)
+        } else {
+            NavigationStack {
+                navigationContent
+            }.navigationViewStyle(.stack)
+        }
+    }
+
+    private var navigationContent: some View {
+        content.toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button {
+                    dismiss()
+                } label: {
+                    Text(LocalString.common_button_done).fontWeight(.semibold)
+                }
+            }
+        }
+    }
+    #endif
 }

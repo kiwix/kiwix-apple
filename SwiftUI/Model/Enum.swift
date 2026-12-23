@@ -37,7 +37,7 @@ enum ActiveSheet: Hashable, Identifiable {
     case safari(url: URL)
 }
 
-enum Category: String, CaseIterable, Identifiable, LosslessStringConvertible, Hashable {
+enum Category: String, CaseIterable, Identifiable, LosslessStringConvertible, Hashable, Codable {
     var description: String { rawValue }
 
     var id: String { rawValue }
@@ -198,6 +198,21 @@ enum LibraryTabItem: String, CaseIterable, Identifiable {
 
     var id: String {
         rawValue.appending("-tab")
+    }
+
+    /// The sidebar section this tab corresponds to, used to share the
+    /// navigation state between the iPad sidebar and the iPhone sheet.
+    var menuItem: MenuItem {
+        switch self {
+        case .explore:
+            return .explore
+        case .downloads:
+            return .downloads
+        case .library:
+            return .library
+        case .hotspot:
+            return .hotspot
+        }
     }
 
     var name: String {
