@@ -166,7 +166,7 @@ struct ZimFileService {
 
     func getDirectAccessInfo(url: URL) -> DirectAccessInfo? {
         guard let zimFileUUID = url.zimFileID,
-              let filePath = getFileURL(zimFileID: zimFileUUID)?.path(),
+              let filePath = getFileURL(zimFileID: zimFileUUID)?.path(percentEncoded: false),
               !filePath.isEmpty,
               let offset: UInt = instance.__getDirectAccess(zimFileUUID, contentPath: url.contentPath)?.uintValue
         else {
