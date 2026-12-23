@@ -58,7 +58,7 @@
         if (self.creator == nil) { return nil; }
         if (self.publisher == nil) { return nil; }
         
-        SAFE_READ(self.downloadURL, [self getURL:_book->getUrl()]);
+        SAFE_READ(self.downloadURL, [self getURL:_book->getUrl(kiwix::Book::AcquisitionLinkKind::DIRECT)]);
         SAFE_READ(self.faviconURL, [self getFaviconURLFromBook:_book]);
         if(fetchFavicon) {
             SAFE_READ(self.faviconData, [self getFaviconDataFromBook:_book]);
@@ -163,7 +163,7 @@
 
 - (NSURL * _Nullable)getFaviconURLFromBook:(kiwix::Book *)book {
     try {
-        std::string url = book->getIllustrations().at(0)->url;
+        std::string url = book->getIllustrations().at(0)->getUrl();
         return [self getURL:url];
     } catch (std::exception) {
         return nil;

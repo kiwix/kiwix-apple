@@ -215,9 +215,9 @@ struct DirectAccessInfo {
     let offset: UInt
 
     /// Optional init
-    /// @see: ``zim::Item.getDirectAccessInformation()``
+    /// @see: ``zim::Item.getDirectAccessInfo()``
     /// - Parameters:
-    ///   - path: filename path - cannot be empty
+    ///   - path: filename path - cannot be empty, it comes from the app side not libkiwix
     ///   - offset: where the reading should start in the file
     init?(path: String, offset: UInt) {
         guard !path.isEmpty else {
