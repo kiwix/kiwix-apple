@@ -24,7 +24,7 @@ struct CategoriesGrid: View {
     @Default(.libraryLanguageCodes) private var libraryLanguageCodes
     @State private var categories: [Category]
     @State private var selectedCategory: Category?
-    @State private var hasRestoredSelection = false
+    @State private var isOnScreen = false
     let dismiss: (@MainActor @Sendable () -> Void)?
     
     init(dismiss: (@MainActor @Sendable () -> Void)?) {
@@ -36,9 +36,17 @@ struct CategoriesGrid: View {
         } else {
             selectedCode = enabledLanguageCodes.first ?? "eng"
         }
+        let categories = CategoriesToLanguages().categoriesIn(languageCode: selectedCode)
         self.dismiss = dismiss
         self.selectedLanguage = selectedCode
-        self.categories = CategoriesToLanguages().categoriesIn(languageCode: selectedCode)
+        self.categories = categories
+        // Restored before the first render, so that coming back to this tab shows
+        // the previously browsed category without a navigation animation.
+        self._selectedCategory = State(
+            initialValue: Defaults[.selectedCategory].flatMap { savedId in
+                categories.first(where: { $0.id == savedId })
+            }
+        )
     }
     
     var body: some View {
@@ -100,8 +108,16 @@ struct CategoriesGrid: View {
             categories = CategoriesToLanguages().categoriesIn(languageCode: newValue)
             Defaults[.selectedLanguage] = newValue
         }
-        .onChange(of: selectedCategory) { _, newValue in
-            Defaults[.selectedCategory] = newValue?.id
+        .task(id: selectedCategory) {
+            guard let selectedCategory else {
+                // Leaving the tab also resets the destination, so only clear the
+                // saved category when the grid is known to be still on screen.
+                try? await Task.sleep(for: .milliseconds(250))
+                guard !Task.isCancelled, isOnScreen else { return }
+                Defaults[.selectedCategory] = nil
+                return
+            }
+            Defaults[.selectedCategory] = selectedCategory.id
         }
         .onChange(of: libraryLanguageCodes) {
             if !libraryLanguageCodes.contains(selectedLanguage) {
@@ -121,22 +137,14 @@ struct CategoriesGrid: View {
             }
         }
         .onAppear {
-            restoreSelectionIfNeeded()
+            isOnScreen = true
             Task {
                 await LibraryViewModel().start(isUserInitiated: false)
             }
         }
-    }
-    
-    /// Reopens the category the user was browsing before leaving the Explore tab.
-    /// Only done once per view instance, so that going back to the grid does not push it again.
-    private func restoreSelectionIfNeeded() {
-        guard !hasRestoredSelection else { return }
-        hasRestoredSelection = true
-        guard let savedCategoryId = Defaults[.selectedCategory],
-              let savedCategory = categories.first(where: { $0.id == savedCategoryId })
-        else { return }
-        selectedCategory = savedCategory
+        .onDisappear {
+            isOnScreen = false
+        }
     }
 }
 
