@@ -39,7 +39,7 @@ struct LibraryTab: View {
     var body: some View {
         TabView(selection: $tabItem) {
             ForEach(LibraryTabItem.allCases) { tabItem in
-                SheetContent {
+                SheetContent(path: navigation.pathBinding(for: tabItem.menuItem)) {
                     switch tabItem {
                     case .explore:
                         CategoriesGrid(dismiss: dismiss)

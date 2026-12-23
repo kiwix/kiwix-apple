@@ -51,6 +51,9 @@ extension Defaults.Keys {
     static let hasSeenCategories = Key<Bool>("hasSeenCategories", default: false)
     static let selectedCategory = Key<String?>("selectedCategory", default: nil)
     static let selectedLanguage = Key<String?>("selectedLanguage", default: nil)
+    /// The sub-navigation of each section, encoded as JSON, so that every
+    /// part of the UI reopens where the user left it. See NavigationViewModel.
+    static let savedSectionNavigation = Key<Data?>("savedSectionNavigation")
     
     static let hotspotPortNumber = Key<Int>("hotspotPortNumber", default: Hotspot.defaultPort)
     static let selectedHotspotIds = Key<Set<UUID>>("slectedHotspotIds", default: Set<UUID>())

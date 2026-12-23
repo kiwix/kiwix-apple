@@ -43,7 +43,7 @@ struct ZimFilesOpened: View {
             spacing: 12
         ) {
             ForEach(zimFiles, id: \.fileID) { zimFile in
-                NavigationLink(value: zimFile.fileID) {
+                NavigationLink(value: LibraryDestination.zimFile(zimFile.fileID)) {
                     ZimFileCell(
                         zimFile,
                         isSelected: false
@@ -52,10 +52,15 @@ struct ZimFilesOpened: View {
             }
         }
         // reacts to both the above navigation link
-        // and from the parent SplitViewForiPad's NavigationPath!
-        .navigationDestination(for: UUID.self) { zimFileId in
-            if let zimFile = zimFiles.first(where: { $0.fileID == zimFileId }) {
-                ZimFileDetail(zimFileId: zimFile.fileID, dismissParent: nil)
+        // and to the path kept by the parent SplitViewForiPad!
+        .navigationDestination(for: LibraryDestination.self) { destination in
+            switch destination {
+            case .zimFile(let zimFileId):
+                if let zimFile = zimFiles.first(where: { $0.fileID == zimFileId }) {
+                    ZimFileDetail(zimFileId: zimFile.fileID, dismissParent: nil)
+                }
+            case .category:
+                EmptyView()
             }
         }
         .modifier(GridCommon(edges: .all))

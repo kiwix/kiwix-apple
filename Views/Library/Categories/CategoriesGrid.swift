@@ -23,8 +23,6 @@ struct CategoriesGrid: View {
     @State private var selectedLanguage: String
     @Default(.libraryLanguageCodes) private var libraryLanguageCodes
     @State private var categories: [Category]
-    @State private var selectedCategory: Category?
-    @State private var isOnScreen = false
     let dismiss: (@MainActor @Sendable () -> Void)?
     
     init(dismiss: (@MainActor @Sendable () -> Void)?) {
@@ -36,17 +34,9 @@ struct CategoriesGrid: View {
         } else {
             selectedCode = enabledLanguageCodes.first ?? "eng"
         }
-        let categories = CategoriesToLanguages().categoriesIn(languageCode: selectedCode)
         self.dismiss = dismiss
         self.selectedLanguage = selectedCode
-        self.categories = categories
-        // Restored before the first render, so that coming back to this tab shows
-        // the previously browsed category without a navigation animation.
-        self._selectedCategory = State(
-            initialValue: Defaults[.selectedCategory].flatMap { savedId in
-                categories.first(where: { $0.id == savedId })
-            }
-        )
+        self.categories = CategoriesToLanguages().categoriesIn(languageCode: selectedCode)
     }
     
     var body: some View {
@@ -54,9 +44,7 @@ struct CategoriesGrid: View {
             if searchText.isEmpty {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 250, maximum: 500), spacing: 12)]) {
                     ForEach(categories) { category in
-                        Button {
-                            selectedCategory = category
-                        } label: {
+                        NavigationLink(value: LibraryDestination.category(category)) {
                             CategoryGridCell(category: category)
                         }
                         .buttonStyle(.plain)
@@ -82,23 +70,28 @@ struct CategoriesGrid: View {
 #endif
             }
         }
-        .navigationDestination(item: $selectedCategory) { category in
+        .navigationDestination(for: LibraryDestination.self) { destination in
+            switch destination {
+            case .category(let category):
 #if os(macOS)
-            DetailSidePanel(content: {
+                DetailSidePanel(content: {
+                    ZimFileSingleCategory(
+                        category: category,
+                        selectedLanguage: $selectedLanguage,
+                        libraryLanguageCodes: $libraryLanguageCodes,
+                        dimiss: self.dismiss
+                    )})
+#else
                 ZimFileSingleCategory(
                     category: category,
                     selectedLanguage: $selectedLanguage,
                     libraryLanguageCodes: $libraryLanguageCodes,
                     dimiss: self.dismiss
-                )})
-#else
-            ZimFileSingleCategory(
-                category: category,
-                selectedLanguage: $selectedLanguage,
-                libraryLanguageCodes: $libraryLanguageCodes,
-                dimiss: self.dismiss
-            )
+                )
 #endif
+            case .zimFile:
+                EmptyView()
+            }
         }
         
 #if os(iOS)
@@ -107,17 +100,6 @@ struct CategoriesGrid: View {
         .onChange(of: selectedLanguage) { _, newValue in
             categories = CategoriesToLanguages().categoriesIn(languageCode: newValue)
             Defaults[.selectedLanguage] = newValue
-        }
-        .task(id: selectedCategory) {
-            guard let selectedCategory else {
-                // Leaving the tab also resets the destination, so only clear the
-                // saved category when the grid is known to be still on screen.
-                try? await Task.sleep(for: .milliseconds(250))
-                guard !Task.isCancelled, isOnScreen else { return }
-                Defaults[.selectedCategory] = nil
-                return
-            }
-            Defaults[.selectedCategory] = selectedCategory.id
         }
         .onChange(of: libraryLanguageCodes) {
             if !libraryLanguageCodes.contains(selectedLanguage) {
@@ -137,13 +119,9 @@ struct CategoriesGrid: View {
             }
         }
         .onAppear {
-            isOnScreen = true
             Task {
                 await LibraryViewModel().start(isUserInitiated: false)
             }
-        }
-        .onDisappear {
-            isOnScreen = false
         }
     }
 }
