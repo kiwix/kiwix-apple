@@ -49,13 +49,13 @@ struct HotspotZimFilesSelection: View {
     
     var body: some View {
         VStack(spacing: 0) {
-            if #unavailable(iOS 26.0), FeatureFlags.hasLibrary {
-                Text(LocalString.hotspot_select_zim_files_message)
-                    .font(.callout)
-            }
             if zimFiles.isEmpty {
                 Message(text: LocalString.zim_file_opened_overlay_no_zim_files_at_all_message)
             } else {
+                if #unavailable(iOS 26.0), FeatureFlags.hasLibrary {
+                    Text(LocalString.hotspot_select_zim_files_message)
+                        .font(.callout)
+                }
                 if case .started(let address, let qrCodeImage) = hotspot.state {
                     ScrollView {
                         HStack(alignment: .center) {
@@ -98,7 +98,9 @@ struct HotspotZimFilesSelection: View {
         }
         .modifier(ToolbarRoleBrowser())
         .navigationTitle(MenuItem.hotspot.name)
-        .modifier(NavigationSubtitleModifier(LocalString.hotspot_select_zim_files_message))
+        .modifier(
+            NavigationSubtitleModifier(hasZimFiles: !zimFiles.isEmpty, LocalString.hotspot_select_zim_files_message)
+        )
         .task {
             // make sure that our selection only contains still existing ZIM files
             selection.intersection(with: Set(zimFiles.map { $0.fileID }))
@@ -170,13 +172,15 @@ struct HotspotZimFilesSelection: View {
 
 private struct NavigationSubtitleModifier: ViewModifier {
     private let subtitle: String
+    private let hasZimFiles: Bool
     
-    init(_ subtitle: String) {
+    init(hasZimFiles: Bool, _ subtitle: String) {
         self.subtitle = subtitle
+        self.hasZimFiles = hasZimFiles
     }
     
     func body(content: Content) -> some View {
-        if #available(iOS 26.0, *), FeatureFlags.hasLibrary {
+        if #available(iOS 26.0, *), FeatureFlags.hasLibrary, hasZimFiles {
             content
                 .navigationSubtitle(subtitle)
         } else {
