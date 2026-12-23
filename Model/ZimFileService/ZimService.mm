@@ -254,14 +254,14 @@
     }
 }
 
-- (NSDictionary *_Nullable) getDirectAccess: (NSUUID *)zimFileID contentPath:(NSString *)contentPath {
+- (NSNumber *_Nullable) getDirectAccess: (NSUUID *)zimFileID contentPath:(NSString *)contentPath {
     try {
         zim::Item item = [self itemIn:zimFileID contentPath: contentPath];
-        zim::ItemDataDirectAccessInfo info = item.getDirectAccessInformation();
-        return @{
-            @"path": [NSString stringWithUTF8String: info.filename.c_str()],
-            @"offset": [NSNumber numberWithUnsignedLong: info.offset]
-        };
+        zim::ArchiveDataFragmentRef dataFragment = item.getDirectAccessInfo();
+        if(dataFragment.partIndex == -1) {
+            return nil;
+        }
+        return [NSNumber numberWithUnsignedLong: dataFragment.offset];
     } catch(std::exception) {
         return nil;
     }

@@ -166,13 +166,13 @@ struct ZimFileService {
 
     func getDirectAccessInfo(url: URL) -> DirectAccessInfo? {
         guard let zimFileUUID = url.zimFileID,
-              let directAccess = instance.__getDirectAccess(zimFileUUID, contentPath: url.contentPath),
-              let path: String = directAccess["path"] as? String,
-              let offset: UInt = directAccess["offset"] as? UInt
+              let filePath = getFileURL(zimFileID: zimFileUUID)?.path(),
+              !filePath.isEmpty,
+              let offset: UInt = instance.__getDirectAccess(zimFileUUID, contentPath: url.contentPath)?.uintValue
         else {
             return nil
         }
-        return DirectAccessInfo(path: path, offset: offset)
+        return DirectAccessInfo(path: filePath, offset: offset)
     }
 
     func getContentMetaData(url: URL) -> URLContentMetaData? {

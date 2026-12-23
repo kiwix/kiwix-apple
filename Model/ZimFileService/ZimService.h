@@ -54,7 +54,7 @@
 - (NSDictionary *_Nullable)getContent:(NSUUID *_Nonnull)zimFileID contentPath:(NSString *_Nonnull)contentPath
                            start:(NSUInteger)start length:(NSUInteger)length NS_REFINED_FOR_SWIFT;
 - (NSDictionary *_Nullable)getMetaData:(NSUUID *_Nonnull)zimFileID contentPath:(NSString *_Nonnull)contentPath  NS_REFINED_FOR_SWIFT;
-- (NSDictionary *_Nullable)getDirectAccess: (NSUUID *_Nonnull)zimFileID contentPath:(NSString *_Nonnull)contentPath NS_REFINED_FOR_SWIFT;
+- (NSNumber *_Nullable)getDirectAccess: (NSUUID *_Nonnull)zimFileID contentPath:(NSString *_Nonnull)contentPath NS_REFINED_FOR_SWIFT;
 
 # pragma mark - ZIM integrity check
 - (Boolean) checkIntegrity: (NSUUID *_Nonnull)zimFileID NS_REFINED_FOR_SWIFT;
