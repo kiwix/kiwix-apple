@@ -42,7 +42,7 @@ struct LibraryTab: View {
                 SheetContent {
                     switch tabItem {
                     case .explore:
-                        CategoriesGrid(dismiss: dismiss)
+                        CategoriesList(dismiss: dismiss)
                             .searchable(
                                 text: $searchText,
                                 prompt: LocalString.common_search

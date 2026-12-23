@@ -90,7 +90,7 @@ struct RootView: View {
                 ZimFilesMultiOpened()
             case .explore:
                 NavigationStack {
-                    CategoriesGrid(dismiss: nil)
+                    CategoriesList(dismiss: nil)
                 }
                 .modifier(SearchFocused(isSearchFocused: isSearchFocused))
             case .downloads:

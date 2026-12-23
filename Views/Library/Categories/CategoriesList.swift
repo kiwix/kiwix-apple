@@ -18,7 +18,7 @@ import Defaults
 import Foundation
 import SwiftUI
 
-struct CategoriesGrid: View {
+struct CategoriesList: View {
     @State private var searchText = ""
     @State private var selectedLanguage: String
     @Default(.libraryLanguageCodes) private var libraryLanguageCodes
@@ -35,32 +35,33 @@ struct CategoriesGrid: View {
     var body: some View {
         Group {
             if searchText.isEmpty {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 250, maximum: 500), spacing: 12)]) {
-                    ForEach(categories) { category in
-                        NavigationLink {
+                List(categories) { category in
+                    NavigationLink {
 #if os(macOS)
-                            DetailSidePanel(content: {
-                                ZimFileSingleCategory(
-                                    category: category,
-                                    selectedLanguage: $selectedLanguage,
-                                    libraryLanguageCodes: $libraryLanguageCodes,
-                                    dimiss: self.dismiss
-                                )})
-#else
+                        DetailSidePanel(content: {
                             ZimFileSingleCategory(
                                 category: category,
                                 selectedLanguage: $selectedLanguage,
                                 libraryLanguageCodes: $libraryLanguageCodes,
                                 dimiss: self.dismiss
-                            )
+                            )})
+#else
+                        ZimFileSingleCategory(
+                            category: category,
+                            selectedLanguage: $selectedLanguage,
+                            libraryLanguageCodes: $libraryLanguageCodes,
+                            dimiss: self.dismiss
+                        )
 #endif
-                        } label: {
-                            CategoryGridCell(category: category)
+                    } label: {
+                        HStack {
+                            Favicon(category: category, includeBackground: false).frame(height: 26)
+                            Text(category.name)
                         }
-                        .buttonStyle(.plain)
                     }
+                    
                 }
-                .modifier(GridCommon(edges: .all))
+                .listStyle(.automatic)
                 .navigationTitle(MenuItem.explore.name)
             } else { // searching
 #if os(macOS)
@@ -120,28 +121,4 @@ extension ToolbarItemPlacement {
         .secondaryAction
 #endif
     }
-}
-
-struct CategoryGridCell: View {
-    let category: Category
-    @State private var isHovering: Bool = false
-    
-    var body: some View {
-        HStack {
-            Label(title: {
-                Text(category.name)
-                    .fontWeight(.semibold)
-                    .foregroundColor(.primary)
-                    .lineLimit(2)
-            }, icon: {
-                Favicon(category: category, includeBackground: false).frame(height: 20)
-            })
-            Spacer()
-        }
-        .padding()
-        .background(CellBackground.colorFor(isHovering: isHovering, isSelected: false))
-        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-        .onHover { self.isHovering = $0 }
-    }
-    
 }
