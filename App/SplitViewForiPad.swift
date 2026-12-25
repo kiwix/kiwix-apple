@@ -158,6 +158,10 @@ struct SplitViewForiPad: View { // swiftlint:disable:this type_body_length
                 break
             }
         }
+        .onDisappear {
+            navigateToHotspotSettingsTask?.cancel()
+            navigateToHotspotSettingsTask = nil
+        }
     }
     
     private func hasNonEmptyTab() -> Bool {
@@ -330,8 +334,11 @@ struct SplitViewForiPad: View { // swiftlint:disable:this type_body_length
     }
     
     private func observeNavigateToHotspotSettings() {
-        navigateToHotspotSettingsTask = Task {
+        navigateToHotspotSettingsTask?.cancel()
+        let navigation = self.navigation
+        navigateToHotspotSettingsTask = Task { [weak navigation] in
             for await _ in NotificationCenter.default.notifications(named: .navigateToHotspotSettings) {
+                guard !Task.isCancelled, let navigation else { return }
                 navigation.currentItem = .settings(scrollToHotspot: true)
             }
         }

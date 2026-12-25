@@ -28,6 +28,7 @@ final class NavigationViewModel: ObservableObject {
     }
     private(set) var showDownloads = PassthroughSubject<Void, Never>()
     
+    private let notificationCenter: NotificationCenter
     private var openingFilesTask: Task<Void, Never>?
     
     #if os(macOS)
@@ -57,12 +58,22 @@ final class NavigationViewModel: ObservableObject {
     
     #if os(iOS)
     
+    private let loadURL: @MainActor (NSManagedObjectID, URL) -> Void
     private var emptyTabChangedTask: Task<Void, Never>?
     
-    init() {
+    init(
+        notificationCenter: NotificationCenter? = nil,
+        loadURL: (@MainActor (NSManagedObjectID, URL) -> Void)? = nil
+    ) {
+        self.notificationCenter = notificationCenter ?? .default
+        self.loadURL = loadURL ?? { tabID, url in
+            BrowserViewModel.getCached(tabID: tabID).load(url: url)
+        }
         enforceOneOnlyOneEmptyTab()
-        emptyTabChangedTask = Task {
-            for await _ in NotificationCenter.default.notifications(named: .enforceOneEmptyTab) {
+        emptyTabChangedTask = Task { [weak self] in
+            guard let center = self?.notificationCenter else { return }
+            for await _ in center.notifications(named: .enforceOneEmptyTab) {
+                guard !Task.isCancelled, let self else { return }
                 enforceOneOnlyOneEmptyTab()
             }
         }
@@ -94,6 +105,14 @@ final class NavigationViewModel: ObservableObject {
     }
     
     #endif
+
+    @MainActor
+    deinit {
+        openingFilesTask?.cancel()
+        #if os(iOS)
+        emptyTabChangedTask?.cancel()
+        #endif
+    }
 
     // MARK: - Tab Management
 
@@ -269,10 +288,13 @@ final class NavigationViewModel: ObservableObject {
     
     #if os(iOS)
     func observeOpeningFiles() {
-        openingFilesTask = Task {
+        openingFilesTask?.cancel()
+        openingFilesTask = Task { [weak self] in
+            guard let center = self?.notificationCenter else { return }
             // open main page or open in new tab via long tap
-            for await notification in NotificationCenter.default.notifications(named: .openURL) {
-                guard let url = notification.userInfo?["url"] as? URL else { return }
+            for await notification in center.notifications(named: .openURL) {
+                guard !Task.isCancelled, let self else { return }
+                guard let url = notification.userInfo?["url"] as? URL else { continue }
                 let inNewTab = notification.userInfo?["inNewTab"] as? Bool ?? false
                 let deepLinkId: UUID?
                 if case .deepLink(.some(let linkID)) = notification.userInfo?["context"] as? OpenURLContext {
@@ -280,19 +302,21 @@ final class NavigationViewModel: ObservableObject {
                 } else {
                     deepLinkId = nil
                 }
-                Task { @MainActor in
-                    if !inNewTab, case let .tab(tabID) = currentItem {
-                        BrowserViewModel.getCached(tabID: tabID).load(url: url)
-                    } else {
-                        let tabID = createTab()
-                        BrowserViewModel.getCached(tabID: tabID).load(url: url)
-                    }
-                    if let deepLinkId {
-                        DeepLinkService.shared.stopFor(uuid: deepLinkId)
-                    }
+                if !inNewTab, case let .tab(tabID) = currentItem {
+                    loadURL(tabID, url)
+                } else {
+                    let tabID = createTab()
+                    loadURL(tabID, url)
+                }
+                if let deepLinkId {
+                    DeepLinkService.shared.stopFor(uuid: deepLinkId)
                 }
             }
         }
+    }
+    #else
+    init(notificationCenter: NotificationCenter? = nil) {
+        self.notificationCenter = notificationCenter ?? .default
     }
     #endif
 }
