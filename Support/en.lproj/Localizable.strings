@@ -117,29 +117,29 @@
 "zim_file_cell.page_count" = "%@ pages";
 "zim_file_cell.media_count" = "%@ media";
 
-"zim_file_missing_indicator.help" = "Zim file is missing.";
+"zim_file_missing_indicator.help" = "Book is missing.";
 
 
 "hotspot.action.start_hotspot.title" = "Start Hotspot";
 "hotspot.action.stop_hotspot.title" = "Stop Hotspot";
 "hotspot.settings.port_number" = "Port number";
-"hotspot.select_zim_files.message" = "Select ZIM files to start your Hotspot service.";
+"hotspot.select_zim_files.message" = "Select books to start your Hotspot service.";
 "hotspot.settings.recommended_port_range" = "The network port used by the Hotspot, should be between %@ and %@";
 "hotspot.error.port_already_used_by_another_app_title" = "Hotspot can't start because port %@ is in use.";
 "hotspot.error.port_already_used_by_another_app_description" = "To fix this, close the app using it or change the Kiwix Hotspot port in settings.";
-"hotspot.server_full_explanation" = "To browse these ZIM files on other devices, make sure all devices are either on the same WiFi network or connected to your Personal Hotspot.";
+"hotspot.server_full_explanation" = "To browse these books on other devices, make sure all devices are either on the same WiFi network or connected to your Personal Hotspot.";
 "hotspot.server_active_warning" = "The hotspot stays active only while the app is open and in use.";
-"hotspot.server_wifi_only_explanation" = "To browse these ZIM files on other devices, make sure all devices are on the same WiFi network.";
-"library.zim_file_details.side_panel.message" = "Select a ZIM file to see details";
+"hotspot.server_wifi_only_explanation" = "To browse these books on other devices, make sure all devices are on the same WiFi network.";
+"library.zim_file_details.side_panel.message" = "Select a book to see details";
 "library.zim_file_context.main_page.label" = "Main Page";
 "library.zim_file_context.random.label" = "Random Page";
 "library.zim_file_context.copy_url" = "Copy URL";
 
-"zim_file_opened.overlay.no-zim-files-at-all.message" = "No ZIM files found.";
-"zim_file_opened.overlay.no-available-zim-files.message" = "No available ZIM files found.";
-"zim_file_opened.overlay.no-missing-zim-files.message" = "No missing ZIM files found.";
+"zim_file_opened.overlay.no-zim-files-at-all.message" = "No books found.";
+"zim_file_opened.overlay.no-available-zim-files.message" = "No available books found.";
+"zim_file_opened.overlay.no-missing-zim-files.message" = "No missing books found.";
 "zim_file_opened.toolbar.open.title" = "Open...";
-"zim_file_opened.toolbar.open.help" = "Open a ZIM file";
+"zim_file_opened.toolbar.open.help" = "Open a book";
 "zim_file_opened.toolbar.filter.show_all" = "Show all";
 "zim_file_opened.toolbar.filter.show_only_available" = "Show only available";
 "zim_file_opened.toolbar.filter.show_only_missing" = "Show only missing";
@@ -147,7 +147,7 @@
 "zim_file_opened.toolbar.sort_by.size" = "Sort by size";
 
 "zim_file_catalog.fetching.message" = "Fetching Catalog ...";
-"zim_file_category.section.empty.message" = "No ZIM file under this category.";
+"zim_file_category.section.empty.message" = "No book under this category.";
 "zim_file_downloads.overlay.empty.message" = "No download tasks";
 
 
@@ -161,12 +161,12 @@
 "zim_file.action.reveal_in_finder.title" = "Reveal in Finder";
 "zim_file.action.toggle_cellular" = "Download using cellular";
 "zim_file.action.unlink.title" = "Unlink";
-"zim_file.action.unlink.message" = "All bookmarked pages linked to this ZIM file will be deleted, but the original file will remain in place.";
-"zim_file.action.unlink.multi_title" = "Unlink %@ ZIM files";
-"zim_file.action.unlink.multi_message" = "All bookmarked pages linked to these %@ ZIM files will be deleted, but the original files will remain in place.";
+"zim_file.action.unlink.message" = "All bookmarked pages linked to this book will be deleted, but the original file will remain in place.";
+"zim_file.action.unlink.multi_title" = "Unlink %@ books";
+"zim_file.action.unlink.multi_message" = "All bookmarked pages linked to these %@ books will be deleted, but the original files will remain in place.";
 "zim_file.action.unlink.button.title" = "Unlink";
 "zim_file.action.delete.title" = "Delete";
-"zim_file.action.delete.message" = "The ZIM file and all bookmarked pages linked to this ZIM file will be deleted.";
+"zim_file.action.delete.message" = "The book and all bookmarked pages linked to this book will be deleted.";
 "zim_file.action.delete.button.title" = "Delete";
 "zim_file.action.download.title" = "Download";
 "zim_file.action.download.alert.title" = "Not enough available storage";
@@ -198,9 +198,9 @@
 "zim_file.download_task.action.pause" = "Pause";
 "zim_file.download_task.action.downloading" = "Downloading...";
 "zim_file.download_task.action.resume" = "Resume";
-"service_worker_warning.label.description" = "Zim files requiring service workers are not supported.";
+"service_worker_warning.label.description" = "Books requiring service workers are not supported.";
 "multi.zim_files_selected.sidebar_title" = "Selected";
-"multi.zim_files_selected.description_count" = "ZIM files";
+"multi.zim_files_selected.description_count" = "Books";
 
 "theme_settings.title" = "Theme";
 "theme_settings.option.dark" = "Dark";
@@ -225,7 +225,7 @@
 "catalog_settings.auto_refresh.toggle" = "Auto refresh";
 "catalog_settings.header.text" = "Catalog";
 "catalog_settings.footer.text" = "When enabled, the library catalog will be refreshed automatically when outdated.";
-"backup_settings.toggle.title" = "Include ZIM files in backup";
+"backup_settings.toggle.title" = "Include s in backup";
 "backup_settings.header.text" = "Backup";
 "backup_settings.footer.text" = "Does not apply to files opened in place.";
 "settings.miscellaneous.title" = "Misc";
@@ -266,7 +266,7 @@
 "bookmark.navigation.title" = "Bookmarks";
 "bookmark.overlay.empty.title" = "No bookmarks";
 
-"search_result.zimfile.empty.message" = "No opened ZIM file";
+"search_result.zimfile.empty.message" = "No opened ";
 "search_result.zimfile.no_result.message" = "No result";
 "search_result.zimfile.voice_over_count" = "Found results: %@";
 "search_result.sidebar.button.remove" = "Remove";
@@ -342,7 +342,7 @@
 "payment.error.description" = "There has been an issue with your payment. Please try again.";
 "payment.error_already_subscribed.title" = "You already have a monthly donation";
 "payment.error_already_subscribed.description" = "Use the instructions in the email we sent earlier to update it.";
-"payment.donation_reason.title" = "Help us keep Kiwix and ZIM files updated.";
+"payment.donation_reason.title" = "Help us keep Kiwix and s updated.";
 "payment.donation_cell.description" = "No ads, no trackers, funded by donations";
 "payment.donation_is_encrypted" = "Your donation is encrypted with Apple's built-in security.";
 "download_service.error.client.backgroundSessionInUseByAnotherProcess" = "Could not communicate with background transfer service";
