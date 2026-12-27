@@ -25,6 +25,24 @@
             </uniquenessConstraint>
         </uniquenessConstraints>
     </entity>
+    <entity name="HistoryItem" representedClassName=".HistoryItem" syncable="YES">
+        <attribute name="articleURL" attributeType="URI"/>
+        <attribute name="lastVisited" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="title" attributeType="String"/>
+        <attribute name="visitedDay" attributeType="String"/>
+        <relationship name="zimFile" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="ZimFile" inverseName="historyItems" inverseEntity="ZimFile"/>
+        <fetchIndex name="lastVisited">
+            <fetchIndexElement property="lastVisited" type="Binary" order="descending"/>
+        </fetchIndex>
+        <fetchIndex name="visitedDay">
+            <fetchIndexElement property="visitedDay" type="Binary" order="descending"/>
+        </fetchIndex>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="articleURL"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
     <entity name="Tab" representedClassName=".Tab" syncable="YES">
         <attribute name="created" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="interactionState" optional="YES" attributeType="Binary"/>
@@ -61,6 +79,7 @@
         <attribute name="tags" attributeType="String" defaultValueString=""/>
         <relationship name="bookmarks" toMany="YES" deletionRule="Cascade" destinationEntity="Bookmark" inverseName="zimFile" inverseEntity="Bookmark"/>
         <relationship name="downloadTask" optional="YES" maxCount="1" deletionRule="Cascade" destinationEntity="DownloadTask" inverseName="zimFile" inverseEntity="DownloadTask"/>
+        <relationship name="historyItems" toMany="YES" deletionRule="Cascade" destinationEntity="HistoryItem" inverseName="zimFile" inverseEntity="HistoryItem"/>
         <relationship name="tabs" toMany="YES" deletionRule="Nullify" destinationEntity="Tab" inverseName="zimFile" inverseEntity="Tab"/>
         <fetchIndex name="category">
             <fetchIndexElement property="category" type="Binary" order="ascending"/>

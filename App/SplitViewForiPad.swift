@@ -91,6 +91,8 @@ struct SplitViewForiPad: View { // swiftlint:disable:this type_body_length
                     }).id(tabID)
                 case .bookmarks:
                     Bookmarks()
+                case .history:
+                    History()
                 case .library:
                     ZimFilesOpened()
                 case .explore:
@@ -300,9 +302,10 @@ struct SplitViewForiPad: View { // swiftlint:disable:this type_body_length
     
     private static func allItems() -> [MenuItem] {
         if FeatureFlags.hasLibrary {
-            return [.bookmarks, .library, .explore, .downloads, .hotspot, .settings(scrollToHotspot: false)]
+            return [.bookmarks, .history, .library, .explore, .downloads, .hotspot,
+                    .settings(scrollToHotspot: false)]
         } else {
-            return [.bookmarks, .hotspot, .settings(scrollToHotspot: false)]
+            return [.bookmarks, .history, .hotspot, .settings(scrollToHotspot: false)]
         }
     }
     

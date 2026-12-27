@@ -34,6 +34,7 @@ enum MenuItem: Hashable, Identifiable, RawRepresentable, Defaults.Serializable {
             let identifier = url.absoluteString.trimmingPrefix("menu://")
             if let item = [
                 MenuItem.bookmarks,
+                .history,
                 .explore,
                 .donation,
                 .downloads,
@@ -71,6 +72,7 @@ enum MenuItem: Hashable, Identifiable, RawRepresentable, Defaults.Serializable {
     
     case tab(objectID: NSManagedObjectID)
     case bookmarks
+    case history
     case library
     case explore
     case downloads
@@ -82,6 +84,7 @@ enum MenuItem: Hashable, Identifiable, RawRepresentable, Defaults.Serializable {
         switch navigationItem {
         case .loading, .map: return nil
         case .bookmarks: self = .bookmarks
+        case .history: self = .history
         case .tab(let objectID): self = .tab(objectID: objectID)
         case .opened: self = .library
         case .explore: self = .explore
@@ -95,6 +98,7 @@ enum MenuItem: Hashable, Identifiable, RawRepresentable, Defaults.Serializable {
         switch self {
         case .tab(objectID: let objectID): .tab(objectID: objectID)
         case .bookmarks: .bookmarks
+        case .history: .history
         case .library: .opened
         case .explore: .explore
         case .downloads: .downloads
@@ -109,6 +113,8 @@ enum MenuItem: Hashable, Identifiable, RawRepresentable, Defaults.Serializable {
         switch self {
         case .bookmarks:
             return LocalString.enum_navigation_item_bookmarks
+        case .history:
+            return LocalString.enum_navigation_item_history
         case .tab:
 #if os(macOS)
             return LocalString.enum_navigation_item_reading
@@ -140,6 +146,8 @@ enum MenuItem: Hashable, Identifiable, RawRepresentable, Defaults.Serializable {
             "tab"
         case .bookmarks:
             "bookmarks"
+        case .history:
+            "history"
         case .library:
             "opened" // backward compatibility
         case .explore:
@@ -159,6 +167,8 @@ enum MenuItem: Hashable, Identifiable, RawRepresentable, Defaults.Serializable {
         switch self {
         case .bookmarks:
             return IconSource.system("star")
+        case .history:
+            return IconSource.system("clock.arrow.circlepath")
         case .tab:
             #if os(macOS)
             return IconSource.system("book")
@@ -184,7 +194,7 @@ enum MenuItem: Hashable, Identifiable, RawRepresentable, Defaults.Serializable {
         switch self {
         case .donation:
             return UIColor.red
-        case .tab, .bookmarks, .library, .explore, .downloads, .hotspot, .settings:
+        case .tab, .bookmarks, .history, .library, .explore, .downloads, .hotspot, .settings:
             return nil
         }
     }

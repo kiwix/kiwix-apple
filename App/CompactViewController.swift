@@ -38,6 +38,7 @@ struct CompactTabView: View {
         case library(downloads: Bool)
         case customHotspot // for custom iPhone apps only
         case bookmarks
+        case history
         case hotspotShare(url: URL)
         case settings(scrollToHotspot: Bool)
         var id: String {
@@ -47,6 +48,7 @@ struct CompactTabView: View {
             case .hotspotShare: return "hotspot-share"
             case .customHotspot: return "custom-hotspot"
             case .bookmarks: return "bookmarks"
+            case .history: return "history"
             case .settings: return "settings"
             }
         }
@@ -111,6 +113,8 @@ struct CompactTabView: View {
                     presentedSheet = .customHotspot
                 }, presentBookmarks: {
                     presentedSheet = .bookmarks
+                }, presentHistory: {
+                    presentedSheet = .history
                 })
                 Spacer()
             }
@@ -132,6 +136,11 @@ struct CompactTabView: View {
                                      createBookmark: { [weak browser] in browser?.createBookmark() },
                                      deleteBookmark: { [weak browser] in browser?.deleteBookmark() }
                     )
+                }
+            case .history:
+                SheetContent { [browser] in
+                    History(currentZimFileID: browser.zimFileId)
+                        .navigationBarTitleDisplayMode(.inline)
                 }
             case .hotspotShare(let url):
                 // comes from HotspotZimFilesSelection
@@ -156,7 +165,7 @@ struct CompactTabView: View {
                 // switching to the downloads tab
                 // is done within Library
                 break
-            case .hotspotShare, .customHotspot, .bookmarks:
+            case .hotspotShare, .customHotspot, .bookmarks, .history:
                 // doesn't apply
                 break
             case .settings, nil:

@@ -288,6 +288,7 @@ import CoreKiwix
 #endif
                 tab.zimFile = zimFile
             }
+            HistoryService.record(url: url, title: articleTitle, zimFile: zimFile, in: context)
             if context.hasChanges {
                 try? context.save()
             }

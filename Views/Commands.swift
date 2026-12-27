@@ -118,7 +118,7 @@ struct SidebarNavigationCommands: View {
     @FocusedBinding(\.navigationItem) var navigationItem: NavigationItem??
 
     var body: some View {
-        buildButtons([.bookmarks], modifiers: [.command])
+        buildButtons([.bookmarks, .history], modifiers: [.command])
         if FeatureFlags.hasLibrary {
             Divider()
             buildButtons([.library, .explore, .downloads, .hotspot], modifiers: [.command, .control])

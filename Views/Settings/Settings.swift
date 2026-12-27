@@ -28,6 +28,7 @@ enum PortNumberFormatter {
 struct ReadingSettings: View {
     @EnvironmentObject private var colorSchemeStore: UserColorSchemeStore
     @Default(.externalLinkLoadingPolicy) private var externalLinkLoadingPolicy
+    @Default(.recordReadingHistory) private var recordReadingHistory
     @Default(.searchResultSnippetMode) private var searchResultSnippetMode
     @Default(.webViewPageZoom) private var webViewPageZoom
 
@@ -72,6 +73,9 @@ struct ReadingSettings: View {
                 SettingSection(name: LocalString.reading_settings_search_snippet_title) {
                     Toggle(" ", isOn: isSnippet)
                 }
+            }
+            SettingSection(name: LocalString.reading_settings_history_title) {
+                Toggle(" ", isOn: $recordReadingHistory)
             }
             Spacer()
         }
@@ -157,6 +161,7 @@ struct Settings: View {
     @Default(.downloadUsingCellular) private var downloadUsingCellular
     @Default(.externalLinkLoadingPolicy) private var externalLinkLoadingPolicy
     @Default(.libraryAutoRefresh) private var libraryAutoRefresh
+    @Default(.recordReadingHistory) private var recordReadingHistory
     @Default(.searchResultSnippetMode) private var searchResultSnippetMode
     @Default(.webViewPageZoom) private var webViewPageZoom
     @EnvironmentObject private var colorSchemeStore: UserColorSchemeStore
@@ -232,6 +237,7 @@ struct Settings: View {
             if FeatureFlags.showSearchSnippetInSettings {
                 Toggle(LocalString.reading_settings_search_snippet_title, isOn: isSnippet)
             }
+            Toggle(LocalString.reading_settings_history_title, isOn: $recordReadingHistory)
         }
     }
 
