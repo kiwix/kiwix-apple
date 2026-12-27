@@ -19,7 +19,12 @@ import SwiftUI
 
 struct TabsManagerButton: View {
     @EnvironmentObject private var navigation: NavigationViewModel
+    @ObservedObject var closedTabs: ClosedTabsViewModel
     @State private var presentedSheet: PresentedSheet?
+    @FetchRequest(
+        sortDescriptors: [],
+        predicate: Tab.Predicate.hasZimFile()
+    ) private var tabs: FetchedResults<Tab>
 
     private enum PresentedSheet: String, Identifiable {
         var id: String { rawValue }
@@ -28,23 +33,26 @@ struct TabsManagerButton: View {
 
     var body: some View {
         Menu {
-            Section {
-                Button(role: .destructive) { [weak navigation] in
-                    guard case .tab(let tabID) = navigation?.currentItem else { return }
-                    Task { [weak navigation] in
-                        await navigation?.deleteTab(tabID: tabID)
+            if !tabs.isEmpty {
+                Section {
+                    Button(role: .destructive) { [weak navigation] in
+                        guard case .tab(let tabID) = navigation?.currentItem else { return }
+                        Task { [weak navigation] in
+                            await navigation?.deleteTab(tabID: tabID)
+                        }
+                    } label: {
+                        Label(LocalString.common_tab_menu_close_this, systemImage: "xmark.square")
                     }
-                } label: {
-                    Label(LocalString.common_tab_menu_close_this, systemImage: "xmark.square")
-                }
-                Button(role: .destructive) { [weak navigation] in
-                    Task { [weak navigation] in
-                        await navigation?.deleteAllTabs(keepEmpty: true)
+                    Button(role: .destructive) { [weak navigation] in
+                        Task { [weak navigation] in
+                            await navigation?.deleteAllTabs(keepEmpty: true)
+                        }
+                    } label: {
+                        Label(LocalString.common_tab_menu_close_all, systemImage: "xmark.square.fill")
                     }
-                } label: {
-                    Label(LocalString.common_tab_menu_close_all, systemImage: "xmark.square.fill")
                 }
             }
+            RecentlyClosedTabsMenu(closedTabs: closedTabs)
         } label: {
             Label(LocalString.common_tab_manager_title, systemImage: "square.stack")
         } primaryAction: {
@@ -74,6 +82,7 @@ struct TabsManagerButton: View {
 struct TabManager: View {
     @Environment(\.dismiss) private var dismiss: DismissAction
     @EnvironmentObject private var navigation: NavigationViewModel
+    @StateObject private var closedTabs = ClosedTabsViewModel()
     @FetchRequest(
         sortDescriptors: [SortDescriptor(\Tab.created, order: .reverse)],
         predicate: Tab.Predicate.notMissing(),
@@ -107,13 +116,16 @@ struct TabManager: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { [weak navigation] in
             Menu {
-                Button(role: .destructive) {
-                    Task { [weak navigation] in
-                        await navigation?.deleteAllTabs(keepEmpty: true)
+                if hasNonEmptyTab {
+                    Button(role: .destructive) {
+                        Task { [weak navigation] in
+                            await navigation?.deleteAllTabs(keepEmpty: true)
+                        }
+                    } label: {
+                        Label(LocalString.common_tab_menu_close_all, systemImage: "xmark.square.fill")
                     }
-                } label: {
-                    Label(LocalString.common_tab_menu_close_all, systemImage: "xmark.square.fill")
                 }
+                RecentlyClosedTabsMenu(closedTabs: closedTabs, onReopen: { dismiss() })
             } label: {
                 Label(LocalString.common_tab_menu_close_all, systemImage: "xmark.square")
             }
@@ -124,6 +136,10 @@ struct TabManager: View {
             }
             BrowserTabPreloader.shared.start(with: tabs, selectedTabId: selectedTabId)
         }
+    }
+
+    private var hasNonEmptyTab: Bool {
+        tabs.contains { $0.zimFile != nil }
     }
 }
 #endif

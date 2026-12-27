@@ -48,6 +48,8 @@
 "common.tab.menu.new_tab" = "Button title of an item in the overflow menu on iOS, the default title for a new tab (that has no content loaded yet) on iPad";
 "common.tab.menu.close_this" = "Button title of an item in the overflow menu on iOS";
 "common.tab.menu.close_all" = "Button title of an item in the overflow menu on iOS";
+"common.tab.menu.reopen_closed" = "Menu item title to open the tab that was closed last, together with the pages it had visited. On macOS it is in the File menu, next to New Tab.";
+"common.tab.menu.recently_closed" = "Title of a sub menu listing the tabs the user closed recently, selecting one of them opens it again";
 "common.tab.list.close" = "Accessibility label for button to close the current tab";
 "common.tab.menu.library" = "On iPad it is a sidemenu title grouping library/ZIM file related buttons. Library: Opened | Categories | Downloads | New";
 "common.tab.menu.settings" = "On iPad it is a sidemenu title leading to application settings page";

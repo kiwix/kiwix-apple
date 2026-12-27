@@ -92,6 +92,7 @@ struct Kiwix: App {
                     guard let newWindow = NSApp.keyWindow, currentWindow != newWindow else { return }
                     currentWindow.addTabbedWindow(newWindow, ordered: .above)
                 }.keyboardShortcut("t")
+                ReopenClosedTabCommand()
                 Divider()
             }
             CommandGroup(after: .toolbar) {

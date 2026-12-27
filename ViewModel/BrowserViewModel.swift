@@ -48,6 +48,14 @@ import CoreKiwix
         }
     }
     
+    /// Stores the current state of the web view of a tab, if it is still in the cache,
+    /// so that a tab about to be closed can be reopened where it was left
+    /// - Parameter tabID: the tab to store the state of
+    @MainActor static func persistStateIfCached(tabID: NSManagedObjectID) async {
+        guard let browserViewModel = cache?.findBy(key: tabID) else { return }
+        await browserViewModel.persistState()
+    }
+
     nonisolated static func destroyTabById(id: NSManagedObjectID) {
         Task { @MainActor in
             if let browserViewModel = cache?.findBy(key: id) {
@@ -449,6 +457,26 @@ import CoreKiwix
             if context.hasChanges {
                 try? context.save()
             }
+            return false
+        }
+        currentWindow.addTabbedWindow(newWindow, ordered: .above)
+        return true
+    }
+
+    /// Shows an already existing tab in a new window, eg: a reopened tab
+    /// - Parameter tabID: the tab to display, its state is restored by the new window
+    /// - Returns: false, if there was no window to open it next to
+    @MainActor
+    @discardableResult static func openInNewWindow(tabID: NSManagedObjectID) -> Bool {
+        guard let currentWindow = NSApp.keyWindow,
+              let windowController = currentWindow.windowController else { return false }
+
+        // store the tabID statically, so that the new window can pick it up
+        NavigationViewModel.tabIDToUseOnNewTab = tabID
+
+        windowController.newWindowForTab(nil)
+        guard let newWindow = NSApp.keyWindow, currentWindow != newWindow else {
+            NavigationViewModel.tabIDToUseOnNewTab = nil
             return false
         }
         currentWindow.addTabbedWindow(newWindow, ordered: .above)

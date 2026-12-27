@@ -65,6 +65,8 @@
 "common.tab.menu.new_tab" = "New Tab";
 "common.tab.menu.close_this" = "Close This Tab";
 "common.tab.menu.close_all" = "Close All Tabs";
+"common.tab.menu.reopen_closed" = "Reopen Closed Tab";
+"common.tab.menu.recently_closed" = "Recently Closed";
 "common.tab.list.close" = "Close Tab";
 "common.tab.menu.library" = "Library";
 "common.tab.menu.settings" = "Settings";

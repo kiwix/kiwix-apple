@@ -150,7 +150,7 @@ ZIM file cannot be opened: \(zimFile.name, privacy: .public) |\
 
     // MARK: - Deletion
 
-    /// Unlink a zim file from library, delete associated bookmarks, cookies and delete the file.
+    /// Unlink a zim file from library, delete associated bookmarks, reading history, cookies and delete the file.
     /// - Parameter zimFile: the zim file to delete
     @ZimActor static func delete(zimFileID: UUID) async {
         guard let url = ZimFileService.shared.getFileURL(zimFileID: zimFileID) else { return }
@@ -158,7 +158,8 @@ ZIM file cannot be opened: \(zimFile.name, privacy: .public) |\
         await LibraryOperations.unlink(zimFileID: zimFileID)
     }
 
-    /// Unlink a zim file from library, delete associated bookmarks, cookies, but don't delete the file.
+    /// Unlink a zim file from library, delete associated bookmarks, history, cookies,
+    /// but do not delete the file.
     /// - Parameter zimFile: the zim file to unlink
     @ZimActor static func unlink(zimFileID: UUID) async {
         ZimFileService.shared.close(fileID: zimFileID)
@@ -175,6 +176,10 @@ ZIM file cannot be opened: \(zimFile.name, privacy: .public) |\
             zimFile.isMissing = false
             zimFile.isIntegrityChecked = nil
             zimFile.tabs.forEach { context.delete($0) }
+            // the reading history and the closed tabs of a ZIM file that is no longer
+            // on the device cannot be opened anymore, they go with it
+            zimFile.historyItems.forEach { context.delete($0) }
+            zimFile.closedTabs.forEach { context.delete($0) }
             try? context.save()
         }
         

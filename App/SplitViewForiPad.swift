@@ -36,6 +36,7 @@ struct SplitViewForiPadContainer: View {
 @MainActor
 struct SplitViewForiPad: View { // swiftlint:disable:this type_body_length
     @EnvironmentObject var navigation: NavigationViewModel
+    @StateObject private var closedTabs = ClosedTabsViewModel()
     @State private var columnVisibility: NavigationSplitViewVisibility = Defaults[.ipadSplitViewVisibility]
     @State private var allSections: [MenuSection] = MenuSection.allMenuSections
     @State private var menuDict: [MenuSection: [MenuItem]] = MenuSection.staticDictionary
@@ -67,16 +68,19 @@ struct SplitViewForiPad: View { // swiftlint:disable:this type_body_length
             .listStyle(.sidebar)
             .navigationTitle(Brand.appName)
             .toolbar { [weak navigation] in
-                if hasNonEmptyTab() {
+                if hasNonEmptyTab() || closedTabs.hasClosedTabs {
                     Menu {
-                        Button(role: .destructive) {
-                            Task { [weak navigation] in
-                                await navigation?.deleteAllTabs(keepEmpty: true)
+                        if hasNonEmptyTab() {
+                            Button(role: .destructive) {
+                                Task { [weak navigation] in
+                                    await navigation?.deleteAllTabs(keepEmpty: true)
+                                }
+                            } label: {
+                                Label(LocalString.common_tab_menu_close_all, systemImage: "xmark.square.fill")
                             }
-                        } label: {
-                            Label(LocalString.common_tab_menu_close_all, systemImage: "xmark.square.fill")
+                            .accessibilityIdentifier("close-all-tabs-button")
                         }
-                        .accessibilityIdentifier("close-all-tabs-button")
+                        RecentlyClosedTabsMenu(closedTabs: closedTabs)
                     } label: {
                         Label(LocalString.common_tab_menu_close_all, systemImage: "xmark.square")
                     }.accessibilityIdentifier("close-all-tabs-menu-button")

@@ -24,6 +24,7 @@ import UIKit
 struct CompactTabView: View {
     @EnvironmentObject private var navigation: NavigationViewModel
     @EnvironmentObject private var library: LibraryViewModel
+    @StateObject private var closedTabs = ClosedTabsViewModel()
     @State private var presentedSheet: PresentedSheet?
     @ObservedObject private var browser: BrowserViewModel
     @FocusedValue(\.hasZIMFiles) var hasZimFiles
@@ -93,8 +94,10 @@ struct CompactTabView: View {
                         browser?.webView.goForward()
                     })
                 SpacerBackCompatible()
-                if tabs.count > 0 {
-                    TabsManagerButton()
+                // the tabs button also holds the reopening of closed tabs,
+                // therefore it stays around after the last tab was closed
+                if tabs.count > 0 || closedTabs.hasClosedTabs {
+                    TabsManagerButton(closedTabs: closedTabs)
                     SpacerBackCompatible()
                 }
                 if FeatureFlags.hasLibrary {

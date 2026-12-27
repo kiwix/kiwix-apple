@@ -1,6 +1,7 @@
 # 3.21.0
 - NEW:
     - Reading history of the visited pages, grouped by day, with search, filtering by book and clearing (#1919)
+    - Reopen recently closed tabs with their back / forward list, CMD+SHIFT+T on macOS (#1919)
 
 # 3.20.0
 - NEW:
