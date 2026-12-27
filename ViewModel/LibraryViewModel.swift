@@ -99,7 +99,7 @@ enum LibraryState {
             process.state = .inProgress
 
             // refresh library
-            guard case (let data, let responseURL)? = try await fetchData() else {
+            guard let fetched = try await fetchData() else {
                 // this is the case when we have no new data (304 http)
                 // but we still need to refresh the memory only stored
                 // zimfile categories to languages dictionary
@@ -109,6 +109,17 @@ enum LibraryState {
                         try ZimFile.fetchRequest().execute()
                     }
                     if let zimFiles {
+                        guard !zimFiles.isEmpty else {
+                            // The server says the catalog did not change since the eTag we sent,
+                            // but we have nothing saved from it. That eTag is from an earlier
+                            // refresh that failed after the download. Forgetting it makes the
+                            // next refresh download the catalog again, instead of reporting
+                            // success over an empty library.
+                            defaults[.libraryETag] = ""
+                            error = LibraryRefreshError.retrieve(description: nil)
+                            process.state = .error
+                            return
+                        }
                         saveCategoryAvailableInLanguages(fromDBZimFiles: zimFiles)
                         // populate library language code if there isn't one set already
                         await setDefaultContentFilterLanguage()
@@ -127,9 +138,17 @@ enum LibraryState {
                     return
                 }
             }
-            let parsed = try await parse(data: data, urlHost: responseURL)
+            let parsed = try await parse(data: fetched.data, urlHost: fetched.responseURL)
             // process the feed
             try await process(parsed: parsed)
+
+            // The catalog is saved, only now it is safe to remember its eTag.
+            // Stored any earlier, a failure above would leave it behind, the server
+            // would answer the next refresh with a 304, and the app would report
+            // success without ever having loaded that catalog.
+            if let eTag = fetched.eTag {
+                defaults[.libraryETag] = eTag
+            }
 
             // update library last refresh timestamp
             defaults[.libraryLastRefresh] = Date()
@@ -230,7 +249,10 @@ total: \(totalCount, privacy: .public)
         }
     }
 
-    private func fetchData() async throws -> (Data, URL)? {
+    /// Downloads the catalog, unless the server has nothing newer than what we have
+    /// - Returns: the catalog data, where it came from, and the eTag of it to be stored
+    /// once it was saved successfully. Nil, if there is nothing new to process.
+    private func fetchData() async throws -> (data: Data, responseURL: URL, eTag: String?)? {
         do {
             var request = URLRequest(url: Self.catalogURL, timeoutInterval: 20)
             request.allHTTPHeaderFields = ["If-None-Match": defaults[.libraryETag], "User-Agent": UserAgent.current]
@@ -239,12 +261,9 @@ total: \(totalCount, privacy: .public)
             switch response.statusCode {
             case 200:
                 let responseURL = response.url ?? Self.catalogURL
-                if let eTag = response.allHeaderFields["Etag"] as? String {
-                    defaults[.libraryETag] = eTag
-                }
                 // OK to process further
                 Log.OPDS.debug("Retrieved OPDS Data, size: \(data.count, format: .byteCount, privacy: .public) bytes")
-                return (data, responseURL)
+                return (data, responseURL, response.allHeaderFields["Etag"] as? String)
             case 304:
                 return nil // already downloaded
             default:
