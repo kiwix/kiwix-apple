@@ -29,6 +29,10 @@ final class OrderedCache<Key: Hashable, Value> {
         dict.count
     }
 
+    var values: [Value] {
+        dict.values.map { $0.value }
+    }
+
     func findBy(key: Key) -> Value? {
         if let dateValue = dict[key] {
             return dateValue.value

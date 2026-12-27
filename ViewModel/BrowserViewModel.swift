@@ -56,6 +56,14 @@ import CoreKiwix
         await browserViewModel.persistState()
     }
 
+    /// Stores the current state of all the web views around,
+    /// so that the tabs about to be closed can be reopened where they were left
+    @MainActor static func persistStateOfCachedTabs() async {
+        for browserViewModel in cache?.values ?? [] {
+            await browserViewModel.persistState()
+        }
+    }
+
     nonisolated static func destroyTabById(id: NSManagedObjectID) {
         Task { @MainActor in
             if let browserViewModel = cache?.findBy(key: id) {

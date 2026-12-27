@@ -52,7 +52,7 @@ struct RecentlyClosedTabsMenu: View {
 
     private func reopen(_ closedTab: ClosedTabInfo) {
         guard let tabID = closedTabs.reopen(closedTab) else { return }
-        navigation.navigateTo(reopenedTabID: tabID)
+        navigation.currentItem = NavigationItem.tab(objectID: tabID)
         onReopen?()
     }
 }
