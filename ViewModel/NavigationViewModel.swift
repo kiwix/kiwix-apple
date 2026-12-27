@@ -62,13 +62,12 @@ final class NavigationViewModel: ObservableObject {
     private var emptyTabChangedTask: Task<Void, Never>?
     
     init(
-        notificationCenter: NotificationCenter? = nil,
-        loadURL: (@MainActor (NSManagedObjectID, URL) -> Void)? = nil
-    ) {
-        self.notificationCenter = notificationCenter ?? .default
-        self.loadURL = loadURL ?? { tabID, url in
+        notificationCenter: NotificationCenter = .default,
+        loadURL: (@MainActor @escaping (NSManagedObjectID, URL) -> Void) = { tabID, url in
             BrowserViewModel.getCached(tabID: tabID).load(url: url)
-        }
+        }) {
+        self.notificationCenter = notificationCenter
+        self.loadURL = loadURL
         enforceOneOnlyOneEmptyTab()
         emptyTabChangedTask = Task { [weak self] in
             guard let center = self?.notificationCenter else { return }
@@ -315,8 +314,8 @@ final class NavigationViewModel: ObservableObject {
         }
     }
     #else
-    init(notificationCenter: NotificationCenter? = nil) {
-        self.notificationCenter = notificationCenter ?? .default
+    init(notificationCenter: NotificationCenter = .default) {
+        self.notificationCenter = notificationCenter
     }
     #endif
 }
