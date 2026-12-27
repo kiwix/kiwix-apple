@@ -249,10 +249,16 @@ total: \(totalCount, privacy: .public)
         }
     }
 
+    /// The downloaded catalog, with the eTag to be stored once it was saved successfully
+    private struct FetchedCatalog {
+        let data: Data
+        let responseURL: URL
+        let eTag: String?
+    }
+
     /// Downloads the catalog, unless the server has nothing newer than what we have
-    /// - Returns: the catalog data, where it came from, and the eTag of it to be stored
-    /// once it was saved successfully. Nil, if there is nothing new to process.
-    private func fetchData() async throws -> (data: Data, responseURL: URL, eTag: String?)? {
+    /// - Returns: nil, if there is nothing new to process
+    private func fetchData() async throws -> FetchedCatalog? {
         do {
             var request = URLRequest(url: Self.catalogURL, timeoutInterval: 20)
             request.allHTTPHeaderFields = ["If-None-Match": defaults[.libraryETag], "User-Agent": UserAgent.current]
@@ -263,7 +269,11 @@ total: \(totalCount, privacy: .public)
                 let responseURL = response.url ?? Self.catalogURL
                 // OK to process further
                 Log.OPDS.debug("Retrieved OPDS Data, size: \(data.count, format: .byteCount, privacy: .public) bytes")
-                return (data, responseURL, response.allHeaderFields["Etag"] as? String)
+                return FetchedCatalog(
+                    data: data,
+                    responseURL: responseURL,
+                    eTag: response.allHeaderFields["Etag"] as? String
+                )
             case 304:
                 return nil // already downloaded
             default:

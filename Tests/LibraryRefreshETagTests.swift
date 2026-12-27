@@ -50,7 +50,7 @@ final class LibraryRefreshETagTests: XCTestCase {
     // MARK: - the eTag follows the saved catalog
 
     func testETagIsStoredOnceTheCatalogIsSaved() async throws {
-        CatalogStub.responses = [.ok(body: Self.catalogFeed, eTag: newETag)]
+        CatalogStub.responses = [.success(body: Self.catalogFeed, eTag: newETag)]
 
         let viewModel = makeViewModel()
         await viewModel.start(isUserInitiated: true)
@@ -61,7 +61,7 @@ final class LibraryRefreshETagTests: XCTestCase {
     }
 
     func testETagIsNotStoredWhenTheCatalogCannotBeParsed() async throws {
-        CatalogStub.responses = [.ok(body: Data("not a catalog".utf8), eTag: newETag)]
+        CatalogStub.responses = [.success(body: Data("not a catalog".utf8), eTag: newETag)]
 
         let viewModel = makeViewModel()
         await viewModel.start(isUserInitiated: true)
@@ -72,13 +72,13 @@ final class LibraryRefreshETagTests: XCTestCase {
 
     func testTheCatalogIsDownloadedAgainAfterAFailedRefresh() async throws {
         // 1) the catalog arrives, but cannot be parsed
-        CatalogStub.responses = [.ok(body: Data("not a catalog".utf8), eTag: newETag)]
+        CatalogStub.responses = [.success(body: Data("not a catalog".utf8), eTag: newETag)]
         await makeViewModel().start(isUserInitiated: true)
         XCTAssertEqual(try zimFileCount(), 0)
 
         // 2) the next refresh still asks with the eTag of the last catalog we saved,
         // so the server sends the catalog again, instead of answering 304
-        CatalogStub.responses = [.ok(body: Self.catalogFeed, eTag: newETag)]
+        CatalogStub.responses = [.success(body: Self.catalogFeed, eTag: newETag)]
         let secondViewModel = makeViewModel()
         await secondViewModel.start(isUserInitiated: true)
 
@@ -103,7 +103,7 @@ final class LibraryRefreshETagTests: XCTestCase {
     }
 
     func testNotModifiedIsCompleteWithACatalogInPlace() async throws {
-        CatalogStub.responses = [.ok(body: Self.catalogFeed, eTag: newETag), .notModified]
+        CatalogStub.responses = [.success(body: Self.catalogFeed, eTag: newETag), .notModified]
         await makeViewModel().start(isUserInitiated: true)
 
         let secondViewModel = makeViewModel()
@@ -182,10 +182,10 @@ private struct CategoriesStub: CategoriesProtocol {
 }
 
 /// Answers the catalog requests of the tests, and records the eTags they sent
-private final class CatalogStub: URLProtocol {
+private class CatalogStub: URLProtocol {
 
     enum Response {
-        case ok(body: Data, eTag: String?)
+        case success(body: Data, eTag: String?)
         case notModified
         case status(Int)
     }
@@ -214,7 +214,7 @@ private final class CatalogStub: URLProtocol {
         }
         let response = Self.responses.isEmpty ? Response.status(500) : Self.responses.removeFirst()
         switch response {
-        case let .ok(body, eTag):
+        case let .success(body, eTag):
             var headers: [String: String] = [:]
             if let eTag {
                 headers["Etag"] = eTag
