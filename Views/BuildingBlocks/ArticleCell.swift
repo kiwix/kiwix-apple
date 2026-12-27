@@ -37,6 +37,23 @@ struct BookmarkArticleData: Sendable {
     let zimData: ZimArticleData
 }
 
+struct HistoryArticleData: Sendable {
+    init(from item: HistoryItem) {
+        title = item.title
+        if let zimFile = item.zimFile {
+            zimData = ZimArticleData(from: zimFile)
+        } else {
+            zimData = ZimArticleData(
+                category: "",
+                faviconData: nil,
+                faviconURL: nil
+            )
+        }
+    }
+    let title: String
+    let zimData: ZimArticleData
+}
+
 struct ZimArticleData: Sendable {
     init(from zimFile: ZimFile) {
         category = zimFile.category
@@ -65,6 +82,12 @@ struct ArticleCell: View {
         title = bookmarkData.title
         snippet = nil
         articleImage = .zimData(bookmarkData.zimData)
+    }
+
+    init(historyData: HistoryArticleData) {
+        title = historyData.title
+        snippet = nil
+        articleImage = .zimData(historyData.zimData)
     }
 
     init(result: SearchResult, zimData: ZimArticleData?) {

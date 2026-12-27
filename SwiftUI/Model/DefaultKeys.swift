@@ -27,6 +27,8 @@ extension Defaults.Keys {
     static let searchResultSnippetMode = Key<SearchResultSnippetMode>(
         "searchResultSnippetMode", default: Brand.defaultSearchSnippetMode
     )
+    /// Keep track of the visited articles, see: ``HistoryService``
+    static let recordReadingHistory = Key<Bool>("recordReadingHistory", default: true)
 
     // search
     static let recentSearchTexts = Key<[String]>("recentSearchTexts", default: [])

@@ -79,6 +79,7 @@ import XCTest
         switchToAnotherPage(app)
         
         app.buttons["bookmarks"].tap()
+        app.buttons["history"].tap()
         app.buttons["opened"].tap()
         app.buttons["categories"].tap()
         app.buttons["downloads"].tap()

@@ -231,7 +231,7 @@ enum NavigationItem: Hashable, Identifiable {
     var id: Int { hashValue }
 
     case loading
-    case bookmarks, map(location: CLLocation?), tab(objectID: NSManagedObjectID)
+    case bookmarks, history, map(location: CLLocation?), tab(objectID: NSManagedObjectID)
     case opened, explore, downloads
     case hotspot
     case settings(scrollToHotspot: Bool)

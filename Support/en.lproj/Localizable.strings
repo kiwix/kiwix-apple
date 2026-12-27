@@ -37,6 +37,7 @@
 "common.dialog.button.add_bookmark" = "Add Bookmark";
 "common.dialog.button.remove_bookmark" = "Remove Bookmark";
 "common.dialog.button.show_bookmarks" = "Show Bookmarks";
+"common.dialog.button.show_history" = "Show History";
 "common.dialog.button.bookmark" = "Bookmark";
 
 "common.button.go_back" = "Go Back";
@@ -64,6 +65,8 @@
 "common.tab.menu.new_tab" = "New Tab";
 "common.tab.menu.close_this" = "Close This Tab";
 "common.tab.menu.close_all" = "Close All Tabs";
+"common.tab.menu.reopen_closed" = "Reopen Closed Tab";
+"common.tab.menu.recently_closed" = "Recently Closed";
 "common.tab.list.close" = "Close Tab";
 "common.tab.menu.library" = "Library";
 "common.tab.menu.settings" = "Settings";
@@ -210,6 +213,7 @@
 "reading_settings.zoom.reset.button" = "Reset";
 "reading_settings.external_link.title" = "External Link";
 "reading_settings.search_snippet.title" = "Search snippet";
+"reading_settings.history.title" = "Record reading history";
 "reading_settings.tab.reading" = "Reading";
 "library_settings.catalog.title" = "Catalog";
 "library_settings.button.refresh_now" = "Refresh Now";
@@ -266,6 +270,19 @@
 "bookmark.navigation.title" = "Bookmarks";
 "bookmark.overlay.empty.title" = "No bookmarks";
 
+"history.navigation.title" = "History";
+"history.overlay.empty.title" = "No history";
+"history.overlay.no_result.title" = "No result";
+"history.section.today" = "Today";
+"history.section.yesterday" = "Yesterday";
+"history.scope.current_book" = "This book";
+"history.scope.all_books" = "All books";
+"history.button.clear" = "Clear History";
+"history.clear_confirmation.title" = "Clear the reading history?";
+"history.clear_confirmation.message" = "All the pages you visited will be removed from the history.";
+"history.context_menu.view.title" = "View";
+"history.context_menu.remove.title" = "Remove";
+
 "search_result.zimfile.empty.message" = "No opened ZIM file";
 "search_result.zimfile.no_result.message" = "No result";
 "search_result.zimfile.voice_over_count" = "Found results: %@";
@@ -316,6 +333,7 @@
 
 "enum.navigation_item.reading" = "Reading";
 "enum.navigation_item.bookmarks" = "Bookmarks";
+"enum.navigation_item.history" = "History";
 "enum.navigation_item.new_tab" = "New Tab";
 "enum.navigation_item.library" = "Library";
 "enum.navigation_item.explore" = "Explore";

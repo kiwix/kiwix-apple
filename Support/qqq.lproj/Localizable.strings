@@ -22,6 +22,7 @@
 "common.dialog.button.add_bookmark" = "After long pressing the bottom tab menu item it is the title of one of the options in the overflow menu";
 "common.dialog.button.remove_bookmark" = "After long pressing a link or the bottom tab menu item it is the title of one of the options in the overflow menu";
 "common.dialog.button.show_bookmarks" = "After long pressing the bottom tab menu item it is the title of one of the options in the overflow menu";
+"common.dialog.button.show_history" = "After long pressing the bottom tab menu item it is the title of one of the options in the overflow menu, it opens the reading history";
 "common.dialog.button.bookmark" = "After long pressing a link or the bottom tab menu item it is the title of one of the options in the overflow menu";
 "common.button.go_back" = "Browser navigation buttton title";
 "common.button.go_forward" = "Browser navigation buttton title";
@@ -47,6 +48,8 @@
 "common.tab.menu.new_tab" = "Button title of an item in the overflow menu on iOS, the default title for a new tab (that has no content loaded yet) on iPad";
 "common.tab.menu.close_this" = "Button title of an item in the overflow menu on iOS";
 "common.tab.menu.close_all" = "Button title of an item in the overflow menu on iOS";
+"common.tab.menu.reopen_closed" = "Menu item title to open the tab that was closed last, together with the pages it had visited. On macOS it is in the File menu, next to New Tab.";
+"common.tab.menu.recently_closed" = "Title of a sub menu listing the tabs the user closed recently, selecting one of them opens it again";
 "common.tab.list.close" = "Accessibility label for button to close the current tab";
 "common.tab.menu.library" = "On iPad it is a sidemenu title grouping library/ZIM file related buttons. Library: Opened | Categories | Downloads | New";
 "common.tab.menu.settings" = "On iPad it is a sidemenu title leading to application settings page";
@@ -173,6 +176,7 @@
 "reading_settings.zoom.reset.button" = "Button title for percentage selector for zoom level in app settings";
 "reading_settings.external_link.title" = "Label title for option picker. External Link: Always Ask | Always Load | Never Load";
 "reading_settings.search_snippet.title" = "Label title for option picker. Search snippet: Disabled | First Paragraph | First Sentence | Matches";
+"reading_settings.history.title" = "Settings toggle title, to turn the recording of the reading history on or off";
 "reading_settings.tab.reading" = "Settings page tab title";
 "library_settings.catalog.title" = "In settings: Both a Tab title, and the label next to button Catalog: [Refresh] Last Refresh: 30 minutes ago";
 "library_settings.button.refresh_now" = "In settings a button title";
@@ -224,6 +228,18 @@
 "download_mac_folder.error.save_failed" = "Error alert pop-up message, the selected folder is not reachable by the application, therefore not suitable as a downloads folder.";
 "bookmark.navigation.title" = "Navigation button label";
 "bookmark.overlay.empty.title" = "Fallback text displayed in center, when there are no bookmarks";
+"history.navigation.title" = "Page title of the reading history, listing the pages the user visited earlier";
+"history.overlay.empty.title" = "Fallback text displayed in center, when there is no reading history";
+"history.overlay.no_result.title" = "Fallback text displayed in center, when searching in the reading history has no match";
+"history.section.today" = "Section header above the pages visited today, in the reading history listing";
+"history.section.yesterday" = "Section header above the pages visited yesterday, in the reading history listing";
+"history.scope.current_book" = "Toggle option title in the reading history, to list only the pages of the book (ZIM file) currently read. The other option is 'All books'";
+"history.scope.all_books" = "Toggle option title in the reading history, to list the pages of all the books (ZIM files). The other option is 'This book'";
+"history.button.clear" = "Button title to delete the complete reading history";
+"history.clear_confirmation.title" = "Confirmation pop-up title, before deleting the complete reading history";
+"history.clear_confirmation.message" = "Confirmation pop-up message, before deleting the complete reading history";
+"history.context_menu.view.title" = "Overflow menu option, when long pressing a reading history item, it opens the page";
+"history.context_menu.remove.title" = "Overflow menu option, when long pressing a reading history item, it deletes that single item from the history";
 "search_result.zimfile.empty.message" = "Fallback text on search results";
 "search_result.zimfile.no_result.message" = "Fallback text on search results";
 "search_result.zimfile.voice_over_count" = "Voice over / accessibility text to announce the count of results found.";
@@ -268,6 +284,7 @@
 "enum.libray_tab_item.downloads" = "Bottom Tab bar item title under Library on iOS";
 "enum.navigation_item.reading" = "Side navigation menu item title";
 "enum.navigation_item.bookmarks" = "Side navigation menu item title";
+"enum.navigation_item.history" = "Side navigation menu item title, it opens the reading history";
 "enum.navigation_item.new_tab" = "Side navigation menu item title";
 "enum.navigation_item.library" = "Side navigation menu item title";
 "enum.navigation_item.explore" = "Side navigation menu item title";

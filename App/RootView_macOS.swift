@@ -31,7 +31,7 @@ struct RootView: View {
     @State private var openFileAlert: OpenFileAlert?
     let openedWithWindowState: WindowState?
     
-    private let primaryItems: [MenuItem] = [.bookmarks]
+    private let primaryItems: [MenuItem] = [.bookmarks, .history]
     private let libraryItems: [MenuItem] = [.library, .explore, .downloads]
     private let openURL = NotificationCenter.default.publisher(for: .openURL)
     private let appTerminates = NotificationCenter.default.publisher(for: NSApplication.willTerminateNotification)
@@ -85,6 +85,9 @@ struct RootView: View {
                     .modifier(SearchFocused(isSearchFocused: isSearchFocused))
             case .bookmarks:
                 Bookmarks()
+                    .modifier(SearchFocused(isSearchFocused: isSearchFocused))
+            case .history:
+                History()
                     .modifier(SearchFocused(isSearchFocused: isSearchFocused))
             case .opened:
                 ZimFilesMultiOpened()

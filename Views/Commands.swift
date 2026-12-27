@@ -113,12 +113,26 @@ struct PageZoomCommands: View {
 }
 
 #if os(macOS)
+/// Reopens the most recently closed tab in a new window, CMD + SHIFT + T
+struct ReopenClosedTabCommand: View {
+    @StateObject private var closedTabs = ClosedTabsViewModel()
+
+    var body: some View {
+        Button(LocalString.common_tab_menu_reopen_closed) {
+            guard let tabID = closedTabs.reopenMostRecent() else { return }
+            BrowserViewModel.openInNewWindow(tabID: tabID)
+        }
+        .keyboardShortcut("t", modifiers: [.command, .shift])
+        .disabled(closedTabs.hasClosedTabs == false)
+    }
+}
+
 /// Only used on macOS
 struct SidebarNavigationCommands: View {
     @FocusedBinding(\.navigationItem) var navigationItem: NavigationItem??
 
     var body: some View {
-        buildButtons([.bookmarks], modifiers: [.command])
+        buildButtons([.bookmarks, .history], modifiers: [.command])
         if FeatureFlags.hasLibrary {
             Divider()
             buildButtons([.library, .explore, .downloads, .hotspot], modifiers: [.command, .control])

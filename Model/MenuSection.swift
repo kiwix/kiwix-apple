@@ -47,7 +47,7 @@ enum MenuSection: String, CaseIterable, Identifiable {
     
     static func itemsFor(_ section: MenuSection) -> [MenuItem] {
         switch section {
-        case .primary: return [.bookmarks]
+        case .primary: return [.bookmarks, .history]
         case .library: return [.library, .explore, .downloads, .hotspot]
         case .settings:
             if !FeatureFlags.hasLibrary {

@@ -25,7 +25,9 @@ struct TabbarMoreMenu: View {
     let presentHotspot: () -> Void
     /// When the bookmark button is under more ... tab menu item
     let presentBookmarks: () -> Void
-    
+    /// Opens the reading history from the more ... tab menu item
+    let presentHistory: () -> Void
+
     var body: some View {
         if Brand.hideRandomButton && Brand.hideShareButton && FeatureFlags.hasLibrary {
             bookmarkButton()
@@ -50,6 +52,7 @@ struct TabbarMoreMenu: View {
                 bookmarkMenuButton()
             }
             .controlGroupStyle(.compactMenu)
+            historyMenuButton()
         } label: {
             Image(systemName: "ellipsis")
         }
@@ -101,6 +104,14 @@ struct TabbarMoreMenu: View {
             presentBookmarks()
         }
     }
-    
+
+    @ViewBuilder
+    private func historyMenuButton() -> some View {
+        Button(LocalString.common_dialog_button_show_history, systemImage: "clock.arrow.circlepath") {
+            presentHistory()
+        }
+        .accessibilityIdentifier("show-history-button")
+    }
+
 }
 #endif

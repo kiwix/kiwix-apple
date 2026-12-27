@@ -266,7 +266,9 @@ final class ZimFile: NSManagedObject {
     @NSManaged var size: Int64
 
     @NSManaged var bookmarks: Set<Bookmark>
+    @NSManaged var closedTabs: Set<ClosedTab>
     @NSManaged var downloadTask: DownloadTask?
+    @NSManaged var historyItems: Set<HistoryItem>
     @NSManaged var tabs: Set<Tab>
     @NSManaged var tags: String
 

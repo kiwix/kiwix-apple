@@ -205,6 +205,8 @@ final class NavigationViewModel: ObservableObject {
     /// - Parameter tabID: ID of the tab to delete
     func deleteTab(tabID: NSManagedObjectID) async {
         let currentItemValue = currentItem
+        // capture the latest state of the web view, so the tab can be reopened where it was left
+        await BrowserViewModel.persistStateIfCached(tabID: tabID)
         let newTabId: NSManagedObjectID? = await Database.shared.viewContext.perform {
             let context = Database.shared.viewContext
             let sortByCreation = [NSSortDescriptor(key: "created", ascending: false)]
@@ -223,7 +225,8 @@ final class NavigationViewModel: ObservableObject {
             } else {
                 newlySelectedTab = nil // the current selection should remain
             }
-            // delete tab
+            // delete tab, but keep it around to be reopened
+            ClosedTabsService.record(tab: tab, in: context)
             context.delete(tab)
             try? context.save()
             
@@ -243,6 +246,8 @@ final class NavigationViewModel: ObservableObject {
     /// Delete all tabs, and open a new tab
     /// - Parameter keepEmpty: on iOS we do want to keep the empty one
     func deleteAllTabs(keepEmpty: Bool = false) async {
+        // capture the latest state of the web views, so the tabs can be reopened where they were left
+        await BrowserViewModel.persistStateOfCachedTabs()
         let tabIdsToDelete = await Database.shared.viewContext.perform {
             let context = Database.shared.viewContext
             let request = if keepEmpty {
@@ -256,6 +261,8 @@ final class NavigationViewModel: ObservableObject {
             var tabIds: [NSManagedObjectID] = []
             tabs?.forEach {
                 tabIds.append($0.objectID)
+                // keep them around to be reopened
+                ClosedTabsService.record(tab: $0, in: context)
                 context.delete($0)
             }
             try? context.save()

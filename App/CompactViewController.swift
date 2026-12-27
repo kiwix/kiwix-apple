@@ -24,6 +24,7 @@ import UIKit
 struct CompactTabView: View {
     @EnvironmentObject private var navigation: NavigationViewModel
     @EnvironmentObject private var library: LibraryViewModel
+    @StateObject private var closedTabs = ClosedTabsViewModel()
     @State private var presentedSheet: PresentedSheet?
     @ObservedObject private var browser: BrowserViewModel
     @FocusedValue(\.hasZIMFiles) var hasZimFiles
@@ -38,6 +39,7 @@ struct CompactTabView: View {
         case library(downloads: Bool)
         case customHotspot // for custom iPhone apps only
         case bookmarks
+        case history
         case hotspotShare(url: URL)
         case settings(scrollToHotspot: Bool)
         var id: String {
@@ -47,6 +49,7 @@ struct CompactTabView: View {
             case .hotspotShare: return "hotspot-share"
             case .customHotspot: return "custom-hotspot"
             case .bookmarks: return "bookmarks"
+            case .history: return "history"
             case .settings: return "settings"
             }
         }
@@ -91,8 +94,10 @@ struct CompactTabView: View {
                         browser?.webView.goForward()
                     })
                 SpacerBackCompatible()
-                if tabs.count > 0 {
-                    TabsManagerButton()
+                // the tabs button also holds the reopening of closed tabs,
+                // therefore it stays around after the last tab was closed
+                if tabs.count > 0 || closedTabs.hasClosedTabs {
+                    TabsManagerButton(closedTabs: closedTabs)
                     SpacerBackCompatible()
                 }
                 if FeatureFlags.hasLibrary {
@@ -111,6 +116,8 @@ struct CompactTabView: View {
                     presentedSheet = .customHotspot
                 }, presentBookmarks: {
                     presentedSheet = .bookmarks
+                }, presentHistory: {
+                    presentedSheet = .history
                 })
                 Spacer()
             }
@@ -132,6 +139,11 @@ struct CompactTabView: View {
                                      createBookmark: { [weak browser] in browser?.createBookmark() },
                                      deleteBookmark: { [weak browser] in browser?.deleteBookmark() }
                     )
+                }
+            case .history:
+                SheetContent { [browser] in
+                    History(currentZimFileID: browser.zimFileId)
+                        .navigationBarTitleDisplayMode(.inline)
                 }
             case .hotspotShare(let url):
                 // comes from HotspotZimFilesSelection
@@ -156,7 +168,7 @@ struct CompactTabView: View {
                 // switching to the downloads tab
                 // is done within Library
                 break
-            case .hotspotShare, .customHotspot, .bookmarks:
+            case .hotspotShare, .customHotspot, .bookmarks, .history:
                 // doesn't apply
                 break
             case .settings, nil:
