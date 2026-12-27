@@ -27,12 +27,7 @@ struct PrintButton: View {
         guard let pdfData = try? await browserDataAsPDF() else {
             return nil
         }
-        let title: String
-        if let articleTitle = articleTitle(), !articleTitle.isEmpty {
-            title = articleTitle.slugifiedFileName
-        } else {
-            title = "article"
-        }
+        let title = FileExporter.exportFileName(articleTitle: articleTitle())
         return FileExporter.tempFileFrom(exportData: .init(data: pdfData, fileName: title))
     }
 
