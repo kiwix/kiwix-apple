@@ -51,6 +51,7 @@ struct ZimFileSingleCategory: View {
             placement: SearchFieldPlacement.inNavBarDrawer(),
             prompt: LocalString.common_search
         )
+        .searchPresentationToolbarBehavior(.avoidHidingContent)
         .onChange(of: searchText) { oldValue, newValue in
             guard oldValue != newValue else { return }
             selection.reset() // reset the selected ZIM file in the side panel on macOS

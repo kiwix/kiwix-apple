@@ -48,9 +48,10 @@ struct ZimFileCell: View {
                 Spacer()
                 Favicon(
                     category: Category(rawValue: zimFile.category) ?? .other,
+                    sized: 20,
                     imageData: zimFile.faviconData,
                     imageURL: zimFile.faviconURL
-                ).frame(height: 20)
+                )
             }
             Text(zimFile.fileDescription.replacingOccurrences(of: "Stack Exchange ", with: ""))
                 .font(.subheadline)

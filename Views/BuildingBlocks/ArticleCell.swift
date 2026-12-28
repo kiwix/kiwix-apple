@@ -97,8 +97,12 @@ struct ArticleCell: View {
             switch articleImage {
             case .zimData(let zimData):
                 if let zimData = zimData, let category = Category(rawValue: zimData.category) {
-                    Favicon(category: category, imageData: zimData.faviconData, imageURL: zimData.faviconURL)
-                        .frame(height: 20)
+                    Favicon(
+                        category: category,
+                        sized: 20,
+                        imageData: zimData.faviconData,
+                        imageURL: zimData.faviconURL
+                    )
                 }
             case .image(let name):
                 Image(systemName: name)

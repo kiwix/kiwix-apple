@@ -21,25 +21,21 @@ struct Favicon: View {
 
     private let category: Category
     private let imageURL: URL?
-    private let includeBackground: Bool
+    private let sized: CGFloat
 
-    init(category: Category, includeBackground: Bool = true, imageData: Data? = nil, imageURL: URL? = nil) {
+    init(category: Category, sized: CGFloat, imageData: Data? = nil, imageURL: URL? = nil) {
         self.category = category
         self.imageURL = imageURL
-        self.includeBackground = includeBackground
+        self.sized = sized
         self._imageData = State(wrappedValue: imageData)
     }
 
     var body: some View {
-        ZStack {
-            if includeBackground, colorScheme == .dark {
-                RoundedRectangle(cornerSize: CGSize(width: 3, height: 3))
-                    .fill(Color.white)
-                    .scaledToFit()
-            }
-            image.scaledToFit().cornerRadius(3)
-                .aspectRatio(1, contentMode: .fit)
-        }
+        image
+            .aspectRatio(1, contentMode: .fit)
+            .frame(width: sized, height: sized)
+            .background(colorScheme == .dark ? Color.white : .clear)
+            .clipShape(RoundedRectangle(cornerRadius: sized * 0.2, style: .continuous))
         .task {
             guard let imageURL = imageURL, imageData == nil else { return }
             if let imgData = try? await Self.asyncImageData(url: imageURL) {
@@ -85,13 +81,15 @@ struct Favicon_Previews: PreviewProvider {
         let img = "https://opds.library.kiwix.org/catalog/v2/illustration/7b656250-40ad-8d4d-5fa2-1486590278da/?size=48"
         Favicon(
             category: .wikipedia,
+            sized: 200,
             imageData: nil,
             imageURL: URL(string: img)!
-        ).frame(width: 200, height: 200).previewLayout(.sizeThatFits)
+        ).previewLayout(.sizeThatFits)
         Favicon(
             category: .ted,
+            sized: 200,
             imageData: nil,
             imageURL: nil
-        ).frame(width: 200, height: 200).previewLayout(.sizeThatFits)
+        ).previewLayout(.sizeThatFits)
     }
 }

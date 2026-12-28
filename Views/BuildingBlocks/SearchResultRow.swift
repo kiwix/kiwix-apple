@@ -31,8 +31,12 @@ struct SearchResultRow: View {
             }
             Spacer()
             if let zimFile = zimFile, let category = Category(rawValue: zimFile.category) {
-                Favicon(category: category, imageData: zimFile.faviconData, imageURL: zimFile.faviconURL)
-                    .frame(height: 20)
+                Favicon(
+                    category: category,
+                    sized: 20,
+                    imageData: zimFile.faviconData,
+                    imageURL: zimFile.faviconURL
+                )
             }
         }
         .foregroundColor(.primary)

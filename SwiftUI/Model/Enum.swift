@@ -218,7 +218,7 @@ enum LibraryTabItem: String, CaseIterable, Identifiable {
         case .library:
             return .system("books.vertical")
         case .explore:
-            return .image("telescope")
+            return .image("telescope-fill")
         case .downloads:
             return .system("tray.and.arrow.down")
         case .hotspot:
