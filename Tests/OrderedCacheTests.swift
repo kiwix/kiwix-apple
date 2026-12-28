@@ -52,32 +52,32 @@ final class OrderedCacheTests: XCTestCase {
     }
 
     @MainActor
-    func testRemoveOlderThanExcludesKeys() {
+    func testRemoveOlderThanWherePredicate() {
         let cache = OrderedCache<String, String>()
         let nowDate = Date.now
-        cache.setValue("active_old", forKey: "keyActive", dated: Date.distantPast)
-        cache.setValue("inactive_old", forKey: "keyInactive", dated: Date.distantPast)
-        cache.setValue("fresh_value", forKey: "keyFresh", dated: nowDate)
+        cache.setValue("keep_old", forKey: "keyKeep", dated: Date.distantPast)
+        cache.setValue("evict_old", forKey: "keyEvict", dated: Date.distantPast)
+        cache.setValue("evict_fresh", forKey: "keyFresh", dated: nowDate)
 
-        let removed = cache.removeOlderThan(nowDate.advanced(by: -1), excluding: ["keyActive"])
-        XCTAssertEqual(removed, ["inactive_old"])
+        let removed = cache.removeOlderThan(nowDate.advanced(by: -1)) { value in
+            value.hasPrefix("evict_")
+        }
+        XCTAssertEqual(removed, ["evict_old"])
         XCTAssertEqual(cache.count, 2)
-        XCTAssertEqual(cache.findBy(key: "keyActive"), "active_old")
-        XCTAssertNil(cache.findBy(key: "keyInactive"))
-        XCTAssertEqual(cache.findBy(key: "keyFresh"), "fresh_value")
+        XCTAssertEqual(cache.findBy(key: "keyKeep"), "keep_old")
+        XCTAssertNil(cache.findBy(key: "keyEvict"))
+        XCTAssertEqual(cache.findBy(key: "keyFresh"), "evict_fresh")
     }
 
     @MainActor
-    func testRefreshDate() {
+    func testSetValueRefreshesDate() {
         let cache = OrderedCache<String, String>()
         let nowDate = Date.now
         cache.setValue("stale_initially", forKey: "keyOne", dated: Date.distantPast)
-        cache.refreshDate(forKey: "keyOne", dated: nowDate)
-        cache.refreshDate(forKey: "missingKey", dated: nowDate)
+        cache.setValue("stale_initially", forKey: "keyOne", dated: nowDate)
 
         XCTAssertTrue(cache.removeOlderThan(nowDate.advanced(by: -1)).isEmpty)
         XCTAssertEqual(cache.findBy(key: "keyOne"), "stale_initially")
-        XCTAssertNil(cache.findBy(key: "missingKey"))
     }
 
     @MainActor

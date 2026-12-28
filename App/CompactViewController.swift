@@ -231,14 +231,8 @@ private struct Content<LaunchModel>: View where LaunchModel: LaunchProtocol {
         .task { [weak browser] in
             await browser?.updateLastOpened()
         }
-        .onAppear {
-            if let tabID {
-                BrowserViewModel.retainActiveTab(tabID)
-            }
-        }
         .onDisappear { [weak browser] in
-            if let tabID {
-                BrowserViewModel.releaseActiveTab(tabID)
+            if tabID != nil {
                 browser?.pauseVideoWhenNotInPIP()
                 Task { @MainActor [weak browser] in
                     await browser?.persistState()
