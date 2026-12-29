@@ -13,50 +13,74 @@
 // You should have received a copy of the GNU General Public License
 // along with Kiwix; If not, see https://www.gnu.org/licenses/.
 
-import XCTest
+import Testing
 @testable import Kiwix
 
-final class LanguageSelectorTests: XCTestCase {
+struct LanguageSelectorTests {
+    @Test func preservesSelectedOrder() throws {
+        let english = try #require(Language(code: "eng", count: 10))
+        let french = try #require(Language(code: "fra", count: 5))
+        let spanish = try #require(Language(code: "spa", count: 3))
 
-    func testOrderedShowingPreservesSelectedOrder() throws {
-        let english = try XCTUnwrap(Language(code: "eng", count: 10))
-        let french = try XCTUnwrap(Language(code: "fra", count: 5))
-        let spanish = try XCTUnwrap(Language(code: "spa", count: 3))
-
-        let result = LanguageSelector.orderedShowing(
+        let result = Languages.orderedShowing(
             from: [english, french, spanish],
             selectedCodes: ["spa", "fra", "eng"]
         )
-        XCTAssertEqual(result.map(\.code), ["spa", "fra", "eng"])
+        #expect(result.map(\.code) == ["spa", "fra", "eng"])
     }
 
-    func testOrderedShowingSkipsMissingAndDuplicateCodes() throws {
-        let english = try XCTUnwrap(Language(code: "eng", count: 10))
-        let french = try XCTUnwrap(Language(code: "fra", count: 5))
+    @Test func skipsMissingAndDuplicateCodes() throws {
+        let english = try #require(Language(code: "eng", count: 10))
+        let french = try #require(Language(code: "fra", count: 5))
 
-        let result = LanguageSelector.orderedShowing(
+        let result = Languages.orderedShowing(
             from: [english, french],
             selectedCodes: ["missing", "fra", "eng", "fra"]
         )
-        XCTAssertEqual(result.map(\.code), ["fra", "eng"])
+        #expect(result.map(\.code) == ["fra", "eng"])
     }
 
-    func testOrderedShowingEmptyInputs() throws {
-        let english = try XCTUnwrap(Language(code: "eng", count: 10))
-
-        XCTAssertTrue(LanguageSelector.orderedShowing(from: [], selectedCodes: ["eng"]).isEmpty)
-        XCTAssertTrue(LanguageSelector.orderedShowing(from: [english], selectedCodes: []).isEmpty)
+    @Test func handlesEmptyInputs() throws {
+        let english = try #require(Language(code: "eng", count: 10))
+        #expect(Languages.orderedShowing(from: [], selectedCodes: ["eng"]).isEmpty)
+        #expect(Languages.orderedShowing(from: [english], selectedCodes: []).isEmpty)
     }
 
-    func testOrderedShowingHandlesDuplicateAvailableLanguages() throws {
-        let firstEnglish = try XCTUnwrap(Language(code: "eng", count: 10))
-        let duplicateEnglish = try XCTUnwrap(Language(code: "eng", count: 1))
+    @Test func keepsFirstAvailableLanguageForDuplicateCodes() throws {
+        let first = try #require(Language(code: "eng", count: 10))
+        let duplicate = try #require(Language(code: "eng", count: 1))
+        let result = Languages.orderedShowing(from: [first, duplicate], selectedCodes: ["eng"])
+        #expect(result.map(\.count) == [10])
+    }
 
-        let result = LanguageSelector.orderedShowing(
-            from: [firstEnglish, duplicateEnglish],
-            selectedCodes: ["eng"]
+    @Test func reorderPreservesUnavailableLanguagesWhenTheyReturn() throws {
+        let english = try #require(Language(code: "eng", count: 10))
+        let french = try #require(Language(code: "fra", count: 5))
+        let spanish = try #require(Language(code: "spa", count: 3))
+
+        let saved = Languages.reorderedCodes(
+            showing: [spanish, english],
+            selectedCodes: ["eng", "fra", "spa", "eng"]
         )
-        XCTAssertEqual(result.count, 1)
-        XCTAssertEqual(result.first?.count, 10)
+        #expect(saved == ["spa", "fra", "eng"])
+        let reopened = Languages.orderedShowing(from: [english, french, spanish], selectedCodes: saved)
+        #expect(reopened.map(\.code) == ["spa", "fra", "eng"])
+    }
+
+    @Test func cannotHideLastVisibleLanguageEvenWithStaleCodes() throws {
+        let english = try #require(Language(code: "eng", count: 10))
+        let remaining = Languages.codesAfterHiding(
+            english, showing: [english], selectedCodes: ["eng", "missing", "eng"]
+        )
+        #expect(remaining == nil)
+    }
+
+    @Test func hidingOneLanguagePreservesOtherSelections() throws {
+        let english = try #require(Language(code: "eng", count: 10))
+        let french = try #require(Language(code: "fra", count: 5))
+        let remaining = Languages.codesAfterHiding(
+            english, showing: [english, french], selectedCodes: ["eng", "missing", "fra", "eng"]
+        )
+        #expect(remaining == ["missing", "fra"])
     }
 }

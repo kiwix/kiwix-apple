@@ -44,7 +44,6 @@ struct LanguageSelector: View {
             }
             .buttonStyle(.borderless)
             .opacity(showing.count <= 1 ? 0 : 1)
-            .disabled(showing.count <= 1)
         }
     }
     
@@ -115,7 +114,7 @@ struct LanguageSelector: View {
         .onAppear {
             Task {
                 languages = await Languages.fetch()
-                showing = Self.orderedShowing(from: languages, selectedCodes: Defaults[.libraryLanguageCodes])
+                showing = Languages.orderedShowing(from: languages, selectedCodes: Defaults[.libraryLanguageCodes])
                 hiding = hidingLanguages(searchText: searchText)
             }
         }
@@ -127,15 +126,6 @@ struct LanguageSelector: View {
         }
     }
     
-    nonisolated static func orderedShowing(from languages: [Language], selectedCodes: [String]) -> [Language] {
-        let languagesByCode = Dictionary(languages.map { ($0.code, $0) }, uniquingKeysWith: { first, _ in first })
-        var seen = Set<String>()
-        return selectedCodes.compactMap { code in
-            guard seen.insert(code).inserted else { return nil }
-            return languagesByCode[code]
-        }
-    }
-
     private func hidingLanguages(searchText: String) -> [Language] {
         let userSelected = Set(Defaults[.libraryLanguageCodes])
         return languages.filter { (lang: Language) in
@@ -147,7 +137,10 @@ struct LanguageSelector: View {
     
     private func onMoveLanguage(from source: IndexSet, to destination: Int) {
         showing.move(fromOffsets: source, toOffset: destination)
-        Defaults[.libraryLanguageCodes] = showing.map { $0.code }
+        Defaults[.libraryLanguageCodes] = Languages.reorderedCodes(
+            showing: showing,
+            selectedCodes: Defaults[.libraryLanguageCodes]
+        )
     }
     
     private func show(_ language: Language) {
@@ -159,11 +152,10 @@ struct LanguageSelector: View {
     }
     
     private func hide(_ language: Language) {
-        guard showing.count > 1 else {
-            // we should not remove all languages, it will produce empty results
-            return
-        }
-        Defaults[.libraryLanguageCodes].removeAll(where: { $0 == language.code })
+        guard let remaining = Languages.codesAfterHiding(
+            language, showing: showing, selectedCodes: Defaults[.libraryLanguageCodes]
+        ) else { return }
+        Defaults[.libraryLanguageCodes] = remaining
         withAnimation {
             showing.removeAll { $0.code == language.code }
             hiding.append(language)

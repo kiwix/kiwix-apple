@@ -17,6 +17,32 @@ import CoreData
 import Defaults
 
 enum Languages {
+    static func orderedShowing(from languages: [Language], selectedCodes: [String]) -> [Language] {
+        let languagesByCode = Dictionary(languages.map { ($0.code, $0) }, uniquingKeysWith: { first, _ in first })
+        var seen = Set<String>()
+        return selectedCodes.compactMap { code in
+            guard seen.insert(code).inserted else { return nil }
+            return languagesByCode[code]
+        }
+    }
+
+    /// Reorder only visible slots. A language can disappear from fetch() when all its files are downloaded.
+    static func reorderedCodes(showing: [Language], selectedCodes: [String]) -> [String] {
+        let orderedCodes = showing.map(\.code)
+        let visible = Set(orderedCodes)
+        var reordered = orderedCodes.makeIterator()
+        var seen = Set<String>()
+        return selectedCodes.compactMap { code in
+            guard seen.insert(code).inserted else { return nil }
+            return visible.contains(code) ? reordered.next() : code
+        }
+    }
+
+    static func codesAfterHiding(_ language: Language, showing: [Language], selectedCodes: [String]) -> [String]? {
+        guard showing.contains(where: { $0.code != language.code }) else { return nil }
+        return selectedCodes.filter { $0 != language.code }
+    }
+
     /// Retrieve a list of languages.
     /// - Returns: languages with count of zim files in each language
     static func fetch() async -> [Language] {
