@@ -125,23 +125,24 @@ extension ToolbarItemPlacement {
 struct CategoryGridCell: View {
     let category: Category
     @State private var isHovering: Bool = false
-    
+    /// Larger than the 20pt icons used in compact list rows, sized to use the
+    /// vertical space already available inside the category card.
+    private let iconSide: CGFloat = 40
+
     var body: some View {
-        HStack {
-            Label(title: {
-                Text(category.name)
-                    .fontWeight(.semibold)
-                    .foregroundColor(.primary)
-                    .lineLimit(2)
-            }, icon: {
-                Favicon(category: category, includeBackground: false).frame(height: 20)
-            })
+        HStack(alignment: .center, spacing: 12) {
+            Favicon(category: category, includeBackground: false)
+                .frame(width: iconSide, height: iconSide)
+            Text(category.name)
+                .fontWeight(.semibold)
+                .foregroundColor(.primary)
+                .lineLimit(2)
             Spacer()
         }
-        .padding()
+        .padding(.horizontal)
+        .padding(.vertical, 6)
         .background(CellBackground.colorFor(isHovering: isHovering, isSelected: false))
         .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
         .onHover { self.isHovering = $0 }
     }
-    
 }
