@@ -44,6 +44,7 @@ struct LanguageSelector: View {
             }
             .buttonStyle(.borderless)
             .opacity(showing.count <= 1 ? 0 : 1)
+            .disabled(showing.count <= 1)
         }
     }
     
@@ -114,8 +115,7 @@ struct LanguageSelector: View {
         .onAppear {
             Task {
                 languages = await Languages.fetch()
-                let userSelected = Set(Defaults[.libraryLanguageCodes])
-                showing = languages.filter { userSelected.contains($0.code) }
+                showing = Self.orderedShowing(from: languages, selectedCodes: Defaults[.libraryLanguageCodes])
                 hiding = hidingLanguages(searchText: searchText)
             }
         }
@@ -127,6 +127,15 @@ struct LanguageSelector: View {
         }
     }
     
+    nonisolated static func orderedShowing(from languages: [Language], selectedCodes: [String]) -> [Language] {
+        let languagesByCode = Dictionary(languages.map { ($0.code, $0) }, uniquingKeysWith: { first, _ in first })
+        var seen = Set<String>()
+        return selectedCodes.compactMap { code in
+            guard seen.insert(code).inserted else { return nil }
+            return languagesByCode[code]
+        }
+    }
+
     private func hidingLanguages(searchText: String) -> [Language] {
         let userSelected = Set(Defaults[.libraryLanguageCodes])
         return languages.filter { (lang: Language) in
@@ -150,7 +159,7 @@ struct LanguageSelector: View {
     }
     
     private func hide(_ language: Language) {
-        guard Defaults[.libraryLanguageCodes].count > 1 else {
+        guard showing.count > 1 else {
             // we should not remove all languages, it will produce empty results
             return
         }
