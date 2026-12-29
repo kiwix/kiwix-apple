@@ -27,56 +27,27 @@ import CoreKiwix
                               WKNavigationDelegate, WKScriptMessageHandler, WKUIDelegate,
                               NSFetchedResultsControllerDelegate {
 
-    private static var cache: OrderedCache<NSManagedObjectID, BrowserViewModel>?
+    // An open tab can still be displaying an article or playing PiP while off screen.
+    private static let cache = TabCache<NSManagedObjectID, BrowserViewModel>()
 
     static func getCached(tabID: NSManagedObjectID) -> BrowserViewModel {
-        if let cachedModel = cache?.findBy(key: tabID) {
-            cache?.setValue(cachedModel, forKey: tabID)
-            return cachedModel
-        }
-        if cache == nil {
-            cache = .init()
-        }
-        let viewModel = BrowserViewModel(tabID: tabID)
-        cache?.removeValue(forKey: tabID)
-        cache?.setValue(viewModel, forKey: tabID)
-        return viewModel
+        cache.model(for: tabID) { BrowserViewModel(tabID: tabID) }
     }
 
-    static func purgeCache() {
-        Task { @MainActor in
-            guard let cache else { return }
-            let evicted = cache.removeOlderThan(Date.now.advanced(by: -360)) { browser in
-                browser.webView.window == nil && browser.url != nil
-            }
-            for browser in evicted {
-                if browser.webView.url != nil {
-                    await browser.persistState()
-                }
-                await browser.destroy()
-            }
-        }
-    }
-    
     nonisolated static func destroyTabById(id: NSManagedObjectID) {
         Task { @MainActor in
-            if let browserViewModel = cache?.findBy(key: id) {
-                cache?.removeValue(forKey: id)
-                await browserViewModel.destroy()
-            }
+            await cache.remove(id)?.destroy()
         }
     }
 
     nonisolated static func keepOnlyTabsByIds(_ ids: Set<NSManagedObjectID>) {
         Task { @MainActor in
-            if let cache {
-                for browser in cache.removeNotMatchingWith(keys: ids) {
-                    await browser.destroy()
-                }
+            for browser in cache.removeAll(except: ids) {
+                await browser.destroy()
             }
         }
     }
-    
+
     // MARK: - Properties
 
     @Published private(set) var isLoading: Bool?
@@ -322,9 +293,6 @@ import CoreKiwix
 
     @MainActor
     func persistState() async {
-        if Self.cache?.findBy(key: tabID) === self {
-            Self.cache?.setValue(self, forKey: tabID)
-        }
         let webData = webView.interactionState as? Data
         let currentTabID = tabID
         await Database.shared.viewContext.perform {
