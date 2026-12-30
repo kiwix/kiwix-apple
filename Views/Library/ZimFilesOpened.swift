@@ -55,7 +55,7 @@ struct ZimFilesOpened: View {
         // and from the parent SplitViewForiPad's NavigationPath!
         .navigationDestination(for: UUID.self) { zimFileId in
             if let zimFile = zimFiles.first(where: { $0.fileID == zimFileId }) {
-                ZimFileDetail(zimFile: zimFile, dismissParent: nil)
+                ZimFileDetail(zimFileId: zimFile.fileID, dismissParent: nil)
             }
         }
         .modifier(GridCommon(edges: .all))

@@ -369,10 +369,9 @@ import CoreKiwix
             }
             Task { [weak self] in
                 await MainActor.run { [weak self] in
-                    // migrate the tab urls on demand to ZIM scheme
-                    self?.url = self?.webView.url?.updatedToZIMSheme()
+                    self?.url = self?.webView.url
                     if let webURL = self?.webView.url, webURL.isKiwixURL {
-                        self?.load(url: webURL.updatedToZIMSheme())
+                        self?.load(url: webURL)
                     }
                 }
             }
@@ -452,7 +451,7 @@ import CoreKiwix
                 return .cancel
             }
         }
-        guard let url = navigationAction.request.url?.updatedToZIMSheme() else {
+        guard let url = navigationAction.request.url else {
             return .cancel
         }
 

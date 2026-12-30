@@ -118,9 +118,10 @@
 "zim_file.action.delete.message" = "Le file ZIM e tote le paginas mittite in marcapaginas e ligate a iste file ZIM essera delite.";
 "zim_file.action.delete.button.title" = "Deler";
 "zim_file.action.download.title" = "Discargar";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Advertimento de spatio";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Le spatio restante sur tu apparato pote esser insufficiente pro iste file ZIM.";
-"zim_file.action.download.warning.message1" = "Restarea minus de 1GB de spatio post le discargamento del file ZIM.";
 "zim_file.action.download.button.anyway" = "Discargar totevia";
 "zim_file.action.integrity_check.title" = "Verificar";
 "zim_file.action.integrity_recheck.title" = "Reverificar";

@@ -1,4 +1,25 @@
+# 3.21.0
+
 # 3.20.0
+- NEW:
+    - Add a camera usage description so Take Photo does not close the app on iOS (@jasontitus #1853)
+    - Open a file picker for file inputs in ZIM content on macOS (@jasontitus #1857)
+- FIX:
+    - Fix premature return in DownloadService.restartHeartbeatIfNeeded (#1851) (@shubham-x06 #1852)
+    - Set release file as read-only before upload to prevent overwrites (@rgaudin #1869)
+    - Fix smallest currency unit calculations (@BPerlakiH #1871)
+    - Fix UI tests on CI (@BPerlakiH #1841)
+    - Add missing return in DownloadSessionDelegate moveItem catch (#1879) (@shubham-x06 #1880)
+    - Fix downloading items vs catalog refresh (@BPerlakiH #1889)
+    - Avoid auto-select donation amount after user selection (@BPerlakiH #1893)
+    - Fix crash on open-ended range requests in ZIM content (@arjunfrog #1882)
+- UPDATED:
+    - Add icons to categories (@BPerlakiH #1890)
+    - Update download space alert and warning, showing remaining space (@BPerlakiH #1864)
+    - Remove the legacy bookmark URL scheme migration (@shubham-x06 #1875)
+    - Do not hide language filter during searching (@BPerlakiH #1894)
+    - Use system prefered languages on fresh install (@BPerlakiH #1895)
+    - Localisation updates from https://translatewiki.net (@translatewiki #1850, #1865, #1872)
 
 # 3.19.0
 - NEW:

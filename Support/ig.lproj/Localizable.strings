@@ -102,11 +102,10 @@
 "zim_file.action.delete.message" = "A ga-ehichapụ ma kọpụ zim faịlụ zim na edered niile ekokọrọ na zim faịlụ a.";
 "zim_file.action.delete.button.title" = "Hichapụ";
 "zim_file.action.download.title" = "Budata";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Ịdọ aka ná ntị Oghere";
 // Fuzzy
 "zim_file.action.download.warning.message" = "Enwere ike ekwentị gị agaghị enwe oghere maka zim faịlụ a.";
-// Fuzzy
-"zim_file.action.download.warning.message1" = "A ga-ahapụ ohere na-erughị 1GB ka ebudatara zim faịlụ .";
 "zim_file.action.download.button.anyway" = "Download agbanyeghị";
 "zim_file.base_info.attribute.language" = "Asụsụ";
 "zim_file.base_info.attribute.category" = "katigori maọbụ otu";

@@ -159,16 +159,6 @@ struct ZimFileService {
 
     // MARK: - URL Response
 
-    func getURLContent(url: URL) -> URLContent? {
-        guard let zimFileID = url.host else { return nil }
-        return getURLContent(zimFileID: zimFileID, contentPath: url.contentPath)
-    }
-
-    func getURLContent(url: URL, start: UInt, end: UInt) -> URLContent? {
-        guard let zimFileID = url.host else { return nil }
-        return getURLContent(zimFileID: zimFileID, contentPath: url.contentPath, start: start, end: end)
-    }
-
     func getContentSize(url: URL) -> NSNumber? {
         guard let zimFileUUID = url.zimFileID else { return nil }
         return instance.__getContentSize(zimFileUUID, contentPath: url.contentPath)
@@ -176,13 +166,13 @@ struct ZimFileService {
 
     func getDirectAccessInfo(url: URL) -> DirectAccessInfo? {
         guard let zimFileUUID = url.zimFileID,
-              let directAccess = instance.__getDirectAccess(zimFileUUID, contentPath: url.contentPath),
-              let path: String = directAccess["path"] as? String,
-              let offset: UInt = directAccess["offset"] as? UInt
+              let filePath = getFileURL(zimFileID: zimFileUUID)?.path(percentEncoded: false),
+              !filePath.isEmpty,
+              let offset: UInt = instance.__getDirectAccess(zimFileUUID, contentPath: url.contentPath)?.uintValue
         else {
             return nil
         }
-        return DirectAccessInfo(path: path, offset: offset)
+        return DirectAccessInfo(path: filePath, offset: offset)
     }
 
     func getContentMetaData(url: URL) -> URLContentMetaData? {
@@ -200,9 +190,11 @@ struct ZimFileService {
         )
     }
 
-    func getURLContent(zimFileID: String, contentPath: String, start: UInt = 0, end: UInt = 0) -> URLContent? {
-        guard let zimFileID = UUID(uuidString: zimFileID),
-              let content = instance.__getContent(zimFileID, contentPath: contentPath, start: start, end: end),
+    func getURLContent(url: URL, range: ClosedRange<UInt>? = nil) -> URLContent? {
+        guard let id = url.zimFileID else { return nil }
+        let offset = range?.lowerBound ?? 0
+        let length = range.map(ByteRanges.length(of:)) ?? 0
+        guard let content = instance.__getContent(id, contentPath: url.contentPath, start: offset, length: length),
               let data = content["data"] as? Data,
               let start = content["start"] as? UInt,
               let end = content["end"] as? UInt else { return nil }

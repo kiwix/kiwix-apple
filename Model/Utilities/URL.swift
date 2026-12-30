@@ -85,16 +85,6 @@ extension URL {
     func toTemporaryFileURL() -> URL? {
         URL(temporaryFileWithName: lastPathComponent)
     }
-
-    /// If it's an old ``kiwix://`` url comming from a pre-migration tab
-    /// - Returns: the ``zim://`` url or the original one if it cannot be changed
-    func updatedToZIMSheme() -> URL {
-        guard isKiwixURL, var components = URLComponents(url: self, resolvingAgainstBaseURL: false) else {
-            return self
-        }
-        components.scheme = "zim"
-        return components.url ?? self
-    }
     
     /// Remove the defined components one by one if found
     /// - Parameter pathComponents: eg: /package/details/more can be defined as: ["package", "details", "more"]

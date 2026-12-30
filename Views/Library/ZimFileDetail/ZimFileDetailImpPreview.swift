@@ -16,7 +16,7 @@
 import SwiftUI
 import CoreData
 
-struct ZimFileDetail_Previews: PreviewProvider {
+struct ZimFileDetailImp_Previews: PreviewProvider {
     static let context = NSManagedObjectContext(concurrencyType: .mainQueueConcurrencyType)
     static let zimFile: ZimFile = {
         let zimFile = ZimFile(context: context)
@@ -39,6 +39,6 @@ struct ZimFileDetail_Previews: PreviewProvider {
     }()
 
     static var previews: some View {
-        ZimFileDetail(zimFile: zimFile, dismissParent: nil).frame(width: 300).previewLayout(.sizeThatFits)
+        ZimFileDetailImp(zimFile: zimFile, dismissParent: nil).frame(width: 300).previewLayout(.sizeThatFits)
     }
 }

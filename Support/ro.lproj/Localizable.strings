@@ -99,9 +99,10 @@
 "zim_file.action.delete.message" = "Fișierul ZIM și toate articolele marcate legate de acest fișier ZIM vor fi șterse.";
 "zim_file.action.delete.button.title" = "Șterge";
 "zim_file.action.download.title" = "Descărcare";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Avertizare Spațială";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Este posibil să nu existe suficient spațiu pe dispozitiv pentru acest fișier ZIM.";
-"zim_file.action.download.warning.message1" = "Ar mai rămâne mai puțin de 1 GB spațiu după descărcarea fișierului ZIM.";
 "zim_file.action.download.button.anyway" = "Descărcați Oricum";
 "zim_file.base_info.attribute.language" = "Limba";
 "zim_file.base_info.attribute.category" = "Categorie";

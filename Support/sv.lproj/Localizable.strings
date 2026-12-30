@@ -135,9 +135,10 @@
 "zim_file.action.delete.message" = "ZIM-filen och alla bokmärkta sidor som är länkade till denna ZIM-fil kommer att raderas.";
 "zim_file.action.delete.button.title" = "Radera";
 "zim_file.action.download.title" = "Ladda ned";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Utrymmesvarning";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Det kanske inte finns tillräckligt med utrymme på din enhet för den här ZIM-filen.";
-"zim_file.action.download.warning.message1" = "Det skulle finnas mindre än 1 GB utrymme kvar efter att ZIM-filen har laddats ner.";
 "zim_file.action.download.button.anyway" = "Ladda ned ändå";
 "zim_file.action.integrity_check.title" = "Kontrollera";
 "zim_file.action.integrity_recheck.title" = "Kontrollera igen";

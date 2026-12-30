@@ -71,4 +71,54 @@ final class ByteRangesTests: XCTestCase {
         XCTAssertEqual(ByteRanges.rangesFor(contentLength: 2000, rangeSize: size2MB, start: 999), [999...2998])
     }
 
+    private func requestedRange(_ header: String?, size: UInt = 10) throws -> ClosedRange<UInt>? {
+        var request = URLRequest(url: URL(string: "zim://example/video")!)
+        request.setValue(header, forHTTPHeaderField: "range")
+        return try ByteRanges.requestedRange(in: request, contentLength: size)
+    }
+
+    func testByteRangeForms() throws {
+        XCTAssertEqual(try requestedRange("bytes=0-0", size: 4), 0...0)
+        XCTAssertEqual(try requestedRange("bytes=2-3", size: 4), 2...3)
+        XCTAssertEqual(try requestedRange("bytes=2-", size: 4), 2...3)
+        XCTAssertEqual(try requestedRange("bytes=-2", size: 4), 2...3)
+        XCTAssertEqual(try requestedRange("bytes=2-9", size: 4), 2...3)
+    }
+
+    func testRangeLimits() throws {
+        XCTAssertEqual(try requestedRange("BYTES=0-"), 0...9)
+        XCTAssertEqual(try requestedRange("bytes=-20"), 0...9)
+        XCTAssertEqual(try requestedRange("bytes=4-\(UInt.max)"), 4...9)
+        XCTAssertEqual(try requestedRange("bytes=4-\(UInt.max)0"), 4...9)
+        XCTAssertEqual(try requestedRange("bytes=0-0", size: 1), 0...0)
+    }
+
+    func testUnsatisfiableRanges() {
+        for header in ["bytes=10-", "bytes=11-15", "bytes=-0", "bytes=\(UInt.max)0-"] {
+            XCTAssertThrowsError(try requestedRange(header)) {
+                XCTAssertEqual($0 as? ByteRanges.RequestError, .unsatisfiable, header)
+            }
+        }
+        for header in ["bytes=0-", "bytes=-1"] {
+            XCTAssertThrowsError(try requestedRange(header, size: 0)) {
+                XCTAssertEqual($0 as? ByteRanges.RequestError, .unsatisfiable, header)
+            }
+        }
+    }
+
+    func testInvalidRanges() {
+        for header in ["bytes=5-4", "bytes=-", "bytes=1", "bytes=2-x", "bytes=2-=3", "bytes=+1-2", "bytes=0-1-2"] {
+            XCTAssertThrowsError(try requestedRange(header)) {
+                XCTAssertEqual($0 as? ByteRanges.RequestError, .invalid, header)
+            }
+        }
+    }
+
+    func testFullResponseWithoutASupportedRange() throws {
+        XCTAssertNil(try requestedRange(nil))
+        XCTAssertNil(try requestedRange("items=0-1"))
+        XCTAssertNil(try requestedRange("bytes"))
+        XCTAssertNil(try requestedRange("=bytes=0-1"))
+        XCTAssertNil(try requestedRange("bytes=0-1,4-5"))
+    }
 }

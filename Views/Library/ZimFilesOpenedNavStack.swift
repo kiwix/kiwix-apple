@@ -60,7 +60,7 @@ struct ZimFilesOpenedNavStack: View {
                 }
             }
             .navigationDestination(for: ZimFile.self) { zimFile in
-                ZimFileDetail(zimFile: zimFile, dismissParent: dismiss)
+                ZimFileDetail(zimFileId: zimFile.fileID, dismissParent: dismiss)
             }
         }
         .modifier(GridCommon(edges: .all))

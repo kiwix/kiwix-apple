@@ -100,9 +100,10 @@
 "zim_file.action.delete.message" = "ZIM-файл и все страницы с закладками, связанные с этим ZIM-файлом, будут удалены.";
 "zim_file.action.delete.button.title" = "Удалить";
 "zim_file.action.download.title" = "Скачать";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Предупреждение о свободном пространстве";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Возможно, на вашем устройстве недостаточно места для этого ZIM-файла.";
-"zim_file.action.download.warning.message1" = "После загрузки файла ZIM останется менее 1 ГБ свободного места.";
 "zim_file.action.download.button.anyway" = "Все равно скачать";
 "zim_file.base_info.attribute.language" = "Язык";
 "zim_file.base_info.attribute.category" = "Категория";

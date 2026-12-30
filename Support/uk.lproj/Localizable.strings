@@ -103,9 +103,10 @@
 "zim_file.action.delete.message" = "Файл ZIM і всі закладки, пов’язані з цим файлом ZIM, будуть видалені.";
 "zim_file.action.delete.button.title" = "Видалити";
 "zim_file.action.download.title" = "Завантажити";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Попередження про вільне місце";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Можливо, на вашому пристрої недостатньо місця для цього файлу ZIM.";
-"zim_file.action.download.warning.message1" = "Після завантаження файлу ZIM залишиться менше 1 ГБ вільного місця.";
 "zim_file.action.download.button.anyway" = "Все одно завантажити";
 "zim_file.base_info.attribute.language" = "Мова";
 "zim_file.base_info.attribute.category" = "Категорія";

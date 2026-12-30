@@ -204,12 +204,6 @@ struct URLContentMetaData {
     }
 }
 
-extension ClosedRange<UInt> {
-    var fullRangeSize: UInt {
-        upperBound - lowerBound
-    }
-}
-
 struct URLContent {
     let data: Data
     let start: UInt
@@ -221,9 +215,9 @@ struct DirectAccessInfo {
     let offset: UInt
 
     /// Optional init
-    /// @see: ``zim::Item.getDirectAccessInformation()``
+    /// @see: ``zim::Item.getDirectAccessInfo()``
     /// - Parameters:
-    ///   - path: filename path - cannot be empty
+    ///   - path: filename path - cannot be empty, it comes from the app side not libkiwix
     ///   - offset: where the reading should start in the file
     init?(path: String, offset: UInt) {
         guard !path.isEmpty else {
@@ -300,6 +294,9 @@ final class ZimFile: NSManagedObject {
         }
         static func notDownloaded() -> NSPredicate {
             NSPredicate(format: "fileURLBookmark == nil")
+        }
+        static func notInDownloadPogress() -> NSPredicate {
+            NSPredicate(format: "downloadTask == nil")
         }
         static func notMissing() -> NSPredicate {
             NSPredicate(format: "isMissing == false")

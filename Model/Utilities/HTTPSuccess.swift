@@ -55,7 +55,7 @@ enum HTTPSuccess {
         requestedRange: ClosedRange<UInt>
     ) -> HTTPURLResponse? {
         var headers = defaultResponseHeaders(for: metaData)
-        headers["Content-Length"] = "\(requestedRange.fullRangeSize)"
+        headers["Content-Length"] = "\(ByteRanges.length(of: requestedRange))"
         headers["Content-Range"] = metaData.contentRange(for: requestedRange)
         return HTTPURLResponse(
             url: url,

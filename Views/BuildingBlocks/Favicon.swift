@@ -21,16 +21,18 @@ struct Favicon: View {
 
     private let category: Category
     private let imageURL: URL?
+    private let includeBackground: Bool
 
-    init(category: Category, imageData: Data? = nil, imageURL: URL? = nil) {
+    init(category: Category, includeBackground: Bool = true, imageData: Data? = nil, imageURL: URL? = nil) {
         self.category = category
         self.imageURL = imageURL
+        self.includeBackground = includeBackground
         self._imageData = State(wrappedValue: imageData)
     }
 
     var body: some View {
         ZStack {
-            if colorScheme == .dark {
+            if includeBackground, colorScheme == .dark {
                 RoundedRectangle(cornerSize: CGSize(width: 3, height: 3))
                     .fill(Color.white)
                     .scaledToFit()

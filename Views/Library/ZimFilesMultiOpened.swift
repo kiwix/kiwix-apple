@@ -45,12 +45,12 @@ struct ZimFilesMultiOpened: View {
                 alignment: .leading,
                 spacing: 12
             ) {
-                ForEach(zimFiles, id: \.fileID) { zimFile in
+                ForEach(zimFiles, id: \.fileID) { (zimFile: ZimFile) in
                     MultiZimFilesContext(
                         content: {
                             ZimFileCell(
                                 zimFile,
-                                isSelected: selection.isSelected(zimFile)
+                                isSelected: selection.isSelected(zimFile.fileID)
                             )
                         },
                         zimFile: zimFile,
@@ -81,7 +81,7 @@ struct ZimFilesMultiOpened: View {
                     selectedZimFile = zimFiles.first
                 }
                 if let selectedZimFile {
-                    selection.singleSelect(zimFile: selectedZimFile)
+                    selection.singleSelect(zimFileId: selectedZimFile.fileID)
                 } else {
                     selection.reset()
                 }
@@ -108,14 +108,19 @@ struct ZimFilesMultiOpened: View {
             .safeAreaInset(edge: .trailing, spacing: 0) {
                 HStack(spacing: 0) {
                     Divider()
-                    switch selection.selectedZimFiles.count {
+                    switch selection.selectedZimFileIds.count {
                     case 0:
                         Message(text: LocalString.library_zim_file_details_side_panel_message)
                             .background(.thickMaterial)
                     case 1:
-                        ZimFileDetail(zimFile: selection.selectedZimFiles.first!, dismissParent: nil)
+                        if let firstFileId = selection.selectedZimFileIds.first {
+                            ZimFileDetail(zimFileId: firstFileId, dismissParent: nil)
+                        } else {
+                            Message(text: LocalString.library_zim_file_details_side_panel_message)
+                                .background(.thickMaterial)
+                        }
                     default:
-                        MultiZimFilesDetail(zimFiles: selection.selectedZimFiles)
+                        MultiZimFilesDetail(zimFileIds: selection.selectedZimFileIds)
                     }
                 }.frame(width: 275).background(.ultraThinMaterial)
             }

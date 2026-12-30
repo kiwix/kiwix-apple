@@ -102,9 +102,10 @@
 "zim_file.action.delete.message" = "Za a share fayil ɗin zim da duk labaran da aka yi wa laƙabi da ke da alaƙa da wannan fayil ɗin Zim.";
 "zim_file.action.delete.button.title" = "Goge";
 "zim_file.action.download.title" = "Saukewa";
+// Fuzzy
 "zim_file.action.download.warning.title" = "Gargadi na sararin samaniya";
+// Fuzzy
 "zim_file.action.download.warning.message" = "Wataƙila babu isasshen sarari akan na'urar don wanna fayil ɗin zim";
-"zim_file.action.download.warning.message1" = "Za a sami ƙasa da 1GB sarari bayan an sauke fayil ɗin ZIM.";
 "zim_file.action.download.button.anyway" = "Saukewa kawai";
 "zim_file.base_info.attribute.language" = "Yare";
 "zim_file.base_info.attribute.category" = "Kashi";

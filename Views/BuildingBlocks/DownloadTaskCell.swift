@@ -82,7 +82,7 @@ struct DownloadTaskCell: View {
         .background(
             CellBackground.colorFor(
                 isHovering: isHovering,
-                isSelected: selection.isSelected(downloadZimFile)
+                isSelected: selection.isSelected(downloadZimFile.fileID)
             )
         )
         .clipShape(CellBackground.clipShapeRectangle)

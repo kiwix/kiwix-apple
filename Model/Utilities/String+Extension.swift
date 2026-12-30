@@ -28,13 +28,13 @@ extension String {
     }
 
     var slugifiedFileName: String {
+        let normalized = lowercased().precomposedStringWithCanonicalMapping
         do {
-            return try self
-                .lowercased()
-                .replacingRegex(matching: "[^a-z0-9]+", with: "-")
-                .replacingRegex(matching: "^-+|-+$", with: "")
+            return try normalized
+                .replacingRegex(matching: "[^\\p{L}\\p{M}\\p{N}]+", with: "-")
+                .replacingRegex(matching: "^[-\\p{M}]+|-+$", with: "")
         } catch {
-            return self.lowercased()
+            return normalized
         }
     }
 

@@ -104,7 +104,7 @@ struct Kiwix: App {
                             }
                         }
                         LibraryOperations.applyFileBackupSetting()
-                        DownloadService.shared.restartHeartbeatIfNeeded()
+                        await DownloadService.shared.restartHeartbeatIfNeeded()
                     case let .branded(zimFileURL):
                         await LibraryOperations.open(url: zimFileURL)
                         await ZimMigration.forCustomApps()

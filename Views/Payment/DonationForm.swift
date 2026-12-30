@@ -42,6 +42,7 @@ struct DonationForm: View {
     @State private var currencyType: Payment.Currency = Payment.Currency.allLocalCases.first!
     @State private var paymentType: PaymentType = .monthly
     @State private var selectedAmount: SelectedAmountState = Self.defaultFor(.monthly)
+    @State private var userSelected: Bool = false
     var useInlineTitle: Bool = true
         
     private static func defaultFor(_ paymentType: PaymentType) -> SelectedAmountState {
@@ -122,9 +123,14 @@ struct DonationForm: View {
     private func didUpdateType() {
         switch selectedAmount {
         case .predefined:
-            // reset on a one-time / monthly change
-            withAnimation {
-                selectedAmount = Self.defaultFor(paymentType)
+            if userSelected {
+                // do not change amounts after user selection
+                break
+            } else {
+                // reset on a one-time / monthly change
+                withAnimation {
+                    selectedAmount = Self.defaultFor(paymentType)
+                }
             }
         case .editingCustom, .custom:
             // do not change mid editing / customising
@@ -162,6 +168,7 @@ struct DonationForm: View {
         ForEach(SelectedAmountState.predefinedAmounts, id: \.self) { predefined in
             Button {
                 if predefined != selectedAmount {
+                    userSelected = true
                     withAnimation {
                         selectedAmount = predefined
                     }

@@ -97,11 +97,11 @@ struct Library_Previews: PreviewProvider {
 
 /// Multi ZIM files unlinking side panel
 struct MultiZimFilesDetail: View {
-    let zimFiles: Set<ZimFile>
+    let zimFileIds: Set<UUID>
     @State private var isPresentingUnlinkAlert: Bool = false
     
     private func zimFilesCount() -> String {
-        Formatter.number.string(from: NSNumber(value: zimFiles.count)) ?? ""
+        Formatter.number.string(from: NSNumber(value: zimFileIds.count)) ?? ""
     }
     
     var body: some View {
@@ -121,8 +121,8 @@ struct MultiZimFilesDetail: View {
                         message: Text(LocalString.zim_file_action_unlink_multi_message(withArgs: zimFilesCount())),
                         primaryButton: .destructive(Text(LocalString.zim_file_action_unlink_button_title)) {
                             Task {
-                                for zimFile in zimFiles {
-                                    await LibraryOperations.unlink(zimFileID: zimFile.fileID)
+                                for zimFileId in zimFileIds {
+                                    await LibraryOperations.unlink(zimFileID: zimFileId)
                                 }
                             }
                         },
@@ -148,8 +148,8 @@ struct DetailSidePanel<Content: View>: View {
             contentView().safeAreaInset(edge: .trailing, spacing: 0) {
                 HStack(spacing: 0) {
                     Divider()
-                    if let zimFile = selection.selectedZimFile {
-                        ZimFileDetail(zimFile: zimFile, dismissParent: nil)
+                    if let zimFileId = selection.selectedZimFileId {
+                        ZimFileDetail(zimFileId: zimFileId, dismissParent: nil)
                     } else {
                         Message(text: LocalString.library_zim_file_details_side_panel_message)
                             .background(.thickMaterial)
@@ -186,10 +186,10 @@ struct MultiZimFilesContext<Content: View>: View {
         Group {
             content
                 .gesture(TapGesture().modifiers(.command).onEnded({ _ in
-                    selection.toggleMultiSelect(of: zimFile)
+                    selection.toggleMultiSelect(of: zimFile.fileID)
                 }))
                 .gesture(TapGesture().onEnded({ _ in
-                    selection.singleSelect(zimFile: zimFile)
+                    selection.singleSelect(zimFileId: zimFile.fileID)
                 }))
         }.contextMenu {
             ZimFileContextMenu(zimFile: zimFile)
@@ -219,7 +219,7 @@ struct MultiZimFilesSelectionContext<Content: View>: View {
         Group {
             content
                 .onTapGesture(perform: {
-                    selection.toggleMultiSelect(of: zimFile)
+                    selection.toggleMultiSelect(of: zimFile.fileID)
                 })
         }.contextMenu {
             ZimFileContextMenu(zimFile: zimFile)
@@ -252,14 +252,14 @@ struct LibraryZimFileContext<Content: View>: View {
         Group {
 #if os(macOS)
             content.onTapGesture {
-                selection.selectedZimFile = zimFile
+                selection.selectedZimFileId = zimFile.fileID
             }
 #elseif os(iOS)
-            NavigationLink {
-                ZimFileDetail(zimFile: zimFile, dismissParent: dismiss)
-            } label: {
-                content
-            } .accessibilityIdentifier(zimFile.name)
+                NavigationLink {
+                    ZimFileDetail(zimFileId: zimFile.fileID, dismissParent: dismiss)
+                } label: {
+                    content
+                } .accessibilityIdentifier(zimFile.name)
 #endif
         }.contextMenu {
             ZimFileContextMenu(zimFile: zimFile)

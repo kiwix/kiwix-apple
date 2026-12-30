@@ -45,8 +45,8 @@ enum LibraryState {
 
 // MARK: LibraryViewModel
 
-@MainActor
-final class LibraryViewModel: ObservableObject {
+// swiftlint:disable:next type_body_length
+@MainActor final class LibraryViewModel: ObservableObject {
     private struct SyncCount {
         var inserted: UInt = 0
         var deleted: UInt = 0
@@ -195,13 +195,11 @@ total: \(totalCount, privacy: .public)
         let languages = await Languages.fetch()
         let validCodes = Set<String>(languages.map { $0.code })
         // preserve only valid selections by:
-        // converting earlier user selections, and filtering out invalid ones
-        let validForUser = LanguagesConverter.convert(codes: Set(defaults[.libraryLanguageCodes]),
-                                                        validCodes: validCodes)
-        // save it back to user defaults, but preserve the ordering
-        defaults[.libraryLanguageCodes] = defaults[.libraryLanguageCodes].filter { code in
-            validForUser.contains(code)
-        }
+        // converting earlier user selections, filtering out invalid ones, and deduplicating
+        defaults[.libraryLanguageCodes] = LanguagesConverter.orderedValidCodes(
+            from: defaults[.libraryLanguageCodes],
+            validCodes: validCodes
+        )
 
         guard defaults[.libraryLanguageCodes].isEmpty else {
             // what was earlier set by the user or picked by default is valid
@@ -216,14 +214,19 @@ total: \(totalCount, privacy: .public)
         // the device language is on the list of languages from the feed
         // If all that fails: fallback to English, where most of the content is
         let fallbackToEnglish = "eng"
-        let deviceLang = Locale.current.language.languageCode?.identifier(.alpha3)
-        // convert it to a set, so we can use the same validation function
-        let deviceLangSet = Set<String>([deviceLang].compactMap { $0 })
-        let validDefaults = LanguagesConverter.convert(codes: deviceLangSet, validCodes: validCodes)
-        if validDefaults.isEmpty { // meaning the device language isn't valid (or nil)
+        let deviceLanguages = if #available(macOS 26, iOS 26, *) {
+            Locale.preferredLocales.compactMap { $0.language.languageCode?.identifier(.alpha3) }
+        } else {
+            Locale.preferredLanguages.compactMap { LanguagesConverter.alpha3Code(from: $0) }
+        }
+        let validDeviceLanguages = LanguagesConverter.orderedValidCodes(
+            from: deviceLanguages,
+            validCodes: validCodes
+        )
+        if validDeviceLanguages.isEmpty { // meaning the device language isn't valid (or nil)
             defaults[.libraryLanguageCodes] = [fallbackToEnglish]
         } else {
-            defaults[.libraryLanguageCodes] = validDefaults.sorted() // sorted, but just to make it an array
+            defaults[.libraryLanguageCodes] = validDeviceLanguages
         }
     }
 
@@ -268,6 +271,7 @@ total: \(totalCount, privacy: .public)
         return await parser.results()
     }
 
+    // swiftlint:disable:next function_body_length
     private func process(parsed: Parsed) async throws {
         // Sync the local DB entries with the parsed feed:
         // 0) get all downloaded ids from the local DB
@@ -283,20 +287,26 @@ total: \(totalCount, privacy: .public)
     
         do {
             // 1) delete not downloaded entries from the DB
-            let deleteCount: Int = try await Database.shared.viewContext.perform(schedule: .enqueued) {
+            let viewContext = Database.shared.viewContext
+            let deletedObjectIds: [NSManagedObjectID] = try await viewContext.perform(
+                schedule: .enqueued
+            ) {
                 let fetchRequest: NSFetchRequest<NSFetchRequestResult> = ZimFile.fetchRequest()
-                fetchRequest.predicate = ZimFile.Predicate.notDownloaded()
+                fetchRequest.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+                    ZimFile.Predicate.notDownloaded(),
+                    ZimFile.Predicate.notInDownloadPogress()
+                ])
                 let deleteRequest = NSBatchDeleteRequest(fetchRequest: fetchRequest)
-                deleteRequest.resultType = .resultTypeCount
+                deleteRequest.resultType = .resultTypeObjectIDs
                 let context = Database.shared.viewContext
                 if let result = try context.execute(deleteRequest) as? NSBatchDeleteResult {
-                    return result.result as? Int ?? 0
+                    return result.result as? [NSManagedObjectID] ?? []
                 }
-                return 0
+                return []
             }
             
             // 2) insert new entries from the feed, exluding the already downloaded ones
-            let insertCount: Int = try await Database.shared.viewContext.perform(schedule: .enqueued) {
+            let insertedObjectIds: [NSManagedObjectID] = try await viewContext.perform(schedule: .enqueued) {
                 var zimFileIDs = insertIds
                 let insertRequest = NSBatchInsertRequest(
                     entity: ZimFile.entity(),
@@ -311,17 +321,28 @@ total: \(totalCount, privacy: .public)
                         return true
                     }
                 )
-                insertRequest.resultType = .count
-                let context = Database.shared.viewContext
-                if let result = try context.execute(insertRequest) as? NSBatchInsertResult {
-                    return result.result as? Int ?? 0
+                insertRequest.resultType = .objectIDs
+                if let result = try viewContext.execute(insertRequest) as? NSBatchInsertResult {
+                    return result.result as? [NSManagedObjectID] ?? []
                 } else {
-                    return 0
+                    return []
                 }
             }
             
-            syncCount.inserted = UInt(insertCount)
-            syncCount.deleted = UInt(deleteCount)
+            syncCount.inserted = UInt(insertedObjectIds.count)
+            syncCount.deleted = UInt(deletedObjectIds.count)
+            if insertedObjectIds.count > 0 || deletedObjectIds.count > 0 {
+                await MainActor.run {
+                    let context = Database.shared.viewContext
+                    NSManagedObjectContext
+                        .mergeChanges(
+                            fromRemoteContextSave: [
+                                NSDeletedObjectIDsKey: deletedObjectIds,
+                                NSInsertedObjectIDsKey: insertedObjectIds],
+                            into: [context]
+                        )
+                }
+            }
         } catch {
             Log.OPDS.error("Error saving OPDS Data: \(error.localizedDescription, privacy: .public)")
             throw LibraryRefreshError.process

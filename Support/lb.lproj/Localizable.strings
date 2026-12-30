@@ -27,6 +27,7 @@
 "common.button.copied" = "Kopéiert";
 "common.button.share" = "Deelen";
 "common.button.share_as_pdf" = "Als PDF deelen";
+"common.button.abort" = "Ofbriechen";
 "common.search" = "Sichen";
 "common.find_next" = "Nächst fannen";
 "common.find_previous" = "Vireg fannen";
@@ -64,7 +65,6 @@
 "library_refresh_time.never" = "Ni";
 "zim_file_cell.page_count" = "%@ Säiten";
 "zim_file_cell.media_count" = "%@ Medien";
-"explore.categories.section.title" = "Kategorien";
 "hotspot.action.start_hotspot.title" = "Hotspot aktivéieren";
 "hotspot.action.stop_hotspot.title" = "Hotspot desaktivéieren";
 "hotspot.error.port_already_used_by_another_app_title" = "Den Hotspot kann net aktivéiert ginn, well de Port %@ grad benotzt gëtt.";
@@ -90,8 +90,10 @@
 "zim_file.action.delete.title" = "Läschen";
 "zim_file.action.delete.button.title" = "Läschen";
 "zim_file.action.download.title" = "Eroflueden";
-"zim_file.action.download.warning.title" = "Späicherplazwarnung";
-"zim_file.action.download.warning.message" = "Et ass villäicht net genuch Plaz op Ärem Apparat fir dës ZIM-Datei.";
+"zim_file.action.download.alert.title" = "Net genuch disponibel Späicherplaz";
+"zim_file.action.download.warning.title" = "Déi disponibel Späicherplaz gëtt knapp";
+"zim_file.action.download.warning.message" = "Et ass méiglecherweis net genuch Späicherplaz fir dëst Buch disponibel.";
+"zim_file.action.download.warning.free_storage" = "Disponibel Späicherplaz: %@";
 "zim_file.action.download.button.anyway" = "Trotzdeem eroflueden";
 "zim_file.base_info.attribute.language" = "Sprooch";
 "zim_file.base_info.attribute.category" = "Kategorie";
