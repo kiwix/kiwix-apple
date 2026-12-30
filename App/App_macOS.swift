@@ -15,6 +15,7 @@
 
 import Combine
 import CoreKiwix
+import CoreSpotlight
 import Defaults
 import SwiftUI
 import UserNotifications
@@ -29,6 +30,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
     func applicationWillTerminate(_ notification: Notification) {
         SessionRestore.shared.saveWindows()
+    }
+    func application(
+        _ application: NSApplication,
+        continue userActivity: NSUserActivity,
+        restorationHandler: @escaping ([any NSUserActivityRestoring]) -> Void
+    ) -> Bool {
+        guard userActivity.activityType == CSSearchableItemActionType,
+              let identifier = userActivity.userInfo?[CSSearchableItemActivityIdentifier] as? String,
+              let zimFileID = UUID(uuidString: identifier) else {
+            return false
+        }
+        Task {
+            guard let mainPageURL = await LibraryOperations.mainPageURL(zimFileID: zimFileID) else {
+                Log.LibraryOperations.error("Spotlight: unable to get the main page URL")
+                return
+            }
+            if !NSWorkspace.shared.open(mainPageURL) {
+                Log.LibraryOperations.error("Spotlight: unable to open the main page")
+            }
+        }
+        return true
     }
 }
 
