@@ -44,6 +44,7 @@ struct LanguageSelector: View {
             }
             .buttonStyle(.borderless)
             .opacity(showing.count <= 1 ? 0 : 1)
+            .disabled(showing.count <= 1)
         }
     }
     
@@ -114,8 +115,15 @@ struct LanguageSelector: View {
         .onAppear {
             Task {
                 languages = await Languages.fetch()
-                let userSelected = Set(Defaults[.libraryLanguageCodes])
-                showing = languages.filter { userSelected.contains($0.code) }
+                showing = Defaults[.libraryLanguageCodes].compactMap { code -> Language? in
+                    if let found = languages.first(where: { $0.code == code }) {
+                        return found
+                    }
+                    // When all ZIM files are downloaded for a user preffered language code
+                    // that `Language` is missing from the `fetch()` results
+                    // so we add it back here, with zero count
+                    return Language(code: code, count: 0)
+                }
                 hiding = hidingLanguages(searchText: searchText)
             }
         }
@@ -150,7 +158,7 @@ struct LanguageSelector: View {
     }
     
     private func hide(_ language: Language) {
-        guard Defaults[.libraryLanguageCodes].count > 1 else {
+        guard showing.count > 1 else {
             // we should not remove all languages, it will produce empty results
             return
         }
