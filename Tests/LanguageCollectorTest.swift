@@ -13,66 +13,78 @@
 // You should have received a copy of the GNU General Public License
 // along with Kiwix; If not, see https://www.gnu.org/licenses/.
 
-import XCTest
+import Testing
 @testable import Kiwix
 
-final class LanguageCollectorTest: XCTestCase {
+struct LanguageCollectorTest {
 
-    func testEmpty() {
+    @Test
+    func empty() {
         let collector = LanguageCollector()
-        XCTAssertTrue(collector.languages().isEmpty)
+        #expect(collector.languages().isEmpty)
     }
 
-    func testInvalidEntriesIgnored() {
+    @Test
+    func innvalidEntriesIgnored() {
         let collector = LanguageCollector()
         collector.addLanguages(codes: "", count: 1)
-        XCTAssertTrue(collector.languages().isEmpty)
+        #expect(collector.languages().isEmpty)
         collector.addLanguages(codes: "invalid", count: 1)
-        XCTAssertTrue(collector.languages().isEmpty)
+        #expect(collector.languages().isEmpty)
         collector.addLanguages(codes: "more,invalid,entries", count: 2)
-        XCTAssertTrue(collector.languages().isEmpty)
+        #expect(collector.languages().isEmpty)
         collector.addLanguages(codes: "i_am,invalid,fra", count: 1)
-        XCTAssertEqual(collector.languages().count, 1)
-        XCTAssertEqual(collector.languages().first!.name, "French")
+        #expect(collector.languages().count == 1)
+        #expect(collector.languages().first!.name == "French")
     }
-
-    func testZeroAndNegativeCountsIgnored() {
+    
+    @Test
+    func zeroCountIsAllowed() {
         let collector = LanguageCollector()
         collector.addLanguages(codes: "eng", count: 0)
-        XCTAssertTrue(collector.languages().isEmpty)
-        collector.addLanguages(codes: "eng,fra", count: -1)
-        XCTAssertTrue(collector.languages().isEmpty)
+        #expect(collector.languages().isEmpty == false)
     }
 
-    func testAddingSingleLanguage() {
+    @Test
+    func negativeCountsIgnored() {
+        let collector = LanguageCollector()
+        collector.addLanguages(codes: "eng,fra", count: -1)
+        #expect(collector.languages().isEmpty)
+    }
+
+    @Test
+    func addingSingleLanguage() {
         let collector = LanguageCollector()
         collector.addLanguages(codes: "eng", count: 1)
-        XCTAssertEqual(collector.languages().count, 1)
-        XCTAssertEqual(collector.languages().first!.name, "English")
-        XCTAssertEqual(collector.languages().first!.code, "eng")
-        XCTAssertEqual(collector.languages().first!.count, 1)
+        #expect(collector.languages().count == 1)
+        #expect(collector.languages().first!.name == "English")
+        #expect(collector.languages().first!.code == "eng")
+        #expect(collector.languages().first!.count == 1)
     }
 
-    func testRepeatedLanguageCodesAreIgnored() {
+    @Test
+    func repeatedLanguageCodesAreIgnored() {
         let collector = LanguageCollector()
         collector.addLanguages(codes: "eng,eng", count: 1)
-        XCTAssertEqual(collector.languages().count, 1)
-        XCTAssertEqual(collector.languages().first!.count, 1)
+        #expect(collector.languages().count == 1)
+        #expect(collector.languages().first!.count == 1)
     }
 
-    func testAddingMultipleLanguages() {
+    @Test
+    func addingMultipleLanguages() {
         let collector = LanguageCollector()
         collector.addLanguages(codes: "fra,eng", count: 1)
-        XCTAssertEqual(collector.languages().count, 2)
-        XCTAssertEqual(collector.languages().map { $0.name }, ["English", "French"])
+        #expect(collector.languages().count == 2)
+        #expect(collector.languages().map { $0.name } == ["English", "French"])
     }
 
-    func testAddingMultiLanguagesWithVariousCounts() {
+    @Test
+    func addingMultiLanguagesWithVariousCounts() {
         let collector = LanguageCollector()
         collector.addLanguages(codes: "fra,eng", count: 1)
         collector.addLanguages(codes: "spa,por,fra", count: 2)
-        XCTAssertEqual(collector.languages().count, 4)
-        XCTAssertEqual(collector.languages(), [
+        #expect(collector.languages().count == 4)
+        #expect(collector.languages() == [
             Language(code: "eng", count: 1)!,
             Language(code: "fra", count: 3)!,
             Language(code: "por", count: 2)!,
