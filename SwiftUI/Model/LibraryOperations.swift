@@ -42,8 +42,7 @@ struct LibraryOperations {
 
         // upsert zim file in the database
         let isSaved = await Database.shared.viewContext.perform { () -> Bool in
-            let predicate = NSPredicate(format: "fileID == %@", metastruct.fileID as CVarArg)
-            let fetchRequest = ZimFile.fetchRequest(predicate: predicate)
+            let fetchRequest = ZimFile.fetchRequest(fileID: metastruct.fileID)
             fetchRequest.fetchLimit = 1
             let context = Database.shared.viewContext
             guard let zimFile = try? fetchRequest.execute().first ?? ZimFile(context: context) else {
@@ -73,9 +72,7 @@ struct LibraryOperations {
                 await MainActor.run {
                     needsSpotlightReindex = true
                 }
-                Log.LibraryOperations.notice(
-                    "Spotlight indexing unavailable, skipped"
-                )
+                Log.LibraryOperations.notice("Spotlight indexing unavailable, skipped")
             } catch {
                 await MainActor.run {
                     needsSpotlightReindex = true
@@ -89,7 +86,7 @@ struct LibraryOperations {
 
         return metastruct
     }
-    
+
     /// Makes sure that on app start the inital task we await for
     /// and the scene phase change are not triggering twice the reValidate()
     @MainActor
@@ -124,30 +121,8 @@ struct LibraryOperations {
 #if os(macOS)
             let wasMissing = zimFile.isMissing
 #endif
-
-            let downloadPath = zimFile.downloadURL?.absoluteString ?? "unknown"
-            do {
-                if let data = try await ZimFileService.shared.revalidate(fileURLBookmark: data, for: zimFile.fileID) {
-                    zimFile.fileURLBookmark = data
-                }
-                zimFile.isMissing = false
+            if await revalidateBook(zimFile, bookmark: data) {
                 successCount += 1
-                Log.LibraryOperations.notice("""
-ZIM file reValidated: \(zimFile.name, privacy: .public) |\
-\(downloadPath, privacy: .public)
-""")
-            } catch ZimFileOpenError.missing {
-                zimFile.isMissing = true
-                Log.LibraryOperations.notice("""
-ZIM file missing: \(zimFile.name, privacy: .public) |\
- \(downloadPath, privacy: .public)
-""")
-            } catch {
-                zimFile.isMissing = true
-                Log.LibraryOperations.notice("""
-ZIM file cannot be opened: \(zimFile.name, privacy: .public) |\ 
-\(downloadPath, privacy: .public) due to: \(error, privacy: .public)
-""")
             }
 #if os(macOS)
             if wasMissing != zimFile.isMissing {
@@ -173,73 +148,6 @@ ZIM file cannot be opened: \(zimFile.name, privacy: .public) |\
             await reindexDownloadedBooks()
         }
 #endif
-    }
-#if os(macOS)
-    /// Synchronizes the Spotlight index with the downloaded books in the library
-    @MainActor
-    private static func reindexDownloadedBooks() async {
-        let context = Database.shared.viewContext
-        let request = ZimFile.fetchRequest(
-            predicate: ZimFile.openedPredicate()
-        )
-
-        // Clear the pending request before awaiting so a new request survives.
-        needsSpotlightReindex = false
-
-        do {
-            let books = try context.fetch(request)
-                .map { BookSpotlightItem(id: $0.fileID, title: $0.name) }
-
-            try await BookSpotlightIndex.shared.reindexBooks(books)
-        } catch BookSpotlightError.indexingUnavailable {
-            needsSpotlightReindex = true
-
-            Log.LibraryOperations.notice(
-                "Spotlight indexing unavailable, skipped"
-            )
-        } catch {
-            needsSpotlightReindex = true
-
-            Log.LibraryOperations.error(
-                "Spotlight reindexing failed: \(error.localizedDescription, privacy: .private)"
-            )
-        }
-    }
-#endif
-    /// Returns the main page URL, revalidating only the requested ZIM file if needed
-    static func mainPageURL(zimFileID: UUID) async -> URL? {
-        if let url = await ZimFileService.shared.getMainPageURL(zimFileID: zimFileID) {
-            return url
-        }
-
-        let bookmark = await Database.shared.viewContext.perform { () -> Data? in
-            let request = ZimFile.fetchRequest(fileID: zimFileID)
-            request.fetchLimit = 1
-            return try? request.execute().first?.fileURLBookmark
-        }
-        guard let bookmark else { return nil }
-
-        do {
-            if let newBookmark = try await ZimFileService.shared.revalidate(
-                fileURLBookmark: bookmark, for: zimFileID
-            ) {
-                await Database.shared.viewContext.perform {
-                    let request = ZimFile.fetchRequest(fileID: zimFileID)
-                    request.fetchLimit = 1
-                    guard let zimFile = try? request.execute().first else { return }
-                    zimFile.fileURLBookmark = newBookmark
-                    do {
-                        try Database.shared.viewContext.save()
-                    } catch {
-                        Log.LibraryOperations.error(
-                            "Unable to save bookmark: \(error.localizedDescription, privacy: .private)")
-                    }
-                }
-            }
-        } catch {
-            return nil
-        }
-        return await ZimFileService.shared.getMainPageURL(zimFileID: zimFileID)
     }
 
     // MARK: - Configure
@@ -306,38 +214,8 @@ ZIM file cannot be opened: \(zimFile.name, privacy: .public) |\
             }
         }
 
-        let tabIds: [NSManagedObjectID] = await Database.shared.viewContext.perform {
-            let tabIdsRequest = NSFetchRequest<NSManagedObjectID>(entityName: "Tab")
-            tabIdsRequest.resultType = .managedObjectIDResultType
-            do {
-                let tabIds = try tabIdsRequest.execute()
-                return tabIds
-            } catch {
-                return []
-            }
-        }
+        await cleanUpTabsAfterUnlink()
 
-        // clear out all the browserViewModels of tabs no longer in use
-        BrowserViewModel.keepOnlyTabsByIds(Set(tabIds))
-
-        #if os(iOS)
-
-        // make sure we won't end up without any tabs
-        if tabIds.count == 0 {
-            await Database.shared.viewContext.perform {
-                let context = Database.shared.viewContext
-                let tab = Tab(context: context)
-                tab.created = Date()
-                tab.lastOpened = Date()
-                try? context.obtainPermanentIDs(for: [tab])
-                try? context.save()
-            }
-        }
-        #else
-        await MainActor.run {
-            NotificationCenter.keepOnlyTabs(Set(tabIds))
-        }
-        #endif
 #if os(macOS)
         if isSaved {
             do {
@@ -383,5 +261,139 @@ ZIM file cannot be opened: \(zimFile.name, privacy: .public) |\
             Log.LibraryOperations.error(
                 "Unable to change iCloud backup settings, due to \(error.localizedDescription, privacy: .public)")
         }
+    }
+}
+
+private extension LibraryOperations {
+    @MainActor
+    static func revalidateBook(
+        _ zimFile: ZimFile,
+        bookmark: Data
+    ) async -> Bool {
+        let downloadPath = zimFile.downloadURL?.absoluteString ?? "unknown"
+        do {
+            if let data = try await ZimFileService.shared.revalidate(fileURLBookmark: bookmark, for: zimFile.fileID) {
+                zimFile.fileURLBookmark = data
+            }
+            zimFile.isMissing = false
+            Log.LibraryOperations.notice("""
+ZIM file reValidated: \(zimFile.name, privacy: .public) |\
+\(downloadPath, privacy: .public)
+""")
+        } catch ZimFileOpenError.missing {
+            zimFile.isMissing = true
+            Log.LibraryOperations.notice("""
+ZIM file missing: \(zimFile.name, privacy: .public) |\
+\(downloadPath, privacy: .public)
+""")
+        } catch {
+            zimFile.isMissing = true
+            Log.LibraryOperations.notice("""
+ZIM file cannot be opened: \(zimFile.name, privacy: .public) |\
+\(downloadPath, privacy: .public) due to: \(error, privacy: .public)
+""")
+        }
+        return !zimFile.isMissing
+    }
+
+    @ZimActor
+    static func cleanUpTabsAfterUnlink() async {
+        let tabIds: [NSManagedObjectID] = await Database.shared.viewContext.perform {
+            let tabIdsRequest = NSFetchRequest<NSManagedObjectID>(entityName: "Tab")
+            tabIdsRequest.resultType = .managedObjectIDResultType
+            return (try? tabIdsRequest.execute()) ?? []
+        }
+
+        // clear out all the browserViewModels of tabs no longer in use
+        BrowserViewModel.keepOnlyTabsByIds(Set(tabIds))
+
+        #if os(iOS)
+        // make sure we won't end up without any tabs
+        if tabIds.count == 0 {
+            await Database.shared.viewContext.perform {
+                let context = Database.shared.viewContext
+                let tab = Tab(context: context)
+                tab.created = Date()
+                tab.lastOpened = Date()
+                try? context.obtainPermanentIDs(for: [tab])
+                try? context.save()
+            }
+        }
+        #else
+        await MainActor.run {
+            NotificationCenter.keepOnlyTabs(Set(tabIds))
+        }
+        #endif
+    }
+}
+
+// MARK: - Spotlight
+
+extension LibraryOperations {
+#if os(macOS)
+    /// Synchronizes the Spotlight index with the downloaded books in the library
+    @MainActor
+    private static func reindexDownloadedBooks() async {
+        let context = Database.shared.viewContext
+        let request = ZimFile.fetchRequest(
+            predicate: ZimFile.openedPredicate()
+        )
+
+        // Clear the pending request before awaiting so a new request survives.
+        needsSpotlightReindex = false
+
+        do {
+            let books = try context.fetch(request)
+                .map { BookSpotlightItem(id: $0.fileID, title: $0.name) }
+
+            try await BookSpotlightIndex.shared.reindexBooks(books)
+        } catch BookSpotlightError.indexingUnavailable {
+            needsSpotlightReindex = true
+
+            Log.LibraryOperations.notice("Spotlight indexing unavailable, skipped")
+        } catch {
+            needsSpotlightReindex = true
+
+            Log.LibraryOperations.error(
+                "Spotlight reindexing failed: \(error.localizedDescription, privacy: .private)"
+            )
+        }
+    }
+#endif
+
+    /// Returns the main page URL, revalidating only the requested ZIM file if needed
+    static func mainPageURL(zimFileID: UUID) async -> URL? {
+        if let url = await ZimFileService.shared.getMainPageURL(zimFileID: zimFileID) {
+            return url
+        }
+
+        let bookmark = await Database.shared.viewContext.perform { () -> Data? in
+            let request = ZimFile.fetchRequest(fileID: zimFileID)
+            request.fetchLimit = 1
+            return try? request.execute().first?.fileURLBookmark
+        }
+        guard let bookmark else { return nil }
+
+        do {
+            if let newBookmark = try await ZimFileService.shared.revalidate(
+                fileURLBookmark: bookmark, for: zimFileID
+            ) {
+                await Database.shared.viewContext.perform {
+                    let request = ZimFile.fetchRequest(fileID: zimFileID)
+                    request.fetchLimit = 1
+                    guard let zimFile = try? request.execute().first else { return }
+                    zimFile.fileURLBookmark = newBookmark
+                    do {
+                        try Database.shared.viewContext.save()
+                    } catch {
+                        Log.LibraryOperations.error(
+                            "Unable to save bookmark: \(error.localizedDescription, privacy: .private)")
+                    }
+                }
+            }
+        } catch {
+            return nil
+        }
+        return await ZimFileService.shared.getMainPageURL(zimFileID: zimFileID)
     }
 }
