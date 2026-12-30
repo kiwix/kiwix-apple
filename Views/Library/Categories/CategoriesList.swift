@@ -26,6 +26,7 @@ struct CategoriesList: View {
     let dismiss: (@MainActor @Sendable () -> Void)?
     
     private static let cellHeight: CGFloat = 48
+    private static let iconToHeight: CGFloat = 0.76
     
     init(dismiss: (@MainActor @Sendable () -> Void)?) {
         let selectedCode = Defaults[.libraryLanguageCodes].first ?? "eng"
@@ -37,7 +38,7 @@ struct CategoriesList: View {
     var body: some View {
         Group {
             if searchText.isEmpty {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 250, maximum: 500), spacing: 12)]) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 250, maximum: 500), spacing: 12)], spacing: 12) {
                     ForEach(categories) { category in
                         linkTo(category: category)
                             .modifier(LinkButtonStyleModifier())
@@ -115,8 +116,8 @@ struct CategoriesList: View {
 #endif
         } label: {
             HStack {
-                Favicon(category: category, sized: Self.cellHeight)
-                    .padding(.trailing, 8)
+                Favicon(category: category, sized: Self.cellHeight * Self.iconToHeight)
+                    .padding(Self.cellHeight * (1.0 - Self.iconToHeight) * 0.5)
                 ViewThatFits(in: .horizontal) {
                     Text(category.name)
                     Text(category.name)
@@ -140,6 +141,7 @@ struct CategoriesList: View {
 private struct LinkButtonStyleModifier: ViewModifier {
 
     @State private var isHovering: Bool = false
+    @Environment(\.colorScheme) private var colorScheme
     
     func body(content: Content) -> some View {
         content
@@ -147,6 +149,10 @@ private struct LinkButtonStyleModifier: ViewModifier {
             .foregroundStyle(.primary)
             .background(CellBackground.colorFor(isHovering: isHovering, isSelected: false))
             .clipShape(CellBackground.clipShapeRectangle)
+            .overlay {
+                CellBackground.clipShapeRectangle
+                    .stroke(.separator.opacity( colorScheme == .dark ? 1.0 : 0.5 ), lineWidth: 1)
+            }
             .onHover { value in
                 isHovering = value
             }

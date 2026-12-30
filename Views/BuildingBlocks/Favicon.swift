@@ -17,7 +17,6 @@ import SwiftUI
 
 struct Favicon: View {
     @State private var imageData: Data?
-    @Environment(\.colorScheme) private var colorScheme
 
     private let category: Category
     private let imageURL: URL?
@@ -34,7 +33,7 @@ struct Favicon: View {
         image
             .aspectRatio(1, contentMode: .fit)
             .frame(width: sized, height: sized)
-            .background(colorScheme == .dark ? Color.white : .clear)
+            .background(.white)
             .clipShape(RoundedRectangle(cornerRadius: sized * 0.2, style: .continuous))
         .task {
             guard let imageURL = imageURL, imageData == nil else { return }
