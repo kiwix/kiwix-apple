@@ -67,7 +67,10 @@ struct LibraryOperations {
     /// Revalidate ZIM files from url bookmark data
     /// Marks all missing zimfiles in the DB
     @MainActor
-    static func reValidate() async {
+    static func reValidate(
+        context: NSManagedObjectContext = Database.shared.viewContext,
+        revalidateBookmark: ((Data, UUID) async throws -> Data?)? = nil
+    ) async {
         guard !isReValidating else {
             return
         }
@@ -76,19 +79,22 @@ struct LibraryOperations {
             isReValidating = false
         }
         var successCount = 0
-        let context = Database.shared.viewContext
         let request = ZimFile.fetchRequest(predicate: ZimFile.Predicate.isDownloaded())
 
         guard let zimFiles = try? context.fetch(request) else {
             return
         }
 
+        let revalidate = revalidateBookmark ?? { data, fileID in
+            try await ZimFileService.shared.revalidate(fileURLBookmark: data, for: fileID)
+        }
+
         for zimFile in zimFiles {
-            guard let data = zimFile.fileURLBookmark else { return }
+            guard let data = zimFile.fileURLBookmark else { continue }
 
             let downloadPath = zimFile.downloadURL?.absoluteString ?? "unknown"
             do {
-                if let data = try await ZimFileService.shared.revalidate(fileURLBookmark: data, for: zimFile.fileID) {
+                if let data = try await revalidate(data, zimFile.fileID) {
                     zimFile.fileURLBookmark = data
                 }
                 zimFile.isMissing = false
@@ -111,10 +117,8 @@ ZIM file cannot be opened: \(zimFile.name, privacy: .public) |\
 """)
             }
         }
-        await MainActor.run { 
-            if context.hasChanges {
-                try? context.save()
-            }
+        if context.hasChanges {
+            try? context.save()
         }
         Log.LibraryOperations.info(
             "Re-validated \(successCount, privacy: .public) out of \(zimFiles.count, privacy: .public) zim files"
