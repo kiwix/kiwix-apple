@@ -177,7 +177,7 @@ final class SearchViewModel: NSObject, ObservableObject, NSFetchedResultsControl
                 // if the temp file exists, it means the former creation was not finished
                 let tempFileComponent = zimFileID.uuidString.lowercased().appending(".spellingsdb.v0.1.tmp")
                 let tempFile = cacheDir.appendingPathComponent(tempFileComponent)
-                if FileManager.default.fileExists(atPath: tempFile.path()) {
+                if FileManager.default.fileExists(atPath: tempFile.path(percentEncoded: false)) {
                     try? FileManager.default.removeItem(at: tempFile)
                 }
                 ZimFileService.shared.createSpellingIndex(zimFileID: zimFileID, cacheDir: cacheDir)

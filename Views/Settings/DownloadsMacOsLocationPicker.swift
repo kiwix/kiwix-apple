@@ -79,7 +79,7 @@ struct DownloadsMacOsLocationPicker: View {
     }
     
     private func setUserDefinedDir(_ url: URL) {
-        guard FileManager.default.isWritableFile(atPath: url.path()) else {
+        guard FileManager.default.isWritableFile(atPath: url.path(percentEncoded: false)) else {
             return showAlert(message: LocalString.download_mac_folder_error_title,
                              description: LocalString.download_mac_folder_error_not_writable)
         }

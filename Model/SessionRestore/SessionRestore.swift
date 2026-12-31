@@ -53,7 +53,7 @@ final class SessionRestore: ObservableObject {
     }
     
     static func readSessionFrom(file: URL) -> [WindowState] {
-        guard file.isFileURL, FileManager.default.fileExists(atPath: file.path()) else {
+        guard file.isFileURL, FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) else {
             Log.SessionRestore.warning("no session.json file exists yet")
             return []
         }

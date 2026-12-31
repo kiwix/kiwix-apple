@@ -26,7 +26,7 @@ enum DownloadDiagnostics {
         }
         let tempDir = ProcessInfo().environment["TMPDIR"] ?? "unknown"
         logPath(prefix: "Temp", path: tempDir)
-        logPath(prefix: "Download", path: url.path())
+        logPath(prefix: "Download", path: url.path(percentEncoded: false))
     }
     
     static func testWritingAFile() {
@@ -37,13 +37,15 @@ enum DownloadDiagnostics {
         if let tempDir = ProcessInfo().environment["TMPDIR"],
            let tempDirURL = URL(string: tempDir) {
             let tempFileURL = tempDirURL.appendingPathComponent(testURL.lastPathComponent)
-            if FileManager.default.fileExists(atPath: destinationURL.path()) {
+            let tempPath = tempFileURL.path(percentEncoded: false)
+            let destinationPath = destinationURL.path(percentEncoded: false)
+            if FileManager.default.fileExists(atPath: destinationPath) {
                 try? FileManager.default.removeItem(at: destinationURL)
             }
             
-            if FileManager.default.createFile(atPath: tempFileURL.path(), contents: Data("test".utf8)) {
+            if FileManager.default.createFile(atPath: tempPath, contents: Data("test".utf8)) {
                 do {
-                    try FileManager.default.moveItem(atPath: tempFileURL.path(), toPath: destinationURL.path())
+                    try FileManager.default.moveItem(atPath: tempPath, toPath: destinationPath)
                     Log.DownloadService.notice("successfully moved test file to downloads folder")
                     try FileManager.default.removeItem(at: destinationURL)
                     Log.DownloadService.notice("successfully removed test file in downloads folder")

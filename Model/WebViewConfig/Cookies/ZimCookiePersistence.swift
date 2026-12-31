@@ -30,7 +30,7 @@ final class CookiePersistenceInFiles: ZIMCookiePersistence {
         debouncer = Debouncer()
     }
     func load() -> [UUID: String] {
-        let path = fileURL.path()
+        let path = fileURL.path(percentEncoded: false)
         guard FileManager.default.fileExists(atPath: path) else {
             return [:]
         }
@@ -61,7 +61,7 @@ final class CookiePersistenceInFiles: ZIMCookiePersistence {
 #endif
             return
         }
-        let path = fileURL.path()
+        let path = fileURL.path(percentEncoded: false)
         do {
             if !FileManager.default.fileExists(atPath: path) {
                 if FileManager.default.createFile(atPath: path, contents: data) {
