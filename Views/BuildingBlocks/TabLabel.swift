@@ -24,7 +24,7 @@ struct TabLabel: View {
             Label {
                 Text(tab.title ?? LocalString.common_tab_menu_new_tab).lineLimit(1)
             } icon: {
-                Favicon(category: category, imageData: zimFile.faviconData).frame(width: 22, height: 22)
+                Favicon(category: category, sized: 22, imageData: zimFile.faviconData)
             }
         } else {
             Label(tab.title ?? LocalString.common_tab_menu_new_tab, systemImage: "square")

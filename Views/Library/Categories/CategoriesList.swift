@@ -18,12 +18,15 @@ import Defaults
 import Foundation
 import SwiftUI
 
-struct CategoriesGrid: View {
+struct CategoriesList: View {
     @State private var searchText = ""
     @State private var selectedLanguage: String
     @Default(.libraryLanguageCodes) private var libraryLanguageCodes
     @State private var categories: [Category]
     let dismiss: (@MainActor @Sendable () -> Void)?
+    
+    private static let cellHeight: CGFloat = 48
+    private static let iconToHeight: CGFloat = 0.76
     
     init(dismiss: (@MainActor @Sendable () -> Void)?) {
         let selectedCode = Defaults[.libraryLanguageCodes].first ?? "eng"
@@ -35,29 +38,10 @@ struct CategoriesGrid: View {
     var body: some View {
         Group {
             if searchText.isEmpty {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 250, maximum: 500), spacing: 12)]) {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 250, maximum: 500), spacing: 12)], spacing: 12) {
                     ForEach(categories) { category in
-                        NavigationLink {
-#if os(macOS)
-                            DetailSidePanel(content: {
-                                ZimFileSingleCategory(
-                                    category: category,
-                                    selectedLanguage: $selectedLanguage,
-                                    libraryLanguageCodes: $libraryLanguageCodes,
-                                    dimiss: self.dismiss
-                                )})
-#else
-                            ZimFileSingleCategory(
-                                category: category,
-                                selectedLanguage: $selectedLanguage,
-                                libraryLanguageCodes: $libraryLanguageCodes,
-                                dimiss: self.dismiss
-                            )
-#endif
-                        } label: {
-                            CategoryGridCell(category: category)
-                        }
-                        .buttonStyle(.plain)
+                        linkTo(category: category)
+                            .modifier(LinkButtonStyleModifier())
                     }
                 }
                 .modifier(GridCommon(edges: .all))
@@ -110,6 +94,69 @@ struct CategoriesGrid: View {
             }
         }
     }
+    
+    @ViewBuilder
+    private func linkTo(category: Category) -> some View {
+        NavigationLink {
+#if os(macOS)
+            DetailSidePanel(content: {
+                ZimFileSingleCategory(
+                    category: category,
+                    selectedLanguage: $selectedLanguage,
+                    libraryLanguageCodes: $libraryLanguageCodes,
+                    dimiss: self.dismiss
+                )})
+#else
+            ZimFileSingleCategory(
+                category: category,
+                selectedLanguage: $selectedLanguage,
+                libraryLanguageCodes: $libraryLanguageCodes,
+                dimiss: self.dismiss
+            )
+#endif
+        } label: {
+            HStack {
+                Favicon(category: category, sized: Self.cellHeight * Self.iconToHeight)
+                    .padding(Self.cellHeight * (1.0 - Self.iconToHeight) * 0.5)
+                ViewThatFits(in: .horizontal) {
+                    Text(category.name)
+                    Text(category.name)
+                        .lineLimit(2, reservesSpace: true)
+                        .multilineTextAlignment(.leading)
+                }
+                Spacer()
+                Image(systemName: "chevron.forward")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 12, height: 12)
+                    .opacity(0.5)
+            }
+            .padding(.trailing)
+            .padding(.vertical)
+            .frame(height: Self.cellHeight)
+        }
+    }
+}
+
+private struct LinkButtonStyleModifier: ViewModifier {
+
+    @State private var isHovering: Bool = false
+    @Environment(\.colorScheme) private var colorScheme
+    
+    func body(content: Content) -> some View {
+        content
+            .buttonStyle(.borderless)
+            .foregroundStyle(.primary)
+            .background(CellBackground.colorFor(isHovering: isHovering, isSelected: false))
+            .clipShape(CellBackground.clipShapeRectangle)
+            .overlay {
+                CellBackground.clipShapeRectangle
+                    .stroke(.separator.opacity( colorScheme == .dark ? 1.0 : 0.5 ), lineWidth: 1)
+            }
+            .onHover { value in
+                isHovering = value
+            }
+    }
 }
 
 extension ToolbarItemPlacement {
@@ -120,28 +167,4 @@ extension ToolbarItemPlacement {
         .secondaryAction
 #endif
     }
-}
-
-struct CategoryGridCell: View {
-    let category: Category
-    @State private var isHovering: Bool = false
-    
-    var body: some View {
-        HStack {
-            Label(title: {
-                Text(category.name)
-                    .fontWeight(.semibold)
-                    .foregroundColor(.primary)
-                    .lineLimit(2)
-            }, icon: {
-                Favicon(category: category, includeBackground: false).frame(height: 20)
-            })
-            Spacer()
-        }
-        .padding()
-        .background(CellBackground.colorFor(isHovering: isHovering, isSelected: false))
-        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-        .onHover { self.isHovering = $0 }
-    }
-    
 }

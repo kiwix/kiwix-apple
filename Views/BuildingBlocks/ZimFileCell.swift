@@ -22,6 +22,7 @@ struct ZimFileCell: View {
     let isLoading: Bool
     let isSelected: Bool
     private let backgroundColoring: (_ isHovering: Bool, _ isSelected: Bool) -> Color
+    @Environment(\.colorScheme) private var colorScheme
 
     init(
         _ zimFile: ZimFile,
@@ -48,9 +49,10 @@ struct ZimFileCell: View {
                 Spacer()
                 Favicon(
                     category: Category(rawValue: zimFile.category) ?? .other,
+                    sized: 20,
                     imageData: zimFile.faviconData,
                     imageURL: zimFile.faviconURL
-                ).frame(height: 20)
+                )
             }
             Text(zimFile.fileDescription.replacingOccurrences(of: "Stack Exchange ", with: ""))
                 .font(.subheadline)
@@ -84,6 +86,10 @@ struct ZimFileCell: View {
         .padding()
         .background(backgroundColoring(isHovering, isSelected))
         .clipShape(CellBackground.clipShapeRectangle)
+        .overlay {
+            CellBackground.clipShapeRectangle
+                .stroke(.separator.opacity( colorScheme == .dark ? 1.0 : 0.5 ), lineWidth: 1)
+        }
         .modifier(LoadingOverlay(isLoading: isLoading))
         .onHover { self.isHovering = $0 }
         .accessibilityAddTraits(isSelected ? .isSelected : .isButton)

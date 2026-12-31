@@ -48,9 +48,10 @@ struct DownloadTaskCell: View {
                 Spacer()
                 Favicon(
                     category: Category(rawValue: downloadZimFile.category) ?? .other,
+                    sized: 20,
                     imageData: downloadZimFile.faviconData,
                     imageURL: downloadZimFile.faviconURL
-                ).frame(height: 20)
+                )
             }
             VStack(alignment: .leading, spacing: 4) {
                 if downloadZimFile.downloadTask?.error != nil {

@@ -94,7 +94,7 @@ struct SplitViewForiPad: View { // swiftlint:disable:this type_body_length
                 case .library:
                     ZimFilesOpened()
                 case .explore:
-                    CategoriesGrid(dismiss: nil)
+                    CategoriesList(dismiss: nil)
                 case .downloads:
                     ZimFilesDownloads(dismiss: nil)
                 case let .settings(scrollToHotspot):
