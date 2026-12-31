@@ -85,25 +85,34 @@
 "library_refresh_time.never" = "هرگز";
 "zim_file_cell.page_count" = "%@ صفحه";
 "zim_file_cell.media_count" = "%@ رسانه";
+// Fuzzy
 "zim_file_missing_indicator.help" = "پروندهٔ ZIM پیدا نشد.";
 "hotspot.action.start_hotspot.title" = "راه‌اندازی نقطهٔ اتصال";
 "hotspot.action.stop_hotspot.title" = "توقف نقطهٔ اتصال";
 "hotspot.settings.port_number" = "شمارهٔ درگاه";
+// Fuzzy
 "hotspot.select_zim_files.message" = "برای راه‌اندازی سرویس نقطهٔ اتصال، پرونده‌های ZIM را انتخاب کنید.";
 "hotspot.settings.recommended_port_range" = "درگاه شبکهٔ مورد استفادهٔ نقطهٔ اتصال باید بین %@ و %@ باشد";
 "hotspot.error.port_already_used_by_another_app_title" = "نقطهٔ اتصال راه‌اندازی نمی‌شود، چون درگاه %@ در حال استفاده است.";
 "hotspot.error.port_already_used_by_another_app_description" = "برای رفع مشکل، برنامه‌ای را که از این درگاه استفاده می‌کند ببندید یا درگاه نقطهٔ اتصال کیویکس را در تنظیمات تغییر دهید.";
+// Fuzzy
 "hotspot.server_full_explanation" = "برای مرور این پرونده‌های ZIM در دستگاه‌های دیگر، مطمئن شوید همهٔ دستگاه‌ها به یک شبکهٔ وای‌فای متصل‌اند یا به نقطهٔ اتصال شخصی شما وصل شده‌اند.";
 "hotspot.server_active_warning" = "نقطهٔ اتصال فقط تا زمانی فعال می‌ماند که برنامه باز باشد و از آن استفاده شود.";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "برای مرور این پرونده‌های ZIM در دستگاه‌های دیگر، مطمئن شوید همهٔ دستگاه‌ها به یک شبکهٔ وای‌فای متصل‌اند.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "برای دیدن جزئیات، یک پروندهٔ ZIM انتخاب کنید";
 "library.zim_file_context.main_page.label" = "صفحهٔ اصلی";
 "library.zim_file_context.random.label" = "صفحهٔ تصادفی";
 "library.zim_file_context.copy_url" = "رونوشت‌برداری از نشانی اینترنتی";
+// Fuzzy
 "zim_file_opened.overlay.no-zim-files-at-all.message" = "هیچ پروندهٔ ZIM پیدا نشد.";
+// Fuzzy
 "zim_file_opened.overlay.no-available-zim-files.message" = "هیچ پروندهٔ ZIM دردسترسی پیدا نشد.";
+// Fuzzy
 "zim_file_opened.overlay.no-missing-zim-files.message" = "هیچ پروندهٔ ZIM گمشده‌ای پیدا نشد.";
 "zim_file_opened.toolbar.open.title" = "بازکردن…";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "بازکردن پروندهٔ ZIM";
 "zim_file_opened.toolbar.filter.show_all" = "نمایش همه";
 "zim_file_opened.toolbar.filter.show_only_available" = "فقط نمایش موارد دردسترس";
@@ -111,6 +120,7 @@
 "zim_file_opened.toolbar.sort_by.name" = "مرتب‌سازی بر پایهٔ نام";
 "zim_file_opened.toolbar.sort_by.size" = "مرتب‌سازی بر پایهٔ اندازه";
 "zim_file_catalog.fetching.message" = "در حال دریافت فهرست محتوا…";
+// Fuzzy
 "zim_file_category.section.empty.message" = "هیچ پروندهٔ ZIM در این رده وجود ندارد.";
 "zim_file_downloads.overlay.empty.message" = "هیچ وظیفهٔ بارگیری وجود ندارد";
 "zim_file.list.name.text" = "نام";
@@ -123,11 +133,15 @@
 "zim_file.action.reveal_in_finder.title" = "نمایش در Finder";
 "zim_file.action.toggle_cellular" = "بارگیری با اینترنت همراه";
 "zim_file.action.unlink.title" = "قطع پیوند";
+// Fuzzy
 "zim_file.action.unlink.message" = "همهٔ صفحه‌های نشانک‌گذاری‌شدهٔ مرتبط با این پروندهٔ ZIM حذف می‌شوند، اما خود پرونده در جای خود باقی می‌ماند.";
+// Fuzzy
 "zim_file.action.unlink.multi_title" = "لغو پیوند %@ پروندهٔ ZIM";
+// Fuzzy
 "zim_file.action.unlink.multi_message" = "همهٔ صفحه‌های نشانک‌گذاری‌شدهٔ مرتبط با این %@ پروندهٔ ZIM حذف می‌شوند، اما پرونده‌های اصلی در جای خود باقی می‌مانند.";
 "zim_file.action.unlink.button.title" = "لغو پیوند";
 "zim_file.action.delete.title" = "حذف";
+// Fuzzy
 "zim_file.action.delete.message" = "پروندهٔ ZIM و همهٔ صفحه‌های نشانک‌گذاری‌شدهٔ مرتبط با آن حذف می‌شوند.";
 "zim_file.action.delete.button.title" = "حذف";
 "zim_file.action.download.title" = "بارگیری";
@@ -158,8 +172,10 @@
 "zim_file.download_task.action.pause" = "توقف موقت";
 "zim_file.download_task.action.downloading" = "در حال بارگیری…";
 "zim_file.download_task.action.resume" = "ازسرگیری";
+// Fuzzy
 "service_worker_warning.label.description" = "پرونده‌های ZIM که به Service Worker نیاز دارند پشتیبانی نمی‌شوند.";
 "multi.zim_files_selected.sidebar_title" = "انتخاب‌شده";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "پرونده‌های ZIM";
 "theme_settings.title" = "پوسته";
 "theme_settings.option.dark" = "تیره";
@@ -184,6 +200,7 @@
 "catalog_settings.auto_refresh.toggle" = "تازه‌سازی خودکار";
 "catalog_settings.header.text" = "فهرست محتوا";
 "catalog_settings.footer.text" = "با فعال‌کردن این گزینه، فهرست محتوای کتابخانه هنگام قدیمی‌شدن به‌طور خودکار تازه می‌شود.";
+// Fuzzy
 "backup_settings.toggle.title" = "گنجاندن پرونده‌های ZIM در نسخهٔ پشتیبان";
 "backup_settings.header.text" = "نسخهٔ پشتیبان";
 "backup_settings.footer.text" = "شامل پرونده‌هایی که مستقیماً در محل خود باز شده‌اند نمی‌شود.";
@@ -220,6 +237,7 @@
 "download_mac_folder.error.save_failed" = "تنظیم پوشهٔ بارگیری ممکن نشد. دوباره تلاش کنید.";
 "bookmark.navigation.title" = "نشانک‌ها";
 "bookmark.overlay.empty.title" = "هیچ نشانکی وجود ندارد";
+// Fuzzy
 "search_result.zimfile.empty.message" = "هیچ پروندهٔ ZIM باز نیست";
 "search_result.zimfile.no_result.message" = "نتیجه‌ای یافت نشد";
 "search_result.zimfile.voice_over_count" = "نتایج یافت‌شده: %@";
@@ -289,6 +307,7 @@
 "payment.error.description" = "در پرداخت شما مشکلی رخ داده است. لطفاً دوباره تلاش کنید.";
 "payment.error_already_subscribed.title" = "شما از قبل کمک مالی ماهانه دارید";
 "payment.error_already_subscribed.description" = "برای به‌روزرسانی آن، دستورالعمل‌های رایانامه‌ای را که پیش‌تر فرستادیم دنبال کنید.";
+// Fuzzy
 "payment.donation_reason.title" = "کمک کنید کیویکس و پرونده‌های ZIM را به‌روز نگه داریم.";
 "payment.donation_cell.description" = "بدون تبلیغات و ردیاب؛ تأمین مالی از راه کمک‌های مردمی";
 "payment.donation_is_encrypted" = "کمک مالی شما با قابلیت امنیتی داخلی اپل رمزگذاری می‌شود.";

@@ -73,6 +73,7 @@
 "flavor_tag.help.mini" = "naanị obere akụkụ nke ederede dị, ma eleghị anya ngalaba nke mbụ";
 "library_refresh_time.last" = "Ugbu a";
 "library_refresh_time.never" = "Ọ dịghị mgbe";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Zim faịlụ na-efu efu.";
 // Fuzzy
 "library.zim_file_details.side_panel.message" = "Họrọ faịlụ zim ka ịhụ nkọwa ihe ndị ozọ";
@@ -123,6 +124,7 @@
 "zim_file.download_task.action.pause" = "Akwụsịla";
 "zim_file.download_task.action.downloading" = "Na-ebudata...";
 "zim_file.download_task.action.resume" = "malite";
+// Fuzzy
 "service_worker_warning.label.description" = "Zim Failụ nke chọrọ ndị ọrụ enweghị mkwado.";
 "reading_settings.zoom.title" = "Peeji nke Zoom";
 "reading_settings.zoom.reset.button" = "gbazigharịa";

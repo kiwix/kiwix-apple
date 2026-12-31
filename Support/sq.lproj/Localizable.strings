@@ -74,14 +74,18 @@
 "flavor_tag.help.mini" = "është i gatshëm vetëm një nëngrup i tekstit, me gjasa ndarja e parë";
 "library_refresh_time.last" = "Mu Tani";
 "library_refresh_time.never" = "Kurrë";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Mungon kartelë ZIM.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Që të shihni hollësi, përzgjidhni një kartelë ZIM";
 "library.zim_file_context.main_page.label" = "Faqja Kryesore";
 "library.zim_file_context.random.label" = "Faqe Kuturu";
 "library.zim_file_context.copy_url" = "Kopjo URL-në";
 "zim_file_opened.toolbar.open.title" = "Hapni…";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Hapni një kartelë Zim";
 "zim_file_catalog.fetching.message" = "Po Sillet Katalog…";
+// Fuzzy
 "zim_file_category.section.empty.message" = "S’ka kartelë ZIM nën këtë kategori.";
 "zim_file_downloads.overlay.empty.message" = "S’ka akte shkarkimi";
 "zim_file.list.name.text" = "Emër";
@@ -122,6 +126,7 @@
 "zim_file.download_task.action.pause" = "Ndale";
 "zim_file.download_task.action.downloading" = "Po shkarkohet…";
 "zim_file.download_task.action.resume" = "Rimerre";
+// Fuzzy
 "service_worker_warning.label.description" = "Nuk mbulohen kartela Zim që duan doemos <em>service workers</em>.";
 "reading_settings.zoom.title" = "Zmadhim/zvogëlim pamjeje faqeje";
 "reading_settings.external_link.title" = "Lidhje e Jashtme";
@@ -140,6 +145,7 @@
 "catalog_settings.auto_refresh.toggle" = "Vetërifreskoje";
 "catalog_settings.header.text" = "Katalog";
 "catalog_settings.footer.text" = "Kur aktivizohet, katalogu i bibliotekës do të rifreskohet vetvetiu, kur vjetrohet.";
+// Fuzzy
 "backup_settings.toggle.title" = "Përfshi në kopjeruajtje kartela ZIM";
 "backup_settings.header.text" = "Kopjeruajtje";
 "backup_settings.footer.text" = "Nuk aplikohet mbi kartela të hapura në vend.";
@@ -168,6 +174,7 @@
 "settings.about.button.license" = "GNU General Public License v3";
 "bookmark.navigation.title" = "Faqerojtës";
 "bookmark.overlay.empty.title" = "S’ka faqerojtës";
+// Fuzzy
 "search_result.zimfile.empty.message" = "S’ka kartelë ZIM të hapur";
 "search_result.zimfile.no_result.message" = "S’ka përfundime";
 "search_result.sidebar.button.remove" = "Hiqe";

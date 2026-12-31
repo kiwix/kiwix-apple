@@ -71,19 +71,25 @@
 "flavor_tag.help.no_pic" = "більшість зображень було видалено";
 "library_refresh_time.last" = "Щойно";
 "library_refresh_time.never" = "Ніколи";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Файл Zim відсутній.";
 "hotspot.action.start_hotspot.title" = "Запустити точку доступу";
 "hotspot.action.stop_hotspot.title" = "Зупинити точку доступу";
 "hotspot.settings.port_number" = "Номер порту";
+// Fuzzy
 "hotspot.server_full_explanation" = "Щоб переглядати ці ZIM-файли на інших пристроях, переконайтеся, що всі пристрої підключені до однієї мережі WiFi або до вашої особистої точки доступу.";
 "hotspot.server_active_warning" = "Точка доступу залишається активною лише тоді, коли застосунок відкритий та використовується.";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "Щоб переглядати ZIM-файли на інших пристроях, переконайтеся, що всі пристрої підключені до однієї мережі WiFi.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Оберіть файл ZIM, щоб побачити деталі";
 "library.zim_file_context.main_page.label" = "Головна сторінка";
 "library.zim_file_context.random.label" = "Випадкова сторінка";
 "library.zim_file_context.copy_url" = "Скопіювати URL";
 "zim_file_opened.toolbar.open.title" = "Відкрити...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Відкрити файл ZIM";
+// Fuzzy
 "zim_file_category.section.empty.message" = "У цій категорії немає файлу ZIM.";
 "zim_file_downloads.overlay.empty.message" = "Немає завдань завантаження";
 "zim_file.list.name.text" = "Назва";
@@ -123,6 +129,7 @@
 "zim_file.download_task.action.pause" = "Призупинити";
 "zim_file.download_task.action.downloading" = "Завантаження…";
 "zim_file.download_task.action.resume" = "Продовжити";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "ZIM-файли";
 "theme_settings.title" = "Тема";
 "theme_settings.option.dark" = "Темна";
@@ -147,6 +154,7 @@
 "catalog_settings.auto_refresh.toggle" = "Автоматичне оновлення";
 "catalog_settings.header.text" = "Каталог";
 "catalog_settings.footer.text" = "Коли ввімкнено, каталог бібліотеки оновлюватиметься автоматично, якщо він застарів.";
+// Fuzzy
 "backup_settings.toggle.title" = "Включати файли ZIM у резервну копію";
 "backup_settings.header.text" = "Резервне копіювання";
 "settings.miscellaneous.title" = "Різне";
@@ -174,6 +182,7 @@
 "settings.about.button.license" = "Загальна громадська ліцензія GNU v3";
 "bookmark.navigation.title" = "Закладки";
 "bookmark.overlay.empty.title" = "Немає закладок";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Немає відкритого файлу ZIM";
 "search_result.zimfile.no_result.message" = "Немає результатів";
 "search_result.sidebar.button.remove" = "Видалити";

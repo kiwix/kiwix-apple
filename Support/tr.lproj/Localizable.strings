@@ -86,25 +86,34 @@
 "library_refresh_time.never" = "Asla";
 "zim_file_cell.page_count" = "%@ sayfa";
 "zim_file_cell.media_count" = "%@ medya";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Zim dosyası eksik.";
 "hotspot.action.start_hotspot.title" = "Paylaşım/Hotspot Başlat";
 "hotspot.action.stop_hotspot.title" = "Paylaşım/Hotspot durdur";
 "hotspot.settings.port_number" = "Port numarası";
+// Fuzzy
 "hotspot.select_zim_files.message" = "Paylaşım hizmetinizi başlatmak için ZIM dosyalarını seçin.";
 "hotspot.settings.recommended_port_range" = "Paylaşım tarafından kullanılan ağ bağlantı noktası (port) %@ ile %@ arasında olmalıdır.";
 "hotspot.error.port_already_used_by_another_app_title" = "Paylaşım %@ port’u kullanıldığı için başlatılamıyor.";
 "hotspot.error.port_already_used_by_another_app_description" = "Bunu düzeltmek için, ilgili uygulamayı kapatın veya ayarlardan Kiwix paylaşım port’unu değiştirin.";
+// Fuzzy
 "hotspot.server_full_explanation" = "Bu ZIM dosyalarına diğer cihazlarda erişebilmek için, tüm cihazların ya aynı WiFi ağında veya kişisel erişim noktanızla bağlantılı olduğundan emin olun.";
 "hotspot.server_active_warning" = "Paylaşım yalnızca uygulama açık ve kullanımdayken aktif kalır.";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "Bu ZIM dosyalarına diğer cihazlardan erişebilmek için tüm cihazların aynı Wi-Fi ağına bağlı olduğundan emin olun.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Ayrıntıları görmek için bir ZIM dosyası seçin";
 "library.zim_file_context.main_page.label" = "Ana Sayfa";
 "library.zim_file_context.random.label" = "Rastgele Sayfa";
 "library.zim_file_context.copy_url" = "URL'yi kopyala";
+// Fuzzy
 "zim_file_opened.overlay.no-zim-files-at-all.message" = "ZIM dosyası bulunamadı.";
+// Fuzzy
 "zim_file_opened.overlay.no-available-zim-files.message" = "Kullanılabilir ZIM dosyası bulunamadı.";
+// Fuzzy
 "zim_file_opened.overlay.no-missing-zim-files.message" = "Eksik ZIM dosyası bulunamadı.";
 "zim_file_opened.toolbar.open.title" = "Aç...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Bir ZIM dosyası aç";
 "zim_file_opened.toolbar.filter.show_all" = "Tümünü göster";
 "zim_file_opened.toolbar.filter.show_only_available" = "Yalnızca mevcut olanları göster";
@@ -112,6 +121,7 @@
 "zim_file_opened.toolbar.sort_by.name" = "İsme göre sırala";
 "zim_file_opened.toolbar.sort_by.size" = "Boyuta göre sırala";
 "zim_file_catalog.fetching.message" = "Katalog yükleniyor...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "Bu kategori altında ZIM dosyası yok.";
 "zim_file_downloads.overlay.empty.message" = "İndirme görevi yok";
 "zim_file.list.name.text" = "Ad";
@@ -124,11 +134,15 @@
 "zim_file.action.reveal_in_finder.title" = "Finder'da Göster";
 "zim_file.action.toggle_cellular" = "Hücresel kullanarak indirme";
 "zim_file.action.unlink.title" = "Bağlantıyı Kaldır";
+// Fuzzy
 "zim_file.action.unlink.message" = "Bu ZIM dosyasına bağlı tüm yer imli sayfalar silinecek, ancak özgün dosyalar yerinde kalacak.";
+// Fuzzy
 "zim_file.action.unlink.multi_title" = "%@ ZIM dosyasının bağlantısını kes";
+// Fuzzy
 "zim_file.action.unlink.multi_message" = "Bu %@ ZIM dosyasına bağlı tüm yer imli sayfalar silinecek, ancak özgün dosyalar yerinde kalacak.";
 "zim_file.action.unlink.button.title" = "Bağlantıyı Kaldır";
 "zim_file.action.delete.title" = "Sil";
+// Fuzzy
 "zim_file.action.delete.message" = "ZIM dosyası ve bu ZIM dosyasına bağlı yer imlerine eklenmiş tüm makaleler silinecektir.";
 "zim_file.action.delete.button.title" = "Sil";
 "zim_file.action.download.title" = "İndir";
@@ -159,8 +173,10 @@
 "zim_file.download_task.action.pause" = "Duraklat";
 "zim_file.download_task.action.downloading" = "Yükleniyor...";
 "zim_file.download_task.action.resume" = "Devam et";
+// Fuzzy
 "service_worker_warning.label.description" = "Servis çalışanlarını gerektiren Zim dosyaları desteklenmez.";
 "multi.zim_files_selected.sidebar_title" = "Seçili";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "ZIM dosyaları";
 "theme_settings.title" = "Tema";
 "theme_settings.option.dark" = "Koyu";
@@ -185,6 +201,7 @@
 "catalog_settings.auto_refresh.toggle" = "Otomatik yenileme";
 "catalog_settings.header.text" = "Katalog";
 "catalog_settings.footer.text" = "Etkinleştirildiğinde kütüphane kataloğu güncelliğini yitirdiğinde otomatik olarak yenilenecektir.";
+// Fuzzy
 "backup_settings.toggle.title" = "ZIM dosyalarını yedeklemeye dahil et";
 "backup_settings.header.text" = "Yedek";
 "backup_settings.footer.text" = "Yerinde açılan dosyalar için geçerli değildir.";
@@ -221,6 +238,7 @@
 "download_mac_folder.error.save_failed" = "İndirme klasörü ayarlanamadı. Tekrar deneyin.";
 "bookmark.navigation.title" = "Yer İşaretleri";
 "bookmark.overlay.empty.title" = "Yer işareti yok";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Açık ZIM dosyası yok";
 "search_result.zimfile.no_result.message" = "Sonuç yok";
 "search_result.zimfile.voice_over_count" = "%@ eşleşme";
@@ -288,6 +306,7 @@
 "payment.error.description" = "Ödemenizde bir sorun oluştu. Lütfen tekrar deneyin.";
 "payment.error_already_subscribed.title" = "Zaten aylık bağış emriniz var.";
 "payment.error_already_subscribed.description" = "Daha önce gönderdiğimiz e-postadaki talimatları kullanarak güncelleyebilirsiniz.";
+// Fuzzy
 "payment.donation_reason.title" = "Kiwix ve ZIM dosyalarını güncel tutmamıza yardımcı olun.";
 "payment.donation_cell.description" = "Reklam yok, takip yok, bağışlarla finanse.";
 "payment.donation_is_encrypted" = "Bağışınız Apple'ın yerleşik güvenlik sistemiyle şifrelidir.";

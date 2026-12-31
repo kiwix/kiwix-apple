@@ -91,6 +91,7 @@
 "flavor_tag.help.mini" = "na voljo je samo del besedila, verjetno prvi razdelek";
 "library_refresh_time.last" = "Pravkar";
 "library_refresh_time.never" = "Nikoli";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Datoteka Zim manjka.";
 "hotspot.action.start_hotspot.title" = "Začni dostopno točko";
 "hotspot.action.stop_hotspot.title" = "Ustavi dostopno točko";
@@ -98,17 +99,24 @@
 "hotspot.settings.recommended_port_range" = "Omrežna vrata, ki jih uporablja dostopna točka, morajo biti med %@ in %@";
 "hotspot.error.port_already_used_by_another_app_title" = "Dostopna točka se ne more zagnati, ker so vrata %@ v uporabi.";
 "hotspot.error.port_already_used_by_another_app_description" = "Če želite to odpraviti, zaprite aplikacijo, ki jih uporablja, ali spremenite vrata dostopne točke Kiwix v nastavitvah.";
+// Fuzzy
 "hotspot.server_full_explanation" = "Če želite brskati po teh datotekah ZIM na drugih napravah, zagotovite, da so vse naprave povezane v istem omrežju WiFi ali pa povezane z vašo osebno dostopno točko.";
 "hotspot.server_active_warning" = "Dostopna točka ostane aktivna samo, ko je aplikacija odprta in v uporabi.";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "Če želite brskati po teh datotekah ZIM na drugih napravah, zagotovite, da so vse naprave povezane v isto omrežje Wi-Fi.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Izberite datoteko ZIM za ogled podrobnosti";
 "library.zim_file_context.main_page.label" = "Glavna stran";
 "library.zim_file_context.random.label" = "Naključna stran";
 "library.zim_file_context.copy_url" = "Kopiraj URL";
+// Fuzzy
 "zim_file_opened.overlay.no-zim-files-at-all.message" = "Ni najdenih datotek ZIM.";
+// Fuzzy
 "zim_file_opened.overlay.no-available-zim-files.message" = "Ni najdenih razpoložljivih datotek ZIM.";
+// Fuzzy
 "zim_file_opened.overlay.no-missing-zim-files.message" = "Ni najdenih manjkajočih datotek ZIM.";
 "zim_file_opened.toolbar.open.title" = "Odpri ...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Odpri datoteko ZIM";
 "zim_file_opened.toolbar.filter.show_all" = "Prikaži vse";
 "zim_file_opened.toolbar.filter.show_only_available" = "Prikaži samo razpoložljive";
@@ -116,6 +124,7 @@
 "zim_file_opened.toolbar.sort_by.name" = "Razvrsti po imenu";
 "zim_file_opened.toolbar.sort_by.size" = "Razvrsti po velikosti";
 "zim_file_catalog.fetching.message" = "Pridobivanje kataloga ...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "V tej kategoriji ni datoteke ZIM.";
 "zim_file_downloads.overlay.empty.message" = "Ni opravil prenosa";
 "zim_file.list.name.text" = "Ime";
@@ -129,6 +138,7 @@
 "zim_file.action.unlink.title" = "Odstrani povezavo";
 // Fuzzy
 "zim_file.action.unlink.message" = "Vsi označeni članki, povezani s to datoteko ZIM, bodo izbrisani, vendar bo izvorna datoteka ostala na mestu.";
+// Fuzzy
 "zim_file.action.unlink.multi_title" = "Prekini povezavo z datotekami %@ ZIM";
 // Fuzzy
 "zim_file.action.unlink.multi_message" = "Vsi zaznamovani članki, povezani s temi %@ datotekami ZIM, bodo izbrisani, vendar bodo izvorne datoteke ostale shranjene.";
@@ -166,8 +176,10 @@
 "zim_file.download_task.action.pause" = "Premor";
 "zim_file.download_task.action.downloading" = "Prenos ...";
 "zim_file.download_task.action.resume" = "Nadaljuj";
+// Fuzzy
 "service_worker_warning.label.description" = "Datuteke Zim, ki potrebujejo Service Worker, niso podprte.";
 "multi.zim_files_selected.sidebar_title" = "Izbrano";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "Datoteke ZIM";
 "theme_settings.title" = "Tema";
 "theme_settings.option.dark" = "Temna";
@@ -192,6 +204,7 @@
 "catalog_settings.auto_refresh.toggle" = "Samodejno osveževanje";
 "catalog_settings.header.text" = "Katalog";
 "catalog_settings.footer.text" = "Če je omogočeno, se bo knjižnični katalog samodejno osvežil, ko bo zastarel.";
+// Fuzzy
 "backup_settings.toggle.title" = "V varnostno kopijo vključi datoteko ZIM";
 "backup_settings.header.text" = "Varnostna kopija";
 "backup_settings.footer.text" = "Ne uporablja se za neposredno odprte datoteke.";
@@ -228,6 +241,7 @@
 "download_mac_folder.error.save_failed" = "Mape za prenos ni bilo mogoče nastaviti. Poskusite znova.";
 "bookmark.navigation.title" = "Zaznamki";
 "bookmark.overlay.empty.title" = "Ni zaznamkov";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Ni odprte datoteke ZIM";
 "search_result.zimfile.no_result.message" = "Ni zadetkov";
 "search_result.sidebar.button.remove" = "Odstrani";

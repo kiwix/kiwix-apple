@@ -86,25 +86,34 @@
 "library_refresh_time.never" = "کݙاہیں وی کائناں";
 "zim_file_cell.page_count" = "%@ صفحے";
 "zim_file_cell.media_count" = "%@ میڈیا";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Zim فائل غائب ہے۔";
 "hotspot.action.start_hotspot.title" = "ہاٹ اسپاٹ شروع کرو";
 "hotspot.action.stop_hotspot.title" = "ہاٹ اسپاٹ روکو";
 "hotspot.settings.port_number" = "پورٹ نمبر";
+// Fuzzy
 "hotspot.select_zim_files.message" = "اپݨی ہاٹ اسپاٹ سروس شروع کرݨ کیتے ZIM فائلاں چݨو۔";
 "hotspot.settings.recommended_port_range" = "ہاٹ اسپاٹ ولوں ورتیا ڳیا نیٹ ورک پورٹ %@ تے %@ دے درمیان ہووݨا چاہیدا ہے";
 "hotspot.error.port_already_used_by_another_app_title" = "ہاٹ اسپاٹ شروع کائنی تھی سڳدا کیوں جو پورٹ %@ ورت وچ ہے۔";
 "hotspot.error.port_already_used_by_another_app_description" = "ایہ ٹھیک کرݨ کیتے، اینکوں ورتݨ آلی ایپ بند کرو یا سیٹنگز وچ Kiwix ہاٹ اسپاٹ پورٹ بدلو۔";
+// Fuzzy
 "hotspot.server_full_explanation" = "ٻئے آلےآں تے ایہ ZIM فائلاں ݙیکھݨ کیتے، پک کرو جو سارے آلے یا تاں ہکو WiFi نیٹ ورک تے ہن یا تہاݙے ذاتی ہاٹ اسپاٹ نال جڑے ہوئے ہن۔";
 "hotspot.server_active_warning" = "ہاٹ اسپاٹ صرف اوں ویلے فعال رہندا ہے جݙاں ایپ کھلی ہووے تے ورت وچ ہووے۔";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "ٻئے آلےآں تے ایہ ZIM فائلاں ݙیکھݨ کیتے، پک کرو جو سارے آلے ہکو WiFi نیٹ ورک تے ہن۔";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "تفصیل ݙیکھݨ کیتے ZIM فائل چݨو";
 "library.zim_file_context.main_page.label" = "پہلا پرت";
 "library.zim_file_context.random.label" = "بے ترتیب صفحہ";
 "library.zim_file_context.copy_url" = "URL نقل کرو";
+// Fuzzy
 "zim_file_opened.overlay.no-zim-files-at-all.message" = "کوئی ZIM فائلاں کائنی ملیاں۔";
+// Fuzzy
 "zim_file_opened.overlay.no-available-zim-files.message" = "کوئی دستیاب ZIM فائلاں کائنی ملیاں۔";
+// Fuzzy
 "zim_file_opened.overlay.no-missing-zim-files.message" = "کوئی غائب ZIM فائلاں کائنی ملیاں۔";
 "zim_file_opened.toolbar.open.title" = "کھولو۔۔۔";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "ZIM فائل کھولو";
 "zim_file_opened.toolbar.filter.show_all" = "سارے ݙیکھاؤ";
 "zim_file_opened.toolbar.filter.show_only_available" = "صرف دستیاب ݙیکھاؤ";
@@ -112,6 +121,7 @@
 "zim_file_opened.toolbar.sort_by.name" = "ناں نال ترتیب ݙیو";
 "zim_file_opened.toolbar.sort_by.size" = "سائز نال ترتیب ݙیو";
 "zim_file_catalog.fetching.message" = "کیٹلاگ گھندے پئے ہاں ...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "ایں قسم وچ کوئی ZIM فائل کائنی۔";
 "zim_file_downloads.overlay.empty.message" = "کوئی ڈاؤن لوڈ کم کائنی";
 "zim_file.list.name.text" = "ناں";
@@ -124,11 +134,15 @@
 "zim_file.action.reveal_in_finder.title" = "Finder وچ ݙیکھاؤ";
 "zim_file.action.toggle_cellular" = "موبائل نیٹ ورک نال ڈاؤن لوڈ کرو";
 "zim_file.action.unlink.title" = "لنک ختم کرو";
+// Fuzzy
 "zim_file.action.unlink.message" = "ایں ZIM فائل نال جڑے سارے بک مارک صفحے حذف تھی ویسن، پر اصل فائل اپݨی جاء رہسی۔";
+// Fuzzy
 "zim_file.action.unlink.multi_title" = "%@ ZIM فائلاں دا لنک ختم کرو";
+// Fuzzy
 "zim_file.action.unlink.multi_message" = "انہاں %@ ZIM فائلاں نال جڑے سارے بک مارک صفحے حذف تھی ویسن، پر اصل فائلاں اپݨی جاء رہسن۔";
 "zim_file.action.unlink.button.title" = "لنک ختم کرو";
 "zim_file.action.delete.title" = "مٹاؤ";
+// Fuzzy
 "zim_file.action.delete.message" = "ZIM فائل تے ایں ZIM فائل نال جڑے سارے بک مارک صفحے حذف تھی ویسن۔";
 "zim_file.action.delete.button.title" = "مٹاؤ";
 "zim_file.action.download.title" = "ڈاؤن لوڈ";
@@ -161,8 +175,10 @@
 "zim_file.download_task.action.pause" = "اجھکو";
 "zim_file.download_task.action.downloading" = "ڈاؤن لوڈ تھیندا پئے...";
 "zim_file.download_task.action.resume" = "ولدا شروع کرو";
+// Fuzzy
 "service_worker_warning.label.description" = "سروس ورکرز چاہݨ آلیاں Zim فائلاں دی مدد کائنی کیتی ویندی۔";
 "multi.zim_files_selected.sidebar_title" = "چݨا ہویا";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "ZIM فائلاں";
 "theme_settings.title" = "تھیم";
 "theme_settings.option.dark" = "ڳوڑھا";
@@ -187,6 +203,7 @@
 "catalog_settings.auto_refresh.toggle" = "خود تازہ کاری";
 "catalog_settings.header.text" = "کیٹا لاگ";
 "catalog_settings.footer.text" = "آن ہووݨ تے، لائبریری کیٹلاگ پراݨا تھیوݨ تے خود بخود تازہ تھی ویسی۔";
+// Fuzzy
 "backup_settings.toggle.title" = "بیک اپ وچ ZIM فائلاں شامل کرو";
 "backup_settings.header.text" = "بیک اپ";
 "backup_settings.footer.text" = "اپݨی جاء کھولیاں فائلاں تے لاگو کائنی تھیندا۔";
@@ -223,6 +240,7 @@
 "download_mac_folder.error.save_failed" = "ڈاؤن لوڈ فولڈر سیٹ کائنی تھی سڳیا۔ ولا کوشش کرو۔";
 "bookmark.navigation.title" = "نشانیاں";
 "bookmark.overlay.empty.title" = "کوئی نشانیاں کائنی";
+// Fuzzy
 "search_result.zimfile.empty.message" = "کوئی کھلی ZIM فائل کائنی";
 "search_result.zimfile.no_result.message" = "کوئی نتیجہ کائنی";
 "search_result.zimfile.voice_over_count" = "ملے نتیجے: %@";
@@ -290,6 +308,7 @@
 "payment.error.description" = "تہاݙی ادائیگی وچ مسئلہ تھیا ہے۔ مہربانی کر کے ولا کوشش کرو۔";
 "payment.error_already_subscribed.title" = "تہاݙا پہلے ای مہینہ وار عطیہ ہے";
 "payment.error_already_subscribed.description" = "اینکوں اپ ڈیٹ کرݨ کیتے پہلے بھیڄی ڳئی ای میل دیاں ہدایتاں ورتو۔";
+// Fuzzy
 "payment.donation_reason.title" = "Kiwix تے ZIM فائلاں اپ ڈیٹ رکھݨ وچ ساݙی مدد کرو۔";
 "payment.donation_cell.description" = "کوئی اشتہار کائنی، کوئی ٹریکر کائنی، عطیات نال چلدا ہے";
 "payment.donation_is_encrypted" = "تہاݙا عطیہ Apple دی اندرونی حفاظت نال خفیہ ہے۔";

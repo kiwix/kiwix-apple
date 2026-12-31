@@ -58,12 +58,15 @@
 "flavor_tag.help.no_pic" = "lamet eo bet darn vrasañ ar skeudennoù";
 "library_refresh_time.last" = "Nevez zo";
 "library_refresh_time.never" = "James";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Ar restr ZIM a vank.";
 "library.zim_file_context.main_page.label" = "Degemer";
 "library.zim_file_context.random.label" = "Pajenn dre zegouezh";
 "library.zim_file_context.copy_url" = "Eilañ an URL";
 "zim_file_opened.toolbar.open.title" = "Digeriñ...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Digeriñ ur restr ZIM";
+// Fuzzy
 "zim_file_category.section.empty.message" = "Restr ZIM ebet er rummad-mañ.";
 "zim_file.list.name.text" = "Anv";
 "zim_file.list.description.text" = "Deskrivadur";
@@ -120,6 +123,7 @@
 "settings.about.button.license" = "Aotre-implijout foran hollek GNU v2.0";
 "bookmark.navigation.title" = "Sinedoù";
 "bookmark.overlay.empty.title" = "Sined ebet";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Restr ZIM digor ebet";
 "search_result.zimfile.no_result.message" = "Disoc’h ebet";
 "search_result.sidebar.button.remove" = "Dilemel";

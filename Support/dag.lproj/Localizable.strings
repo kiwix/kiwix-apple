@@ -66,6 +66,7 @@
 "flavor_tag.help.mini" = "Sabbu ŋɔ bela koŋko nyɛ din be ni, di yi pa shɛli tuuli yaɣili";
 "library_refresh_time.last" = "Kulla saha ŋɔ";
 "library_refresh_time.never" = "Abada";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Zim fasara nyɛla din kani.";
 // Fuzzy
 "library.zim_file_details.side_panel.message" = "Piimi zim fasara n- nya bayana";
@@ -73,7 +74,9 @@
 "library.zim_file_context.random.label" = "Gahim piigi yaɣili";
 "library.zim_file_context.copy_url" = "Yaai URL";
 "zim_file_opened.toolbar.open.title" = "Yooi...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Yoomi zim fasara";
+// Fuzzy
 "zim_file_category.section.empty.message" = "Zim fasara kani pubu ŋɔ ni.";
 "zim_file_downloads.overlay.empty.message" = "Deebu tuma nima kani";
 "zim_file.list.name.text" = "Yuli";
@@ -113,6 +116,7 @@
 "zim_file.download_task.action.pause" = "Zanibu";
 "zim_file.download_task.action.downloading" = "Deebu...";
 "zim_file.download_task.action.resume" = "Tuɣili";
+// Fuzzy
 "service_worker_warning.label.description" = "Zim fasara nima din bɔri saandi tum tumdiba bi saɣi n-ti";
 "reading_settings.zoom.title" = "Yaɣili zoom";
 "reading_settings.zoom.reset.button" = "Labi'niŋ";
@@ -133,6 +137,7 @@
 "catalog_settings.auto_refresh.toggle" = "Toli kahigibu";
 "catalog_settings.header.text" = "Yuya pii doli taba";
 "catalog_settings.footer.text" = "A yi niŋ, karimbu shee yuya pii doli taba nyɛla din yɛn kahigi di toli.";
+// Fuzzy
 "backup_settings.toggle.title" = "Pahimi zim fasara nima yaabu";
 "backup_settings.header.text" = "Yaabu";
 "backup_settings.footer.text" = "Di bi niŋdi n-tiri fasara shɛŋa yooi.";
@@ -155,6 +160,7 @@
 "settings.about.source.title" = "Kundivihira";
 "bookmark.navigation.title" = "Buku'dalima";
 "bookmark.overlay.empty.title" = "Buku'dalima kani";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Zim fasara din yooi kani";
 "search_result.zimfile.no_result.message" = "Labisigu kani";
 "search_result.sidebar.button.remove" = "Yihi";

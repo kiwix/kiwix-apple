@@ -71,17 +71,17 @@
 "library.zim_file_context.main_page.label" = "Haaptsäit";
 "library.zim_file_context.random.label" = "Zoufälleg Säit";
 "library.zim_file_context.copy_url" = "URL kopéieren";
-"zim_file_opened.overlay.no-zim-files-at-all.message" = "Keng ZIM-Fichiere fonnt.";
-"zim_file_opened.overlay.no-available-zim-files.message" = "Keng disponibel ZIM-Fichiere fonnt.";
-"zim_file_opened.overlay.no-missing-zim-files.message" = "Keng feelend ZIM-Fichiere fonnt.";
+"zim_file_opened.overlay.no-zim-files-at-all.message" = "Keng Bicher fonnt.";
+"zim_file_opened.overlay.no-available-zim-files.message" = "Keng disponibel Bicher fonnt.";
+"zim_file_opened.overlay.no-missing-zim-files.message" = "Keng feelend Bicher fonnt.";
 "zim_file_opened.toolbar.open.title" = "Opmaachen...";
-"zim_file_opened.toolbar.open.help" = "ZIM-Fichier opmaachen";
+"zim_file_opened.toolbar.open.help" = "E Buch opmaachen";
 "zim_file_opened.toolbar.filter.show_all" = "All weisen";
 "zim_file_opened.toolbar.filter.show_only_available" = "Nëmmen déi disponibel weisen";
 "zim_file_opened.toolbar.filter.show_only_missing" = "Nëmmen déi feelend weisen";
 "zim_file_opened.toolbar.sort_by.name" = "Nom Numm sortéieren";
 "zim_file_opened.toolbar.sort_by.size" = "No der Gréisst sortéieren";
-"zim_file_category.section.empty.message" = "Keen ZIM-Fichier an dëser Kategorie.";
+"zim_file_category.section.empty.message" = "Kee Buch an dëser Kategorie.";
 "zim_file.list.name.text" = "Numm";
 "zim_file.list.description.text" = "Beschreiwung";
 "zim_file.list.actions.text" = "Aktiounen";
@@ -108,7 +108,7 @@
 "zim_file.download_task.action.pause" = "Pauséieren";
 "zim_file.download_task.action.downloading" = "Eroflueden...";
 "zim_file.download_task.action.resume" = "Virufueren";
-"multi.zim_files_selected.description_count" = "ZIM-Fichieren";
+"multi.zim_files_selected.description_count" = "Bicher";
 "theme_settings.title" = "Faarfscheema";
 "theme_settings.option.dark" = "Däischter";
 "theme_settings.option.light" = "Hell";
@@ -146,6 +146,8 @@
 "download_mac_folder.error.not_writable" = "Dir hutt net d'Berechtegung, fir Fichieren hei ze späicheren.";
 "bookmark.navigation.title" = "Lieszeechen";
 "bookmark.overlay.empty.title" = "Keng Lieszeechen";
+// Fuzzy
+"search_result.zimfile.empty.message" = "Keng opgemaach";
 "search_result.zimfile.no_result.message" = "Keng Resultater";
 "search_result.sidebar.button.remove" = "Ewechhuelen";
 "search_result.header.text" = "Rezent gesicht";
@@ -194,7 +196,7 @@
 "payment.support_fallback_message" = "Et deet eis leed, mee Apple Pay gëtt vun Ärem Apparat net ënnerstëtzt.";
 "payment.success.title" = "Merci fir Ären Don.";
 "payment.success.description" = "Är Ënnerstëtzung hëlleft, fir Wësse gratis an offline zougänglech ze halen.";
-"payment.donation_reason.title" = "Hëlleft eis, fir Kiwix- a ZIM-Fichieren um aktuelle Stand ze halen.";
+"payment.donation_reason.title" = "Hëlleft eis, fir Kiwix a Bicher um aktuelle Stand ze halen.";
 "download_service.error.client.cancelled" = "ofgebrach";
 "download_service.error.client.httpTooManyRedirects" = "ze vill HTTP-Viruleedungen";
 "download_service.error.client.resourceUnavailable" = "Ressource net disponibel";

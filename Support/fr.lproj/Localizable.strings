@@ -102,25 +102,34 @@
 "library_refresh_time.never" = "Jamais";
 "zim_file_cell.page_count" = "%@ pages";
 "zim_file_cell.media_count" = "%@ médias";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Le fichier Zim est manquant.";
 "hotspot.action.start_hotspot.title" = "Démarrer le point d’accès";
 "hotspot.action.stop_hotspot.title" = "Arrêter le point d’accès";
 "hotspot.settings.port_number" = "Numéro de port";
+// Fuzzy
 "hotspot.select_zim_files.message" = "Sélectionnez les fichiers ZIM pour démarrer votre service Hotspot.";
 "hotspot.settings.recommended_port_range" = "Le numéro de port réseau utilisé par le points d’accès, doit être compris entre %@ et %@";
 "hotspot.error.port_already_used_by_another_app_title" = "Le point d’accès ne peut pas être démarré car le port %@ est utilisé.";
 "hotspot.error.port_already_used_by_another_app_description" = "Pour résoudre ce problème, fermez l’application qui utilise ce port ou changez le numéro de port du point d’accès Kiwix dans les paramètres.";
+// Fuzzy
 "hotspot.server_full_explanation" = "Afin de pouvoir parcourir ces fichiers ZIM sur d’autres appareils, veuillez vous assurer que tous les appareils sont connectés au même point d'accès réseau ou WiFi.";
 "hotspot.server_active_warning" = "Le point d’accès reste actif uniquement lorsque l’application est lancée et en cours d’utilisation.";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "Afin de pouvoir parcourir ces fichiers ZIM sur d’autres appareils, veuillez vous assurer que tous les appareils sont connectés au même point d’accès WiFi.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Sélectionnez un fichier ZIM pour voir les détails";
 "library.zim_file_context.main_page.label" = "Page principale";
 "library.zim_file_context.random.label" = "Page au hasard";
 "library.zim_file_context.copy_url" = "Copier l’URL";
+// Fuzzy
 "zim_file_opened.overlay.no-zim-files-at-all.message" = "Aucun fichier ZIM trouvé.";
+// Fuzzy
 "zim_file_opened.overlay.no-available-zim-files.message" = "Aucun fichier ZIM disponible.";
+// Fuzzy
 "zim_file_opened.overlay.no-missing-zim-files.message" = "Aucun fichier ZIM manquant n'a été trouvé.";
 "zim_file_opened.toolbar.open.title" = "Ouvrir...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Ouvrir un fichier ZIM";
 "zim_file_opened.toolbar.filter.show_all" = "Tout afficher";
 "zim_file_opened.toolbar.filter.show_only_available" = "Afficher uniquement les disponibilités";
@@ -128,6 +137,7 @@
 "zim_file_opened.toolbar.sort_by.name" = "Trier par nom";
 "zim_file_opened.toolbar.sort_by.size" = "Trier par taille";
 "zim_file_catalog.fetching.message" = "Récupération du catalogue...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "Aucun fichier ZIM dans cette catégorie.";
 "zim_file_downloads.overlay.empty.message" = "Aucune tâche de téléchargement";
 "zim_file.list.name.text" = "Nom";
@@ -140,11 +150,15 @@
 "zim_file.action.reveal_in_finder.title" = "Révéler dans le Finder";
 "zim_file.action.toggle_cellular" = "Télécharger en utilisant le téléphone cellulaire";
 "zim_file.action.unlink.title" = "Délier";
+// Fuzzy
 "zim_file.action.unlink.message" = "Tous les articles mis en signet liés à ce fichier ZIM seront supprimés, mais le fichier d'origine restera en place.";
+// Fuzzy
 "zim_file.action.unlink.multi_title" = "Délier %@ fichiers ZIM";
+// Fuzzy
 "zim_file.action.unlink.multi_message" = "Tous les articles mis en signet liés à ces %@ fichiers ZIM seront supprimés, mais les fichiers d'origine resteront en place.";
 "zim_file.action.unlink.button.title" = "Délier";
 "zim_file.action.delete.title" = "Supprimer";
+// Fuzzy
 "zim_file.action.delete.message" = "Le fichier ZIM et tous les articles mis en favoris liés à ce fichier ZIM seront supprimés.";
 "zim_file.action.delete.button.title" = "Supprimer";
 "zim_file.action.download.title" = "Télécharger";
@@ -175,8 +189,10 @@
 "zim_file.download_task.action.pause" = "Pause";
 "zim_file.download_task.action.downloading" = "Téléchargement...";
 "zim_file.download_task.action.resume" = "Reprendre";
+// Fuzzy
 "service_worker_warning.label.description" = "Les fichiers Zim nécessitant des travailleurs de service ne sont pas pris en charge.";
 "multi.zim_files_selected.sidebar_title" = "Sélectionné(s)";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "Fichiers ZIM";
 "theme_settings.title" = "Thème";
 "theme_settings.option.dark" = "Sombre";
@@ -201,6 +217,7 @@
 "catalog_settings.auto_refresh.toggle" = "Actualisation automatique";
 "catalog_settings.header.text" = "Catalogue";
 "catalog_settings.footer.text" = "Lorsqu'il est activé, le catalogue de la bibliothèque sera actualisé automatiquement lorsqu'il sera obsolète.";
+// Fuzzy
 "backup_settings.toggle.title" = "Inclure les fichiers ZIM dans la sauvegarde";
 "backup_settings.header.text" = "Sauvegarde";
 "backup_settings.footer.text" = "Ne pas appliquer les fichiers ouverts sur place.";
@@ -237,6 +254,7 @@
 "download_mac_folder.error.save_failed" = "Impossible de définir le dossier de téléchargement. Veuillez réessayer.";
 "bookmark.navigation.title" = "Signets";
 "bookmark.overlay.empty.title" = "Aucun signet";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Aucun fichier ZIM ouvert";
 "search_result.zimfile.no_result.message" = "Aucun résultat";
 "search_result.zimfile.voice_over_count" = "Résultats trouvés : %@";
@@ -304,6 +322,7 @@
 "payment.error.description" = "Il y a eu un problème avec votre paiement. Veuillez réessayer.";
 "payment.error_already_subscribed.title" = "Vous avez déjà souscrit à une donation mensuelle";
 "payment.error_already_subscribed.description" = "Suivez les instructions du courriel que nous vous avons envoyé précédemment pour la mettre à jour.";
+// Fuzzy
 "payment.donation_reason.title" = "Aidez-nous à maintenir les fichiers Kiwix et ZIM à jour.";
 "payment.donation_cell.description" = "Pas de publicité, pas de traqueurs, financé par des dons";
 "payment.donation_is_encrypted" = "Votre don est crypté grâce au système de sécurité intégré d'Apple.";

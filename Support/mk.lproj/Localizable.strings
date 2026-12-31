@@ -88,6 +88,7 @@
 "flavor_tag.help.mini" = "достапен е само дел од текстот, веројатно првиот";
 "library_refresh_time.last" = "Штотуку";
 "library_refresh_time.never" = "Никогаш";
+// Fuzzy
 "zim_file_missing_indicator.help" = "ZIM-податотеката недостасува.";
 "hotspot.action.start_hotspot.title" = "Пушти пристапна точка";
 "hotspot.action.stop_hotspot.title" = "Запри пристапна точка";
@@ -95,16 +96,21 @@
 "hotspot.settings.recommended_port_range" = "Мрежната порта што ја користи пристапната точка, треба да биде помеѓу %@ и %@";
 "hotspot.error.port_already_used_by_another_app_title" = "Пристапната точка не може да се покрене бидејќи портата %@ е во употреба.";
 "hotspot.error.port_already_used_by_another_app_description" = "За да го поправите ова, затворете го прилогот што ја користи или сменете ја портата за пристапна точка во нагодувањата на Кивикс.";
+// Fuzzy
 "hotspot.server_full_explanation" = "За да ги прелистувате овие ZIM-податотеки на други уреди, сите уреди треба да бидат на иста безжична мрежа, или да се поврзани на вашата лична пристапна точка.";
 "hotspot.server_active_warning" = "Пристапната точка останува активна само додека прилогот е отворен и во употреба.";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "За да ги прелистувате овие ZIM-податотеки на други уреди, сите тие треб да се на иста безжична мрежа.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Изберете ZIM-податотека за да ги видите поединостите";
 "library.zim_file_context.main_page.label" = "Главна страница";
 "library.zim_file_context.random.label" = "Случајна страница";
 "library.zim_file_context.copy_url" = "Прекопирај URL";
 "zim_file_opened.toolbar.open.title" = "Open...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Отвори ZIM-податотека";
 "zim_file_catalog.fetching.message" = "Го добивам каталогот ...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "Нема ZIM-податотека во оваа категорија.";
 "zim_file_downloads.overlay.empty.message" = "Нема задачи за преземање";
 "zim_file.list.name.text" = "Име";
@@ -118,6 +124,7 @@
 "zim_file.action.unlink.title" = "Тргни врска";
 // Fuzzy
 "zim_file.action.unlink.message" = "Сите обележани статии поврзани со оваа ZIM-податотека ќе бидат избришани, но изворната податотека ќе остане.";
+// Fuzzy
 "zim_file.action.unlink.multi_title" = "Тргни врски од %@ ZIM-податотеки";
 // Fuzzy
 "zim_file.action.unlink.multi_message" = "Сите обележани статии поврзани со овие %@ ZIM-податотеки ќе бидат избришани, но изворните податотеки ќе останат.";
@@ -153,8 +160,10 @@
 "zim_file.download_task.action.pause" = "Запри";
 "zim_file.download_task.action.downloading" = "Преземам...";
 "zim_file.download_task.action.resume" = "Продолжи";
+// Fuzzy
 "service_worker_warning.label.description" = "Не се поддржани ZIM-податотеки што бараат застапнички служби.";
 "multi.zim_files_selected.sidebar_title" = "Избрано";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "ZIM-податотеки";
 "theme_settings.title" = "Изглед";
 "theme_settings.option.dark" = "Темен";
@@ -179,6 +188,7 @@
 "catalog_settings.auto_refresh.toggle" = "Автоподнова";
 "catalog_settings.header.text" = "Каталог";
 "catalog_settings.footer.text" = "Кога е овозможен, библиотечниот каталог ќе биде автоматски подновуван кога ќе застари.";
+// Fuzzy
 "backup_settings.toggle.title" = "Вклучи ZIM-податотеки во резервата";
 "backup_settings.header.text" = "Резерва";
 "backup_settings.footer.text" = "Не важи за податотеки отворени на лице место.";
@@ -207,6 +217,7 @@
 "settings.about.button.license" = "ГНУ-ова општа јавна лиценца в. 3";
 "bookmark.navigation.title" = "Обележани";
 "bookmark.overlay.empty.title" = "Нема обележани";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Нема отворена ZIM-податотека";
 "search_result.zimfile.no_result.message" = "Не најдов ништо";
 "search_result.sidebar.button.remove" = "Отстрани";

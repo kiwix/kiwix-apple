@@ -74,7 +74,9 @@
 "flavor_tag.help.mini" = "Juzu'in rubutu ne kawai yaka samuwa, tayiyu da  farkon sashi";
 "library_refresh_time.last" = "Yanxu yanxu";
 "library_refresh_time.never" = "Ba a taɓa yin hakan ba";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Fayil ɗin Zim ya ɓace.";
+// Fuzzy
 "hotspot.server_full_explanation" = "Don bincika waɗannan fayilolin ZIM akan wasu na'urori, tabbatar da cewa duk na'urorin suna kan hanyar sadarwar WiFi iri ɗaya ko kuma an haɗa su zuwa Keɓaɓɓen Hotspot.";
 // Fuzzy
 "library.zim_file_details.side_panel.message" = "Zabi fayil din zim dan ganin cikakken bayani";
@@ -82,7 +84,9 @@
 "library.zim_file_context.random.label" = "Shafin bazuwar";
 "library.zim_file_context.copy_url" = "Kwafi URL";
 "zim_file_opened.toolbar.open.title" = "Bude..";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Bude fayil ɗin zim";
+// Fuzzy
 "zim_file_category.section.empty.message" = "Babu fayil ɗin zim a ƙarƙashin wannan rukunin";
 "zim_file_downloads.overlay.empty.message" = "Babu ayyukan zazzagewa";
 "zim_file.list.name.text" = "Suna";
@@ -123,6 +127,7 @@
 "zim_file.download_task.action.pause" = "Dakata";
 "zim_file.download_task.action.downloading" = "Ana saukewa...";
 "zim_file.download_task.action.resume" = "ci gaba";
+// Fuzzy
 "service_worker_warning.label.description" = "Fayilolin Zim da ke buƙatar ma'aikatan sabis ba su da tallafi.";
 "reading_settings.zoom.title" = "Shafin zoom";
 "reading_settings.zoom.reset.button" = "Sake saiti";
@@ -143,6 +148,7 @@
 "catalog_settings.auto_refresh.toggle" = "Wartsakewa auto";
 "catalog_settings.header.text" = "Katalog";
 "catalog_settings.footer.text" = "In an yarda, dakin karatun katalog zai wartsake otomatic in ya tashi a aiki";
+// Fuzzy
 "backup_settings.toggle.title" = "Haɗa fayilolin zim a madadin";
 "backup_settings.header.text" = "Ajiyayyen";
 "backup_settings.footer.text" = "Ba ya shafi fayilolin da aka buɗe a wurin.";
@@ -171,6 +177,7 @@
 "settings.about.button.license" = "Babban Lasisi na GNU v3";
 "bookmark.navigation.title" = " bukumaaki";
 "bookmark.overlay.empty.title" = "Babu Alamomi";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Babu buɗɗaɗen zim fayil";
 "search_result.zimfile.no_result.message" = "Babu sakamako";
 "search_result.sidebar.button.remove" = "Cire";

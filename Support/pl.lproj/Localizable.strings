@@ -59,6 +59,7 @@
 "library_refresh_time.last" = "Dopiero co";
 "library_refresh_time.never" = "Nigdy";
 "zim_file_cell.page_count" = "Liczba stron: %@";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Brak pliku Zim.";
 // Fuzzy
 "library.zim_file_details.side_panel.message" = "Wybierz plik zim, aby zobaczyć szczegóły";
@@ -110,6 +111,7 @@
 "catalog_settings.auto_refresh.toggle" = "Automatyczne odświeżanie";
 "catalog_settings.header.text" = "Katalog";
 "catalog_settings.footer.text" = "Gdy ta opcja jest włączona, katalog biblioteki będzie automatycznie odświeżany, jeśli będzie nieaktualny.";
+// Fuzzy
 "backup_settings.toggle.title" = "Dołącz pliki ZIM do kopii zapasowej";
 "backup_settings.header.text" = "Kopia zapasowa";
 "backup_settings.footer.text" = "Nie dotyczy plików otwieranych lokalnie.";

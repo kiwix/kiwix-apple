@@ -76,14 +76,18 @@
 "flavor_tag.help.mini" = "文章の一部のみ(多くの場合最初の段落)が利用可能です。";
 "library_refresh_time.last" = "今すぐ";
 "library_refresh_time.never" = "なし";
+// Fuzzy
 "zim_file_missing_indicator.help" = "ZIMファイルがありません。";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "詳細を参照したいZIMファイルを選択";
 "library.zim_file_context.main_page.label" = "メインページ";
 "library.zim_file_context.random.label" = "おまかせ表示";
 "library.zim_file_context.copy_url" = "URLをコピー";
 "zim_file_opened.toolbar.open.title" = "開く...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "ZIMファイルを開く";
 "zim_file_catalog.fetching.message" = "カタログを取得しています...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "このカテゴリーに ZIMファイルはありません。";
 "zim_file_downloads.overlay.empty.message" = "ダウンロード処理はありません";
 "zim_file.list.name.text" = "名前";
@@ -123,6 +127,7 @@
 "zim_file.download_task.action.pause" = "一時停止";
 "zim_file.download_task.action.downloading" = "ダウンロード中...";
 "zim_file.download_task.action.resume" = "再開";
+// Fuzzy
 "service_worker_warning.label.description" = "サービスワーカーを必要とするZIMファイルはサポート対象外です。";
 "reading_settings.zoom.title" = "ページズーム";
 "reading_settings.zoom.reset.button" = "リセット";
@@ -143,6 +148,7 @@
 "catalog_settings.auto_refresh.toggle" = "自動更新";
 "catalog_settings.header.text" = "カタログ";
 "catalog_settings.footer.text" = "有効にすると、新しいライブラリカタログに自動更新します。";
+// Fuzzy
 "backup_settings.toggle.title" = "バックアップにZIMファイルを含める";
 "backup_settings.header.text" = "バックアップ";
 "backup_settings.footer.text" = "その場でオープンしたファイルには適用されません。";
@@ -171,6 +177,7 @@
 "settings.about.button.license" = "GNU General Public License v3";
 "bookmark.navigation.title" = "ブックマーク";
 "bookmark.overlay.empty.title" = "ブックマークはありません";
+// Fuzzy
 "search_result.zimfile.empty.message" = "オープンしたZIMファイルはありません";
 "search_result.zimfile.no_result.message" = "結果なし";
 "search_result.sidebar.button.remove" = "削除";
