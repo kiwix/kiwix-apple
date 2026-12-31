@@ -67,8 +67,10 @@
 "hotspot.settings.recommended_port_range" = "د شبکې پيل گڼه چې د هاټسپاټ له خوا کارول کېږي، بايد د %@ او %@ تر منځ وي";
 "hotspot.error.port_already_used_by_another_app_title" = "هاټسپاټ نشي پيلېدای، ځکه چې پيل‌گن %@ کارېږي.";
 "hotspot.error.port_already_used_by_another_app_description" = "د اواري لپاره يې د دې په کارولو سره کاريال وتړئ يا په اوڼنو کې هاټسپاټ پيل‌گڼ بدل کړئ.";
+// Fuzzy
 "hotspot.server_full_explanation" = "نورو سولگرو کې د دې زيم دوتنو لټون لپاره، ځان ډاډه کړئ چې ټول وسايل يا په ورته وای فای بکې کې دي يا ستاسو شخصي هاټسپاټ سره نښلېدلې دي.";
 "hotspot.server_active_warning" = "ّهاټسپاټ يوازې کارنده پاتې کېږي؛ په داسې حال کې چې کاريال پرانېستی او کارېږي.";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "په نورو وسيلو کې د دې زيم دوتنو پلټلو لپاره ځان ډاډه کړئ چې ټول وسايل په ورته وای فای شبکې کې دي.";
 "zim_file.action.download.title" = "راکښته‌کول";
 // Fuzzy
@@ -82,8 +84,10 @@
 "zim_file.download_task.action.pause" = "درول‌شوی";
 "zim_file.download_task.action.downloading" = "راکښته‌کول...";
 "zim_file.download_task.action.resume" = "روانول";
+// Fuzzy
 "service_worker_warning.label.description" = "زيم دوتنې چې چوپړ کارگرو ته اړتيا لري، نه ملاتړ کېږي.";
 "multi.zim_files_selected.sidebar_title" = "ټاکلې";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "ZIM دوتنې";
 "theme_settings.title" = "پوښۍ";
 "theme_settings.option.dark" = "تياره";
@@ -110,6 +114,7 @@
 "settings.about.button.license" = "د GNU د ټولگړو خلکو منښتليک v3";
 "bookmark.navigation.title" = "کتاب‌‌نښې";
 "bookmark.overlay.empty.title" = "بې کتاب‌نښو";
+// Fuzzy
 "search_result.zimfile.empty.message" = "زيم دوتنه نه ده پرانېستل شوې";
 "welcome.grid.bookmarks.title" = "کتاب‌‌نښې";
 "enum.libray_tab_item.downloads" = "راکښته‌کونې";

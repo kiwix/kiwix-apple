@@ -83,25 +83,34 @@
 "library_refresh_time.never" = "Nikdy";
 "zim_file_cell.page_count" = "%@ strán";
 "zim_file_cell.media_count" = "%@ médií";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Súbor ZIM chýba.";
 "hotspot.action.start_hotspot.title" = "Spustiť hotspot";
 "hotspot.action.stop_hotspot.title" = "Zastaviť hotspot";
 "hotspot.settings.port_number" = "Číslo portu";
+// Fuzzy
 "hotspot.select_zim_files.message" = "Vyberte súbory ZIM na spustenie služby Hotspot.";
 "hotspot.settings.recommended_port_range" = "Sieťový port používaný hotspotom by mal byť medzi %@ a %@";
 "hotspot.error.port_already_used_by_another_app_title" = "Hotspot sa nedá spustiť, pretože port %@ sa už používa.";
 "hotspot.error.port_already_used_by_another_app_description" = "Vyriešite to zatvorením aplikácie, ktorá ho používa, alebo zmenou portu hotspotu Kiwix v nastaveniach.";
+// Fuzzy
 "hotspot.server_full_explanation" = "Ak chcete tieto súbory ZIM prehliadať na iných zariadeniach, uistite sa, že všetky zariadenia sú buď v tej istej sieti Wi-Fi, alebo pripojené k vášmu osobnému hotspotu.";
 "hotspot.server_active_warning" = "Hotspot zostáva aktívny iba počas toho, kým je aplikácia otvorená a používa sa.";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "Ak chcete tieto súbory ZIM prehliadať na iných zariadeniach, uistite sa, že všetky zariadenia sú v tej istej sieti Wi-Fi.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Vyberte súbor ZIM, aby ste videli podrobnosti";
 "library.zim_file_context.main_page.label" = "Hlavná stránka";
 "library.zim_file_context.random.label" = "Náhodná stránka";
 "library.zim_file_context.copy_url" = "Kopírovať URL";
+// Fuzzy
 "zim_file_opened.overlay.no-zim-files-at-all.message" = "Nenašli sa žiadne súbory ZIM.";
+// Fuzzy
 "zim_file_opened.overlay.no-available-zim-files.message" = "Nenašli sa žiadne dostupné súbory ZIM.";
+// Fuzzy
 "zim_file_opened.overlay.no-missing-zim-files.message" = "Nenašli sa žiadne chýbajúce súbory ZIM.";
 "zim_file_opened.toolbar.open.title" = "Otvoriť...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Otvoriť súbor ZIM";
 "zim_file_opened.toolbar.filter.show_all" = "Zobraziť všetko";
 "zim_file_opened.toolbar.filter.show_only_available" = "Zobraziť iba dostupné";
@@ -109,6 +118,7 @@
 "zim_file_opened.toolbar.sort_by.name" = "Zoradiť podľa názvu";
 "zim_file_opened.toolbar.sort_by.size" = "Zoradiť podľa veľkosti";
 "zim_file_catalog.fetching.message" = "Načítava sa katalóg ...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "V tejto kategórii nie je žiadny súbor ZIM.";
 "zim_file_downloads.overlay.empty.message" = "Žiadne sťahovacie úlohy";
 "zim_file.list.name.text" = "Názov";
@@ -121,11 +131,15 @@
 "zim_file.action.reveal_in_finder.title" = "Zobraziť vo Finderi";
 "zim_file.action.toggle_cellular" = "Sťahovať cez mobilné dáta";
 "zim_file.action.unlink.title" = "Zrušiť prepojenie";
+// Fuzzy
 "zim_file.action.unlink.message" = "Všetky stránky so záložkami prepojené s týmto súborom ZIM budú zmazané, ale pôvodný súbor zostane na svojom mieste.";
+// Fuzzy
 "zim_file.action.unlink.multi_title" = "Zrušiť prepojenie %@ súborov ZIM";
+// Fuzzy
 "zim_file.action.unlink.multi_message" = "Všetky stránky so záložkami prepojené s týmito súbormi ZIM (%@) budú zmazané, ale pôvodné súbory zostanú na svojom mieste.";
 "zim_file.action.unlink.button.title" = "Zrušiť prepojenie";
 "zim_file.action.delete.title" = "Zmazať";
+// Fuzzy
 "zim_file.action.delete.message" = "Súbor ZIM a všetky stránky so záložkami prepojené s týmto súborom ZIM budú zmazané.";
 "zim_file.action.delete.button.title" = "Zmazať";
 "zim_file.action.download.title" = "Stiahnuť";
@@ -156,8 +170,10 @@
 "zim_file.download_task.action.pause" = "Pozastaviť";
 "zim_file.download_task.action.downloading" = "Sťahuje sa...";
 "zim_file.download_task.action.resume" = "Pokračovať";
+// Fuzzy
 "service_worker_warning.label.description" = "Súbory ZIM vyžadujúce service workers nie sú podporované.";
 "multi.zim_files_selected.sidebar_title" = "Vybraté";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "súborov ZIM";
 "theme_settings.title" = "Motív";
 "theme_settings.option.dark" = "Tmavý";
@@ -182,6 +198,7 @@
 "catalog_settings.auto_refresh.toggle" = "Automatické obnovovanie";
 "catalog_settings.header.text" = "Katalóg";
 "catalog_settings.footer.text" = "Keď je zapnuté, katalóg knižnice sa automaticky obnoví, keď je zastaraný.";
+// Fuzzy
 "backup_settings.toggle.title" = "Zahrnúť súbory ZIM do zálohy";
 "backup_settings.header.text" = "Záloha";
 "backup_settings.footer.text" = "Neplatí pre súbory otvorené na mieste.";
@@ -218,6 +235,7 @@
 "download_mac_folder.error.save_failed" = "Nepodarilo sa nastaviť priečinok na sťahovanie. Skúste to znova.";
 "bookmark.navigation.title" = "Záložky";
 "bookmark.overlay.empty.title" = "Žiadne záložky";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Žiadny otvorený súbor ZIM";
 "search_result.zimfile.no_result.message" = "Žiadny výsledok";
 "search_result.zimfile.voice_over_count" = "Nájdené výsledky: %@";
@@ -284,6 +302,7 @@
 "payment.error.description" = "Pri vašej platbe sa vyskytol problém. Skúste to prosím znova.";
 "payment.error_already_subscribed.title" = "Už máte mesačný dar";
 "payment.error_already_subscribed.description" = "Na jeho aktualizáciu použite pokyny v e-maile, ktorý sme vám poslali skôr.";
+// Fuzzy
 "payment.donation_reason.title" = "Pomôžte nám udržiavať súbory Kiwix a ZIM aktuálne.";
 "payment.donation_cell.description" = "Bez reklám, bez sledovania, financované z darov";
 "payment.donation_is_encrypted" = "Váš dar je šifrovaný pomocou vstavaného zabezpečenia od spoločnosti Apple.";

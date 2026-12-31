@@ -90,6 +90,7 @@
 "flavor_tag.help.mini" = "Es ist nur ein Teil des Textes verfügbar, wahrscheinlich der erste Abschnitt";
 "library_refresh_time.last" = "Soeben";
 "library_refresh_time.never" = "Niemals";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Zim-Datei fehlt.";
 "hotspot.action.start_hotspot.title" = "Hotspot starten";
 "hotspot.action.stop_hotspot.title" = "Hotspot beenden";
@@ -97,16 +98,21 @@
 "hotspot.settings.recommended_port_range" = "Der vom Hotspot genutzte Netzwerkport sollte zwischen %@ und %@ liegen.";
 "hotspot.error.port_already_used_by_another_app_title" = "Der Hotspot kann nicht gestartet werden, da Port %@ belegt ist.";
 "hotspot.error.port_already_used_by_another_app_description" = "Um dies zu beheben, schließen Sie die App, die den Port verwendet, oder ändern Sie den Kiwix-Hotspot-Port in den Einstellungen.";
+// Fuzzy
 "hotspot.server_full_explanation" = "Um diese ZIM-Dateien auf anderen Geräten anzuzeigen, stellen Sie sicher, dass alle Geräte entweder auf demselben WiFi-Netzwerk oder mit Ihrem persönlichen Hotspot verbunden sind.";
 "hotspot.server_active_warning" = "Der Hotspot bleibt nur aktiv, solange die App geöffnet ist und verwendet wird.";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "Um diese ZIM-Dateien auf anderen Geräten zu durchsuchen, stellen Sie sicher, dass sich alle Geräte im selben WLAN-Netzwerk befinden.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Wähle eine ZIM-Datei aus, um Details zu sehen";
 "library.zim_file_context.main_page.label" = "Hauptseite";
 "library.zim_file_context.random.label" = "Zufällige Seite";
 "library.zim_file_context.copy_url" = "URL kopieren";
 "zim_file_opened.toolbar.open.title" = "Öffnen…";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Öffne eine ZIM-Datei";
 "zim_file_catalog.fetching.message" = "Katalog wird abgerufen ...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "Keine ZIM-Datei in dieser Kategorie.";
 "zim_file_downloads.overlay.empty.message" = "Keine ausstehenden Downloads";
 "zim_file.list.name.text" = "Name";
@@ -120,6 +126,7 @@
 "zim_file.action.unlink.title" = "Verknüpfung aufheben";
 // Fuzzy
 "zim_file.action.unlink.message" = "Alle mit dieser ZIM-Datei verknüpften Lesezeichen werden gelöscht, die Originaldatei bleibt jedoch erhalten.";
+// Fuzzy
 "zim_file.action.unlink.multi_title" = "%@ ZIM-Dateien entkoppeln";
 // Fuzzy
 "zim_file.action.unlink.multi_message" = "Alle mit diesen %@ ZIM-Dateien verknüpften Lesezeichen werden gelöscht; die Originaldateien bleiben jedoch erhalten.";
@@ -150,8 +157,10 @@
 "zim_file.download_task.action.pause" = "Pausieren";
 "zim_file.download_task.action.downloading" = "Herunterladen …";
 "zim_file.download_task.action.resume" = "Fortfahren";
+// Fuzzy
 "service_worker_warning.label.description" = "ZIM-Dateien, die Service Worker erfordern, werden nicht unterstützt.";
 "multi.zim_files_selected.sidebar_title" = "Ausgewählt";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "ZIM-Dateien";
 "theme_settings.title" = "Theme";
 "theme_settings.option.dark" = "Dunkel";
@@ -176,6 +185,7 @@
 "catalog_settings.auto_refresh.toggle" = "Automatisch aktualisieren";
 "catalog_settings.header.text" = "Katalog";
 "catalog_settings.footer.text" = "Wenn diese Option aktiviert ist, wird ein nicht aktueller Bibliothekskatalog automatisch aktualisiert.";
+// Fuzzy
 "backup_settings.toggle.title" = "Beziehe ZIM-Dateien ins Backup ein";
 "backup_settings.header.text" = "Backup";
 "backup_settings.footer.text" = "Gilt nicht für direkt geöffnete Dateien.";
@@ -204,6 +214,7 @@
 "settings.about.button.license" = "GNU General Public License v3";
 "bookmark.navigation.title" = "Lesezeichen";
 "bookmark.overlay.empty.title" = "Keine Lesezeichen";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Keine geöffnete ZIM-Datei";
 "search_result.zimfile.no_result.message" = "Keine Ergebnisse";
 "search_result.sidebar.button.remove" = "Entfernen";

@@ -59,19 +59,26 @@
 "library_refresh_time.last" = "Proprio adesso";
 "library_refresh_time.never" = "Mai";
 "zim_file_cell.page_count" = "%@ pagine";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Manca il file Zim.";
 "hotspot.action.start_hotspot.title" = "Avvia hotspot";
 "hotspot.action.stop_hotspot.title" = "Arresta hotspot";
 "hotspot.settings.port_number" = "Numero di porta";
+// Fuzzy
 "hotspot.server_full_explanation" = "Per esplorare questi file ZIM su altri dispositivi, assicurati che tutti i dispositivi siano sulla stessa rete WiFi o connessi al tuo hotspot personale.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Seleziona un file ZIM per vedere i dettagli";
 "library.zim_file_context.main_page.label" = "Pagina principale";
 "library.zim_file_context.random.label" = "Pagina a caso";
 "library.zim_file_context.copy_url" = "Copia l'URL";
+// Fuzzy
 "zim_file_opened.overlay.no-zim-files-at-all.message" = "Non sono stati trovati file ZIM.";
+// Fuzzy
 "zim_file_opened.overlay.no-available-zim-files.message" = "Non sono stati trovati file ZIM disponibili.";
+// Fuzzy
 "zim_file_opened.overlay.no-missing-zim-files.message" = "Non sono stati trovati file ZIM mancanti.";
 "zim_file_opened.toolbar.open.title" = "Apri...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Apri un file ZIM";
 "zim_file_opened.toolbar.filter.show_all" = "Mostra tutto";
 "zim_file_opened.toolbar.filter.show_only_available" = "Mostra solo disponibili";
@@ -79,6 +86,7 @@
 "zim_file_opened.toolbar.sort_by.name" = "Ordina per nome";
 "zim_file_opened.toolbar.sort_by.size" = "Ordina per dimensione";
 "zim_file_catalog.fetching.message" = "Recupero del catalogo in corso...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "Nessun file ZIM in questa categoria.";
 "zim_file_downloads.overlay.empty.message" = "Nessuna attività di download";
 "zim_file.list.name.text" = "Nome";
@@ -88,6 +96,7 @@
 "zim_file.list.content.text" = "Contenuto";
 "zim_file.action.locate.title" = "Localizza";
 "zim_file.action.open_main_page.title" = "Apri pagina principale";
+// Fuzzy
 "zim_file.action.unlink.multi_title" = "Scollega %@ file ZIM";
 "zim_file.action.unlink.button.title" = "Scollega";
 "zim_file.action.download.warning.message" = "Potrebbe non esserci spazio di archiviazione sufficiente per questo libro.";
@@ -101,6 +110,7 @@
 "zim_file.bool_info.details" = "Dettagli";
 "zim_file.download_task.action.downloading" = "Download in corso...";
 "zim_file.download_task.action.resume" = "Riprendi";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "File ZIM";
 "theme_settings.title" = "Tema";
 "theme_settings.option.dark" = "Scuro";
@@ -114,6 +124,7 @@
 "catalog_settings.refreshing.text" = "Aggiornamento...";
 "catalog_settings.refresh_now.button" = "Aggiorna ora";
 "catalog_settings.header.text" = "Catalogo";
+// Fuzzy
 "backup_settings.toggle.title" = "Includi i file ZIM nel backup";
 "settings.miscellaneous.navigation.about" = "Informazioni";
 "settings.selected_language.title" = "Lingue";
@@ -132,6 +143,7 @@
 "download_mac_folder.panel.message" = "Seleziona una cartella per i download ZIM";
 "download_mac_folder.error.title" = "Impossibile utilizzare questa cartella.";
 "bookmark.navigation.title" = "Segnalibri";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Nessun file ZIM aperto";
 "search_result.zimfile.no_result.message" = "Nessun risultato";
 "search_result.sidebar.button.remove" = "Rimuovi";

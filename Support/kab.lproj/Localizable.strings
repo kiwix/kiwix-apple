@@ -31,6 +31,7 @@
 "library.zim_file_context.main_page.label" = "Asebter agejdan";
 "library.zim_file_context.copy_url" = "Nɣel URL";
 "zim_file_opened.toolbar.open.title" = "Ldi...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Ldi afaylu ZIM";
 "zim_file.list.name.text" = "Isem";
 "zim_file.list.description.text" = "Aglam";

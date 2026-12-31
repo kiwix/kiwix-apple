@@ -57,12 +57,15 @@
 "download_task_cell.status.paused" = "Pausado";
 "library_refresh_time.last" = "Agora mesmo";
 "library_refresh_time.never" = "Nunca";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Está faltando o arquivo zim.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Selecione um arquivo ZIM para ver mais detalhes";
 "library.zim_file_context.main_page.label" = "Página principal";
 "library.zim_file_context.random.label" = "Página Aleatória";
 "library.zim_file_context.copy_url" = "Copiar URL";
 "zim_file_opened.toolbar.open.title" = "Abrir...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Abrir arquivo ZIM";
 "zim_file.list.name.text" = "Nome";
 "zim_file.list.description.text" = "Descrição";

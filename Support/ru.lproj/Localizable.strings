@@ -74,14 +74,18 @@
 "library_refresh_time.never" = "Никогда";
 "zim_file_cell.page_count" = "%@ страниц";
 "zim_file_cell.media_count" = "%@ медиафайлов";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Zim-файл отсутствует.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Выберите ZIM-файл, чтобы просмотреть подробности.";
 "library.zim_file_context.main_page.label" = "Заглавная страница";
 "library.zim_file_context.random.label" = "Случайная страница";
 "library.zim_file_context.copy_url" = "Скопировать URL-адрес";
 "zim_file_opened.toolbar.open.title" = "Открыть...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Открыть ZIM-файл";
 "zim_file_catalog.fetching.message" = "Загрузка каталога...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "В этой категории нет ZIM-файла.";
 "zim_file_downloads.overlay.empty.message" = "Нет задач по загрузке";
 "zim_file.list.name.text" = "Имя";
@@ -93,10 +97,13 @@
 "zim_file.action.reveal_in_finder.title" = "Показать в Finder";
 "zim_file.action.toggle_cellular" = "Загрузка через мобильный интернет";
 "zim_file.action.unlink.title" = "Отсоединить";
+// Fuzzy
 "zim_file.action.unlink.message" = "Все страницы с закладками, связанные с этим ZIM-файлом, будут удалены, но исходный файл останется на месте.";
+// Fuzzy
 "zim_file.action.unlink.multi_message" = "Все страницы с закладками, связанные с этими %@ ZIM-файлами, будут удалены, но исходный файл останется на месте.";
 "zim_file.action.unlink.button.title" = "Отсоединить";
 "zim_file.action.delete.title" = "Удалить";
+// Fuzzy
 "zim_file.action.delete.message" = "ZIM-файл и все страницы с закладками, связанные с этим ZIM-файлом, будут удалены.";
 "zim_file.action.delete.button.title" = "Удалить";
 "zim_file.action.download.title" = "Скачать";
@@ -122,6 +129,7 @@
 "zim_file.download_task.action.pause" = "Пауза";
 "zim_file.download_task.action.downloading" = "Загрузка...";
 "zim_file.download_task.action.resume" = "Продолжить";
+// Fuzzy
 "service_worker_warning.label.description" = "Файлы Zim, требующие сервисных работников, не поддерживаются.";
 "theme_settings.title" = "Тема";
 "theme_settings.option.dark" = "Тёмная";
@@ -146,6 +154,7 @@
 "catalog_settings.auto_refresh.toggle" = "Автообновление";
 "catalog_settings.header.text" = "Каталог";
 "catalog_settings.footer.text" = "Если эта опция включена, каталог библиотеки будет обновляться автоматически, если он устареет.";
+// Fuzzy
 "backup_settings.toggle.title" = "Включить ZIM-файлы в резервную копию";
 "backup_settings.header.text" = "Резервное копирование";
 "backup_settings.footer.text" = "Не применяется к файлам, открытым на месте.";
@@ -174,6 +183,7 @@
 "settings.about.button.license" = "GNU General Public License v3";
 "bookmark.navigation.title" = "Закладки";
 "bookmark.overlay.empty.title" = "Нет закладок";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Нет открытого ZIM-файла";
 "search_result.zimfile.no_result.message" = "Ничего не найдено";
 "search_result.sidebar.button.remove" = "Удалить";

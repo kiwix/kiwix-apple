@@ -72,14 +72,18 @@
 "flavor_tag.help.mini" = "doar un subset al textului este disponibil, probabil prima secțiune";
 "library_refresh_time.last" = "Chiar Acum";
 "library_refresh_time.never" = "Niciodată";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Fișierul Zim lipsește.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Selectați un fișier ZIM pentru a vedea detalii";
 "library.zim_file_context.main_page.label" = "Pagina Principală";
 "library.zim_file_context.random.label" = "Pagină Aleatorie";
 "library.zim_file_context.copy_url" = "Copiază URL";
 "zim_file_opened.toolbar.open.title" = "Deschide...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Deschide Fișierul Zim";
 "zim_file_catalog.fetching.message" = "Preia Catalogul...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "Niciun fișier ZIM în această categorie.";
 "zim_file_downloads.overlay.empty.message" = "Fără sarcini de descărcare";
 "zim_file.list.name.text" = "Nume";
@@ -120,6 +124,7 @@
 "zim_file.download_task.action.pause" = "Pauză";
 "zim_file.download_task.action.downloading" = "Descărcare...";
 "zim_file.download_task.action.resume" = "Reia";
+// Fuzzy
 "service_worker_warning.label.description" = "Fișierele zim care necesită lucrători de service nu sunt acceptate.";
 "reading_settings.zoom.title" = "Mărirea paginii";
 "reading_settings.zoom.reset.button" = "Resetează";
@@ -140,6 +145,7 @@
 "catalog_settings.auto_refresh.toggle" = "Auto reîmprospătare";
 "catalog_settings.header.text" = "Catalog";
 "catalog_settings.footer.text" = "Când este activat, catalogul bibliotecii va fi reîmprospătat automat când este învechit.";
+// Fuzzy
 "backup_settings.toggle.title" = "Includeți fișierele ZIM în backup";
 "backup_settings.header.text" = "Backup (copie de rezervă)";
 "backup_settings.footer.text" = "Nu se aplică fișierelor deschise pe loc.";
@@ -168,6 +174,7 @@
 "settings.about.button.license" = "Licența Publică Generală GNU v3";
 "bookmark.navigation.title" = "Semne de carte";
 "bookmark.overlay.empty.title" = "Nici un semn de carte";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Niciun fișier ZIM deschis";
 "search_result.zimfile.no_result.message" = "Fără rezultate";
 "search_result.sidebar.button.remove" = "Elimină";

@@ -82,6 +82,7 @@
 "flavor_tag.help.mini" = "solmente un parte del texto es disponibile, probabilemente le prime section";
 "library_refresh_time.last" = "Justo ora";
 "library_refresh_time.never" = "Nunquam";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Le file ZIM manca.";
 "hotspot.action.start_hotspot.title" = "Aperir puncto de accesso";
 "hotspot.action.stop_hotspot.title" = "Clauder puncto de accesso";
@@ -89,16 +90,21 @@
 "hotspot.settings.recommended_port_range" = "Le porto de rete usate per le puncto de accesso debe esser inter %@ e %@";
 "hotspot.error.port_already_used_by_another_app_title" = "Le puncto de accesso non pote initiar se perque le porto %@ es ja in uso.";
 "hotspot.error.port_already_used_by_another_app_description" = "Pro remediar isto, claude le app que lo usa o cambia le porto del puncto de accesso de Kiwix in le Parametros.";
+// Fuzzy
 "hotspot.server_full_explanation" = "Pro navigar iste files ZIM sur altere apparatos, assecura te que tote le dispositivos es o sur le mesme rete WiFi o connectite a tu puncto de accesso personal.";
 "hotspot.server_active_warning" = "Le puncto de accesso resta active solmente durante que le application es aperte e in uso.";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "Pro percurrer iste files ZIM sur altere apparatos, assecura te que tote le apparatos es connectite al mesme rete WiFi.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Selige un file ZIM pro vider detalios";
 "library.zim_file_context.main_page.label" = "Pagina principal";
 "library.zim_file_context.random.label" = "Pagina aleatori";
 "library.zim_file_context.copy_url" = "Copiar URL";
 "zim_file_opened.toolbar.open.title" = "Aperir…";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Aperir un file ZIM";
 "zim_file_catalog.fetching.message" = "Obtention del catalogo…";
+// Fuzzy
 "zim_file_category.section.empty.message" = "Necun file ZIM in iste categoria.";
 "zim_file_downloads.overlay.empty.message" = "Necun discargamento";
 "zim_file.list.name.text" = "Nomine";
@@ -110,11 +116,15 @@
 "zim_file.action.reveal_in_finder.title" = "Revelar in Finder";
 "zim_file.action.toggle_cellular" = "Discargar per rete mobile";
 "zim_file.action.unlink.title" = "Disligar";
+// Fuzzy
 "zim_file.action.unlink.message" = "Tote le paginas mittite in marcapaginas e ligate a iste file ZIM essera delite, ma le file original remanera in su loco.";
+// Fuzzy
 "zim_file.action.unlink.multi_title" = "Disligar %@ files ZIM";
+// Fuzzy
 "zim_file.action.unlink.multi_message" = "Tote le paginas mittite in marcapaginas e ligate a iste %@ files ZIM essera delite, ma le files original remanera in lor loco.";
 "zim_file.action.unlink.button.title" = "Disligar";
 "zim_file.action.delete.title" = "Deler";
+// Fuzzy
 "zim_file.action.delete.message" = "Le file ZIM e tote le paginas mittite in marcapaginas e ligate a iste file ZIM essera delite.";
 "zim_file.action.delete.button.title" = "Deler";
 "zim_file.action.download.title" = "Discargar";
@@ -144,8 +154,10 @@
 "zim_file.download_task.action.pause" = "Pausar";
 "zim_file.download_task.action.downloading" = "Discargamento…";
 "zim_file.download_task.action.resume" = "Reprender";
+// Fuzzy
 "service_worker_warning.label.description" = "Le files ZIM que require ‘service workers’ non es supportate.";
 "multi.zim_files_selected.sidebar_title" = "Seligite";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "Files ZIM";
 "theme_settings.title" = "Thema";
 "theme_settings.option.dark" = "Obscur";
@@ -170,6 +182,7 @@
 "catalog_settings.auto_refresh.toggle" = "Auto-refrescar";
 "catalog_settings.header.text" = "Catalogo";
 "catalog_settings.footer.text" = "Si es activate, le catalogo del bibliotheca essera refrescate automaticamente quando es obsolete.";
+// Fuzzy
 "backup_settings.toggle.title" = "Includer files ZIM in copia de reserva";
 "backup_settings.header.text" = "Copia de reserva";
 "backup_settings.footer.text" = "Non se applica al files aperite directemente.";
@@ -206,6 +219,7 @@
 "download_mac_folder.error.save_failed" = "Non poteva definir le dossier de discargamento. Tenta lo de novo.";
 "bookmark.navigation.title" = "Marcapaginas";
 "bookmark.overlay.empty.title" = "Necun marcapagina";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Necun file ZIM aperite";
 "search_result.zimfile.no_result.message" = "Nulle resultato";
 "search_result.sidebar.button.remove" = "Remover";

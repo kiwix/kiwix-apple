@@ -1,6 +1,7 @@
 // Messages for Hindi (हिन्दी)
 // Exported from translatewiki.net
 // Author: Abijeet Patro
+// Author: Shubhangi Shukla
 // Author: Suyash.dwivedi
 
 "common.dialog.button.open" = "खोलें";
@@ -27,7 +28,9 @@
 "download_task_cell.status.failed" = "विफल हुआ";
 "library_refresh_time.never" = "कभी नहीं";
 "library.zim_file_context.main_page.label" = "मुखपृष्ठ";
+"zim_file_opened.overlay.no-available-zim-files.message" = "कोई उपलब्ध पुस्तक नहीं मिली।";
 "zim_file_opened.toolbar.open.title" = "खोलें...";
+"zim_file_opened.toolbar.open.help" = "पुस्तक खोलें";
 "zim_file.list.name.text" = "नाम";
 "zim_file.list.description.text" = "विवरण";
 "zim_file.list.actions.text" = "क्रियाएँ";
@@ -44,10 +47,12 @@
 "zim_file.download_task.action.title.cancel" = "रद्द करें";
 "zim_file.download_task.action.failed" = "विफल हुआ";
 "zim_file.download_task.action.resume" = "दुबारा शुरू करें";
+"multi.zim_files_selected.description_count" = "पुस्तकें";
 "reading_settings.zoom.reset.button" = "रीसेट करें";
 "reading_settings.tab.reading" = "पढ़ना";
 "settings.navigation.title" = "सेटिंग्स";
 "library_settings.toggle.cellular" = "सेलुलर का उपयोग करके डाउनलोड करें";
+"backup_settings.toggle.title" = "बैकअप में पुस्तकें शामिल करें";
 "settings.miscellaneous.navigation.about" = "विवरण";
 "settings.selected_language.title" = "भाषाएँ";
 "language_selector.name.title" = "नाम";
@@ -58,6 +63,7 @@
 "settings.about.appverion.title" = "संस्करण";
 "settings.about.source.title" = "स्रोत";
 "bookmark.navigation.title" = "बुकमार्क";
+"search_result.zimfile.empty.message" = "कोई पुस्तक खुली नहीं है";
 "search_result.button.clear" = "खाली करें";
 "search_result.filter_hearder.button.none" = "कोई नहीं";
 "search_result.filter_hearder.button.all" = "सभी";
@@ -76,6 +82,7 @@
 "enum.libray_tab_item.library" = "पुस्तकालय";
 "enum.navigation_item.downloads" = "डाउनलोड";
 "enum.search_result_snippet_mode.disabled" = "अक्षम किया गया";
+"payment.donation_reason.title" = "Kiwix और पुस्तकों को अद्यतन रखने में हमारी सहायता करें।";
 "download_service.error.client.backgroundSessionInUseByAnotherProcess" = "बैकग्राउंड ट्रांसफ़र सेवा से संपर्क नहीं हो सका";
 "download_service.error.client.backgroundSessionWasDisconnected" = "बैकग्राउंड ट्रांसफ़र सेवा से कनेक्शन अनुपलब्ध हो गया";
 "download_service.error.client.cancelled" = "रद्द";

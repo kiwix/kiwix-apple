@@ -85,10 +85,13 @@
 "library_refresh_time.never" = "أبداً";
 "zim_file_cell.page_count" = "صفحات %@";
 "zim_file_cell.media_count" = "%@ الوسائط";
+// Fuzzy
 "zim_file_missing_indicator.help" = "ملف زيم مفقود";
 "zim_file.action.reveal_in_finder.title" = "كشف في الباحث";
+// Fuzzy
 "zim_file.action.unlink.message" = "ستُحذف جميع المقالات المرجعية المرتبطة بهذا الملف، ما عدا الملف الأصلي الذي سيبقى في مكانه.";
 "zim_file.action.unlink.button.title" = "إلغاء الرابط";
+// Fuzzy
 "zim_file.action.delete.message" = "سيتم حذف ملف ZIM وجميع الصفحات المرجعية المرتبطة بهذا الملف.";
 // Fuzzy
 "zim_file.action.download.warning.title" = "تحذير عن مساحة القرص {تحذير مساحة القرص منخفضة} {انتبه مساحة القرص منخفضة}";
@@ -103,8 +106,10 @@
 "zim_file.download_task.action.pause" = "إيقاف مؤقت";
 "zim_file.download_task.action.downloading" = "جارٍ التنزيل...";
 "zim_file.download_task.action.resume" = "استئناف";
+// Fuzzy
 "service_worker_warning.label.description" = "ملفات ZIM التي تتطلب مشغلي الخدمات غير مدعومة.";
 "multi.zim_files_selected.sidebar_title" = "المختار";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "ملفات ZIM";
 "theme_settings.title" = "المظهر";
 "theme_settings.option.dark" = "داكن";

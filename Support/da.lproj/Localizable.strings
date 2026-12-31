@@ -89,6 +89,7 @@
 "flavor_tag.help.mini" = "kun en delmængde af teksten er tilgængelig, sandsynligvis den første del";
 "library_refresh_time.last" = "Netop Nu";
 "library_refresh_time.never" = "Aldrig";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Zim-fil mangler.";
 "hotspot.action.start_hotspot.title" = "Start Hotspot";
 "hotspot.action.stop_hotspot.title" = "Stop Hotspot";
@@ -96,16 +97,21 @@
 "hotspot.settings.recommended_port_range" = "Netværksporten, der bruges af hotspottet, skal være mellem %@ og %@";
 "hotspot.error.port_already_used_by_another_app_title" = "Hotspottet kan ikke starte, fordi port %@ er i brug.";
 "hotspot.error.port_already_used_by_another_app_description" = "For at løse dette skal du lukke appen, der bruger den, eller ændre Kiwix Hotspot-porten i indstillingerne.";
+// Fuzzy
 "hotspot.server_full_explanation" = "For at gennemse disse ZIM-filer på andre enheder skal du sørge for, at alle enheder enten er på det samme WiFi-netværk eller har forbindelse til dit personlige hotspot.";
 "hotspot.server_active_warning" = "Hotspottet forbliver kun aktivt, mens appen er åben og i brug.";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "For at gennemse disse ZIM-filer på andre enheder skal du sørge for, at alle enheder er på det samme WiFi-netværk.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Vælg en ZIM-fil for at se detaljer";
 "library.zim_file_context.main_page.label" = "Forside";
 "library.zim_file_context.random.label" = "Tilfældig Side";
 "library.zim_file_context.copy_url" = "Kopiér URL";
 "zim_file_opened.toolbar.open.title" = "Åben...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Åbn en ZIM-fil";
 "zim_file_catalog.fetching.message" = "Henter Katalog ...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "Ingen ZIM-fil i denne kategori.";
 "zim_file_downloads.overlay.empty.message" = "Ingen downloadopgaver";
 "zim_file.list.name.text" = "Navn";
@@ -119,6 +125,7 @@
 "zim_file.action.unlink.title" = "Fjern link";
 // Fuzzy
 "zim_file.action.unlink.message" = "Alle bogmærkede artikler, der er linket til denne ZIM-fil, vil blive slettet, men den originale fil forbliver på plads.";
+// Fuzzy
 "zim_file.action.unlink.multi_title" = "Fjern linket til %@ ZIM-filer";
 // Fuzzy
 "zim_file.action.unlink.multi_message" = "Alle bogmærkede artikler, der er linket til disse %@ ZIM-filer, vil blive slettet, men de originale filer vil forblive på deres plads.";
@@ -154,8 +161,10 @@
 "zim_file.download_task.action.pause" = "Pause";
 "zim_file.download_task.action.downloading" = "Downloader...";
 "zim_file.download_task.action.resume" = "Genoptag";
+// Fuzzy
 "service_worker_warning.label.description" = "Zim-filer, der kræver service workers, understøttes ikke.";
 "multi.zim_files_selected.sidebar_title" = "Valgt";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "ZIM-filer";
 "theme_settings.title" = "Tema";
 "theme_settings.option.dark" = "Mørkt";
@@ -178,6 +187,7 @@
 "catalog_settings.refresh_now.button" = "Opdater Nu";
 "catalog_settings.auto_refresh.toggle" = "Automatisk opdatering";
 "catalog_settings.header.text" = "Katalog";
+// Fuzzy
 "backup_settings.toggle.title" = "Inkluder ZIM-filer i sikkerhedskopien";
 "backup_settings.header.text" = "Backup";
 "backup_settings.footer.text" = "Gælder ikke for filer, der åbnes på stedet.";
@@ -206,6 +216,7 @@
 "settings.about.button.license" = "GNU General Public License v3";
 "bookmark.navigation.title" = "Bogmærker";
 "bookmark.overlay.empty.title" = "Ingen bogmærker";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Ingen åbnet ZIM-fil";
 "search_result.zimfile.no_result.message" = "Ingen resultater";
 "search_result.sidebar.button.remove" = "Fjern";

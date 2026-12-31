@@ -39,6 +39,8 @@
 "common.button.copied" = "Kopierad";
 "common.button.share" = "Dela";
 "common.button.share_as_pdf" = "Dela som PDF";
+"common.button.abort" = "Avbryt";
+"common.button.storage" = "Lagring";
 "common.search" = "Sök";
 "common.search.inpage" = "Sök i sida";
 "common.find_next" = "Hitta text";
@@ -89,25 +91,34 @@
 "library_refresh_time.never" = "Aldrig";
 "zim_file_cell.page_count" = "%@ sidor";
 "zim_file_cell.media_count" = "%@ media";
+// Fuzzy
 "zim_file_missing_indicator.help" = "Zim-fil saknas.";
 "hotspot.action.start_hotspot.title" = "Starta Hotspot";
 "hotspot.action.stop_hotspot.title" = "Stoppa Hotspot";
 "hotspot.settings.port_number" = "Portnummer";
+// Fuzzy
 "hotspot.select_zim_files.message" = "Välj ZIM-filer för att påbörja din Hotspot-tjänst.";
 "hotspot.settings.recommended_port_range" = "Nätverksporten som används av Hotspoten ska vara mellan %@ och %@";
 "hotspot.error.port_already_used_by_another_app_title" = "Hotspot kan inte starta eftersom port %@ används.";
 "hotspot.error.port_already_used_by_another_app_description" = "För att åtgärda detta, stäng appen som använder den eller ändra Kiwix Hotspot-porten i inställningarna.";
+// Fuzzy
 "hotspot.server_full_explanation" = "För att bläddra bland dessa ZIM-filer på andra enheter, se till att alla enheter antingen är på samma WiFi-nätverk eller anslutna till din personliga Hotspot.";
 "hotspot.server_active_warning" = "Hotspotten är bara aktiv medan appen är öppen och används.";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "För att bläddra bland dessa ZIM-filer på andra enheter, se till att alla enheter är anslutna till samma WiFi-nätverk.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "Välj en ZIM-fil för att se information";
 "library.zim_file_context.main_page.label" = "Huvudsida";
 "library.zim_file_context.random.label" = "Slumpsida";
 "library.zim_file_context.copy_url" = "Kopiera webbadress";
+// Fuzzy
 "zim_file_opened.overlay.no-zim-files-at-all.message" = "Inga ZIM-filer hittades.";
+// Fuzzy
 "zim_file_opened.overlay.no-available-zim-files.message" = "Inga tillgängliga ZIM-filer hittades.";
+// Fuzzy
 "zim_file_opened.overlay.no-missing-zim-files.message" = "Inga saknade ZIM-filer hittades.";
 "zim_file_opened.toolbar.open.title" = "Öppna...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "Öppna en ZIM-fil";
 "zim_file_opened.toolbar.filter.show_all" = "Visa alla";
 "zim_file_opened.toolbar.filter.show_only_available" = "Visa endast tillgängliga";
@@ -115,6 +126,7 @@
 "zim_file_opened.toolbar.sort_by.name" = "Sortera efter namn";
 "zim_file_opened.toolbar.sort_by.size" = "Sortera efter storlek";
 "zim_file_catalog.fetching.message" = "Hämtar katalog...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "Ingen ZIM-fil under denna kategori.";
 "zim_file_downloads.overlay.empty.message" = "Inga nedladdningsuppgifter";
 "zim_file.list.name.text" = "Namn";
@@ -127,18 +139,24 @@
 "zim_file.action.reveal_in_finder.title" = "Upptäck i Finder";
 "zim_file.action.toggle_cellular" = "Ladda ned med mobildata";
 "zim_file.action.unlink.title" = "Ta bort länk";
+// Fuzzy
 "zim_file.action.unlink.message" = "Alla bokmärkta sidor som är länkade till denna ZIM-fil kommer att raderas, men originalfilen kommer att finnas kvar.";
+// Fuzzy
 "zim_file.action.unlink.multi_title" = "Ta bort referensen till %@ ZIM-filer";
+// Fuzzy
 "zim_file.action.unlink.multi_message" = "Alla bokmärkta sidor som är länkade till dessa %@ ZIM-filer kommer att raderas, men originalfilerna kommer att finnas kvar.";
 "zim_file.action.unlink.button.title" = "Ta bort länk";
 "zim_file.action.delete.title" = "Radera";
+// Fuzzy
 "zim_file.action.delete.message" = "ZIM-filen och alla bokmärkta sidor som är länkade till denna ZIM-fil kommer att raderas.";
 "zim_file.action.delete.button.title" = "Radera";
 "zim_file.action.download.title" = "Ladda ned";
-// Fuzzy
-"zim_file.action.download.warning.title" = "Utrymmesvarning";
-// Fuzzy
-"zim_file.action.download.warning.message" = "Det kanske inte finns tillräckligt med utrymme på din enhet för den här ZIM-filen.";
+"zim_file.action.download.alert.title" = "Inte tillräckligt med tillgängligt lagringsutrymme";
+"zim_file.action.download.alert.message" = "Vi kan inte ladda ner den här boken";
+"zim_file.action.download.warning.title" = "Brist på tillgängligt lagringsutrymme";
+"zim_file.action.download.warning.message" = "Det kanske inte finns tillräckligt med lagringsutrymme för den här boken.";
+"zim_file.action.download.warning.free_storage" = "Tillgängligt lagringsutrymme: %@";
+"zim_file.action.download.warning.storage_required" = "Att laddas ner: %@";
 "zim_file.action.download.button.anyway" = "Ladda ned ändå";
 "zim_file.action.integrity_check.title" = "Kontrollera";
 "zim_file.action.integrity_recheck.title" = "Kontrollera igen";
@@ -162,8 +180,10 @@
 "zim_file.download_task.action.pause" = "Pausa";
 "zim_file.download_task.action.downloading" = "Laddar ned...";
 "zim_file.download_task.action.resume" = "Återuppta";
+// Fuzzy
 "service_worker_warning.label.description" = "Zim-filer som kräver servicearbetare stöds inte.";
 "multi.zim_files_selected.sidebar_title" = "Vald";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "ZIM-filer";
 "theme_settings.title" = "Tema";
 "theme_settings.option.dark" = "Mörkt";
@@ -188,6 +208,7 @@
 "catalog_settings.auto_refresh.toggle" = "Uppdatera automatiskt";
 "catalog_settings.header.text" = "Katalog";
 "catalog_settings.footer.text" = "När den är aktiverad uppdateras bibliotekskatalogen automatiskt när den är föråldrad.";
+// Fuzzy
 "backup_settings.toggle.title" = "Inkludera ZIM-filer i säkerhetskopian";
 "backup_settings.header.text" = "Säkerhetskopiering";
 "backup_settings.footer.text" = "Gäller inte filer som öppnas på plats.";
@@ -224,6 +245,7 @@
 "download_mac_folder.error.save_failed" = "Kunde inte ange nedladdningsmapp. Försök igen.";
 "bookmark.navigation.title" = "Bokmärken";
 "bookmark.overlay.empty.title" = "Inga bokmärken";
+// Fuzzy
 "search_result.zimfile.empty.message" = "Ingen öppnad ZIM-fil";
 "search_result.zimfile.no_result.message" = "Inga resultat";
 "search_result.zimfile.voice_over_count" = "Hittade resultat: %@";
@@ -262,10 +284,13 @@
 "enum.library_language_sorting_model.a-z" = "A-Ö";
 "enum.library_language_sorting_model.by_count" = "Efter antal";
 "enum.libray_tab_item.library" = "Bibliotek";
+"enum.libray_tab_item.explore" = "Utforska";
 "enum.libray_tab_item.downloads" = "Nedladdningar";
 "enum.navigation_item.reading" = "Läser";
 "enum.navigation_item.bookmarks" = "Bokmärken";
 "enum.navigation_item.new_tab" = "Ny flik";
+"enum.navigation_item.library" = "Bibliotek";
+"enum.navigation_item.explore" = "Utforska";
 "enum.navigation_item.downloads" = "Nedladdningar";
 "enum.navigation_item.settings" = "Inställningar";
 "enum.navigation_item.hotspot" = "Hotspot";
@@ -288,6 +313,7 @@
 "payment.error.description" = "Det har uppstått ett problem med din betalning. Försök igen.";
 "payment.error_already_subscribed.title" = "Du har redan en månatlig donation";
 "payment.error_already_subscribed.description" = "Använd instruktionerna i e-postmeddelandet vi skickade tidigare för att uppdatera det.";
+// Fuzzy
 "payment.donation_reason.title" = "Hjälp oss hålla Kiwix och ZIM-filer uppdaterade.";
 "payment.donation_cell.description" = "Ingen reklam, inga spårare, finansierad av donationer";
 "payment.donation_is_encrypted" = "Din donation är krypterad med Apples inbyggda säkerhet.";

@@ -52,7 +52,9 @@
 "library.zim_file_context.random.label" = "ਬੇਤਰਤੀਬ ਸਫ਼ਾ";
 "library.zim_file_context.copy_url" = "URL ਨਕਲ ਕਰੋ";
 "zim_file_opened.toolbar.open.title" = "ਖੋਲ੍ਹੋ...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "ਇੱਕ ZIM ਫਾਈਲ ਖੋਲ੍ਹੋ";
+// Fuzzy
 "zim_file_category.section.empty.message" = "ਇਸ ਸ਼੍ਰੇਣੀ ਵਿੱਚ ਕੋਈ ZIM ਫਾਇਲ ਨਹੀਂ ਐ।";
 "zim_file_downloads.overlay.empty.message" = "ਕੋਈ ਉਤਾਰਾ ਕਾਰਜ ਨਹੀਂ ਹਨ";
 "zim_file.list.name.text" = "ਨਾਂ";
@@ -111,6 +113,7 @@
 "settings.about.build.title" = "ਬਣਤਰ";
 "settings.about.our_website.button" = "ਸਾਡੀ ਵੈੱਬਸਾਈਟ";
 "settings.about.source.title" = "ਸਰੋਤ";
+// Fuzzy
 "search_result.zimfile.empty.message" = "ਕੋਈ ZIM ਫਾਈਲ ਨਹੀਂ ਖੁੱਲ੍ਹੀ।";
 "search_result.zimfile.no_result.message" = "ਕੋਈ ਨਤੀਜਾ ਨਹੀਂ";
 "search_result.sidebar.button.remove" = "ਹਟਾਓ";

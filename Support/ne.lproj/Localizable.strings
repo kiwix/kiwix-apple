@@ -84,25 +84,34 @@
 "library_refresh_time.never" = "कहिल्यै पनि होइन";
 "zim_file_cell.page_count" = "%@ पृष्ठहरू";
 "zim_file_cell.media_count" = "%@ मिडिया";
+// Fuzzy
 "zim_file_missing_indicator.help" = "जिम फाइल हराइरहेको छ ।";
 "hotspot.action.start_hotspot.title" = "हटस्पट सुरु गर्नुहोस्";
 "hotspot.action.stop_hotspot.title" = "हटस्पट रोक्नुहोस्";
 "hotspot.settings.port_number" = "पोर्ट नम्बर";
+// Fuzzy
 "hotspot.select_zim_files.message" = "तपाईँको हटस्पट सेवा सुरु गर्न ZIM फाइलहरू चयन गर्नुहोस् ।";
 "hotspot.settings.recommended_port_range" = "हटस्पटद्वारा प्रयोग गरिएको नेटवर्क पोर्ट %@ र %@ को बीचमा हुनुपर्छ";
 "hotspot.error.port_already_used_by_another_app_title" = "हटस्पट सुरु गर्न सकिँदैन किनभने पोर्ट %@ प्रयोगमा छ ।";
 "hotspot.error.port_already_used_by_another_app_description" = "यसलाई ठीक गर्न, यसलाई प्रयोग गरेर अनुप्रयोग बन्द गर्नुहोस् वा सेटिङहरूमा किविक्स हटस्पट पोर्ट परिवर्तन गर्नुहोस्।";
+// Fuzzy
 "hotspot.server_full_explanation" = "अन्य यन्त्रहरूमा यी ZIM फाइलहरू ब्राउज गर्न, सबै यन्त्रहरू या त उही WiFi नेटवर्कमा छन् वा तपाईँको व्यक्तिगत हटस्पटमा जडान गरिएको छ भनी निश्चित गर्नुहोस्।";
 "hotspot.server_active_warning" = "अनुप्रयोग खुला र प्रयोगमा रहँदा मात्र हटस्पट सक्रिय रहन्छ।";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "अन्य यन्त्रहरूमा यी ZIM फाइलहरू ब्राउज गर्न, सबै यन्त्रहरू एउटै WiFi नेटवर्कमा छन् भनी निश्चित गर्नुहोस्।";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "विवरण हेर्नका लागि ZIM फाइल चयन गर्नुहोस्";
 "library.zim_file_context.main_page.label" = "मुख्य पृष्ठ";
 "library.zim_file_context.random.label" = "अनियमित पृष्ठ";
 "library.zim_file_context.copy_url" = "URL प्रतिलिपि गर्नुहोस्";
+// Fuzzy
 "zim_file_opened.overlay.no-zim-files-at-all.message" = "ZIM फाइल फेला परेन ।";
+// Fuzzy
 "zim_file_opened.overlay.no-available-zim-files.message" = "उपलब्ध ZIM फाइल फेला परेन ।";
+// Fuzzy
 "zim_file_opened.overlay.no-missing-zim-files.message" = "हराइरहेको ZIM फाइल फेला परेन ।";
 "zim_file_opened.toolbar.open.title" = "खोल्नुहोस्...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "ZIM फाइल खोल्नुहोस्";
 "zim_file_opened.toolbar.filter.show_all" = "सबै देखाउनुहोस्";
 "zim_file_opened.toolbar.filter.show_only_available" = "उपलब्ध मात्र देखाउनुहोस्";
@@ -110,6 +119,7 @@
 "zim_file_opened.toolbar.sort_by.name" = "नाम अनुसार क्रमबद्ध गर्नुहोस्";
 "zim_file_opened.toolbar.sort_by.size" = "साइज अनुसार क्रमबद्ध गर्नुहोस्";
 "zim_file_catalog.fetching.message" = "विवरणिका तान्दैछ ...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "यो श्रेणी अन्तर्गत कुनै ZIM फाइल छैन ।";
 "zim_file_downloads.overlay.empty.message" = "कुनै डाउनलोड कार्य छैन";
 "zim_file.list.name.text" = "नाम";
@@ -122,11 +132,15 @@
 "zim_file.action.reveal_in_finder.title" = "Finder मा प्रकट गर्नुहोस्";
 "zim_file.action.toggle_cellular" = "सेलुलर प्रयोग गरेर डाउनलोड गर्नुहोस्";
 "zim_file.action.unlink.title" = "कडी हटाउने";
+// Fuzzy
 "zim_file.action.unlink.message" = "यस ZIM फाइलसँग जोडिएका सबै पुस्तकचिनो भएका पृष्ठहरू मेटिनेछन्, तर मौलिक फाइल आफ्नो स्थानमा रहनेछ ।";
+// Fuzzy
 "zim_file.action.unlink.multi_title" = "%@ ZIM फाइलहरू लिङ्कबाट हटाउनुहोस्";
+// Fuzzy
 "zim_file.action.unlink.multi_message" = "यी %@ ZIM फाइलहरूसँग लिङ्क भएका सबै पुस्तकचिनो भएका पृष्ठहरू मेटिनेछन्, तर मौलिक फाइलहरू आफ्नो स्थानमा रहनेछन् ।";
 "zim_file.action.unlink.button.title" = "कडी हटाउने";
 "zim_file.action.delete.title" = "मेट्नुहोस्";
+// Fuzzy
 "zim_file.action.delete.message" = "ZIM फाइल र यस ZIM फाइलसँग जोडिएका सबै पुस्तकचिनो भएका पृष्ठहरू मेटिनेछन् ।";
 "zim_file.action.delete.button.title" = "मेट्नुहोस्";
 "zim_file.action.download.title" = "डाउनलोड गर्नुहोस्";
@@ -157,8 +171,10 @@
 "zim_file.download_task.action.pause" = "पज गर्नुहोस्";
 "zim_file.download_task.action.downloading" = "डाउनलोड हुँदैछ...";
 "zim_file.download_task.action.resume" = "पुन: निरन्तरता गर्नुहोस्";
+// Fuzzy
 "service_worker_warning.label.description" = "सेवा कामदारहरू आवश्यक पर्ने जिम फाइलहरू समर्थित छैनन् ।";
 "multi.zim_files_selected.sidebar_title" = "चयन गरिएको";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "ZIM फाइलहरू";
 "theme_settings.title" = "विषयवस्तु";
 "theme_settings.option.dark" = "गाढा";
@@ -183,6 +199,7 @@
 "catalog_settings.auto_refresh.toggle" = "स्वतः ताजा पार्नुहोस्";
 "catalog_settings.header.text" = "विवरणिका";
 "catalog_settings.footer.text" = "सक्षम पारिएमा, पुस्तकालय विवरणिका म्याद समाप्त भएको बेलामा स्वचालित रूपमा ताजा हुनेछ ।";
+// Fuzzy
 "backup_settings.toggle.title" = "जगेडामा ZIM फाइलहरू समावेश गर्नुहोस्";
 "backup_settings.header.text" = "जगेडा";
 "backup_settings.footer.text" = "स्थानमा खोलिएका फाइलहरूमा लागू हुँदैन ।";
@@ -219,6 +236,7 @@
 "download_mac_folder.error.save_failed" = "डाउनलोड फोल्डर सेट गर्न सकिएन । फेरि प्रयास गर्नुहोस् ।";
 "bookmark.navigation.title" = "पुस्तकचिनोहरू";
 "bookmark.overlay.empty.title" = "पुस्तकचिनो छैन";
+// Fuzzy
 "search_result.zimfile.empty.message" = "ZIM फाइल खोलिएको छैन";
 "search_result.zimfile.no_result.message" = "नतिजा छैन";
 "search_result.zimfile.voice_over_count" = "नतिजाहरू फेला पर्यो: %@";
@@ -288,6 +306,7 @@
 "payment.error.description" = "तपाईँको भुक्तानीमा समस्या भएको छ। कृपया फेरि प्रयास गर्नुहोस्।";
 "payment.error_already_subscribed.title" = "तपाईँसँग पहिले नै मासिक दान छ";
 "payment.error_already_subscribed.description" = "यसलाई अद्यावधिक गर्न हामीले पहिले पठाएको इमेलमा निर्देशनहरू प्रयोग गर्नुहोस्।";
+// Fuzzy
 "payment.donation_reason.title" = "हामीलाई किविक्स र जिम फाइलहरू अद्यावधिक राख्न मद्दत गर्नुहोस्।";
 "payment.donation_cell.description" = "कुनै विज्ञापनहरू छैनन्, कुनै ट्रयाकरहरू छैनन्, दानद्वारा वित्त पोषित";
 "payment.donation_is_encrypted" = "तपाईँको दान एप्पलको निर्मित सुरक्षासँग गुप्तिकरण गरिएको छ।";

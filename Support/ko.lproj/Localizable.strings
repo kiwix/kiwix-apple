@@ -90,25 +90,31 @@
 "library_refresh_time.never" = "없음";
 "zim_file_cell.page_count" = "문서 %@개";
 "zim_file_cell.media_count" = "미디어 %@개";
-"zim_file_missing_indicator.help" = "Zim 파일이 없습니다.";
+"zim_file_missing_indicator.help" = "책이 없습니다.";
 "hotspot.action.start_hotspot.title" = "핫스팟 시작";
 "hotspot.action.stop_hotspot.title" = "핫스팟 중지";
 "hotspot.settings.port_number" = "포트 번호";
-"hotspot.select_zim_files.message" = "핫스팟 서비스를 시작하려면 ZIM 파일을 선택하세요.";
+"hotspot.select_zim_files.message" = "핫스팟 서비스를 시작하려면 책을 선택하세요.";
 "hotspot.settings.recommended_port_range" = "핫스팟에서 사용하는 네트워크 포트는 %@에서 %@ 사이여야 합니다";
 "hotspot.error.port_already_used_by_another_app_title" = "포트 %@이(가) 사용 중이므로 핫스팟을 시작할 수 없습니다.";
 "hotspot.error.port_already_used_by_another_app_description" = "이 문제를 해결하려면 해당 앱을 종료하거나 설정에서 키윅스 핫스팟 포트를 변경하세요.";
-"hotspot.server_full_explanation" = "다른 기기에서 이러한 ZIM 파일을 탐색하려면 모든 기기가 동일한 Wi-Fi 네트워크에 연결되어 있거나 개인용 핫스팟에 연결되어 있는지 확인하세요.";
+"hotspot.server_full_explanation" = "다른 기기에서 이러한 책을 탐색하려면 모든 기기가 동일한 Wi-Fi 네트워크에 연결되어 있거나 개인용 핫스팟에 연결되어 있는지 확인하세요.";
 "hotspot.server_active_warning" = "핫스팟은 앱이 열려 있고 사용 중인 동안에만 활성화 상태를 유지합니다.";
+// Fuzzy
 "hotspot.server_wifi_only_explanation" = "다른 기기에서 이러한 ZIM 파일을 열람하려면 모든 기기가 동일한 Wi-Fi 네트워크에 연결되어 있는지 확인하세요.";
+// Fuzzy
 "library.zim_file_details.side_panel.message" = "상세 내용을 보려면 ZIM 파일을 선택하십시오";
 "library.zim_file_context.main_page.label" = "대문";
 "library.zim_file_context.random.label" = "임의의 문서";
 "library.zim_file_context.copy_url" = "URL 복사";
+// Fuzzy
 "zim_file_opened.overlay.no-zim-files-at-all.message" = "ZIM 파일이 없습니다.";
+// Fuzzy
 "zim_file_opened.overlay.no-available-zim-files.message" = "사용 가능한 ZIM 파일이 없습니다.";
+// Fuzzy
 "zim_file_opened.overlay.no-missing-zim-files.message" = "누락된 ZIM 파일이 없습니다.";
 "zim_file_opened.toolbar.open.title" = "열기...";
+// Fuzzy
 "zim_file_opened.toolbar.open.help" = "ZIM 파일 열기";
 "zim_file_opened.toolbar.filter.show_all" = "모두 보기";
 "zim_file_opened.toolbar.filter.show_only_available" = "사용 가능한 것만 보기";
@@ -116,6 +122,7 @@
 "zim_file_opened.toolbar.sort_by.name" = "이름순으로 정렬";
 "zim_file_opened.toolbar.sort_by.size" = "날짜순으로 정렬";
 "zim_file_catalog.fetching.message" = "카탈로그를 가져오는 중 ...";
+// Fuzzy
 "zim_file_category.section.empty.message" = "이 분류에 속하는 ZIM 파일이 없습니다.";
 "zim_file_downloads.overlay.empty.message" = "다운로드 작업 없음";
 "zim_file.list.name.text" = "이름";
@@ -128,11 +135,15 @@
 "zim_file.action.reveal_in_finder.title" = "파인더에서 보기";
 "zim_file.action.toggle_cellular" = "휴대 전화를 이용하여 다운로드";
 "zim_file.action.unlink.title" = "링크 해제";
+// Fuzzy
 "zim_file.action.unlink.message" = "이 ZIM 파일에 연결된 모든 북마크된 문서는 삭제되지만 원본 파일은 그대로 유지됩니다.";
+// Fuzzy
 "zim_file.action.unlink.multi_title" = "%@개 ZIM 파일 연결 해제";
+// Fuzzy
 "zim_file.action.unlink.multi_message" = "이 %@개 ZIM 파일에 연결된 모든 북마크된 문서는 삭제되지만 원본 파일은 그대로 유지됩니다.";
 "zim_file.action.unlink.button.title" = "링크 해제";
 "zim_file.action.delete.title" = "삭제";
+// Fuzzy
 "zim_file.action.delete.message" = "ZIM 파일과 이 ZIM 파일에 연결된 모든 북마크된 문서가 삭제됩니다.";
 "zim_file.action.delete.button.title" = "삭제";
 "zim_file.action.download.title" = "다운로드";
@@ -165,8 +176,10 @@
 "zim_file.download_task.action.pause" = "일시 정지";
 "zim_file.download_task.action.downloading" = "다운로드 중...";
 "zim_file.download_task.action.resume" = "계속하기";
+// Fuzzy
 "service_worker_warning.label.description" = "서비스 워커가 필요한 Zim 파일은 지원하지 않습니다.";
 "multi.zim_files_selected.sidebar_title" = "선택됨";
+// Fuzzy
 "multi.zim_files_selected.description_count" = "ZIM 파일";
 "theme_settings.title" = "테마";
 "theme_settings.option.dark" = "다크";
@@ -191,6 +204,7 @@
 "catalog_settings.auto_refresh.toggle" = "자동 새로 고침";
 "catalog_settings.header.text" = "카탈로그";
 "catalog_settings.footer.text" = "이 기능을 활성화하면 도서관 목록이 최신 정보가 아닐 경우 자동으로 업데이트됩니다.";
+// Fuzzy
 "backup_settings.toggle.title" = "백업에 ZIM 파일 포함";
 "backup_settings.header.text" = "백업";
 "backup_settings.footer.text" = "파일을 제자리에서 열 때는 적용되지 않습니다.";
@@ -227,6 +241,7 @@
 "download_mac_folder.error.save_failed" = "다운로드 폴더를 설정할 수 없습니다. 다시 시도해 주세요.";
 "bookmark.navigation.title" = "북마크";
 "bookmark.overlay.empty.title" = "북마크 없음";
+// Fuzzy
 "search_result.zimfile.empty.message" = "열린 ZIM 파일이 없습니다";
 "search_result.zimfile.no_result.message" = "결과 없음";
 "search_result.zimfile.voice_over_count" = "검색 결과: %@";
@@ -294,6 +309,7 @@
 "payment.error.description" = "결제에 문제가 발생했습니다. 다시 시도해 주십시오.";
 "payment.error_already_subscribed.title" = "이미 월간 기부를 하는 중입니다";
 "payment.error_already_subscribed.description" = "앞서 보내드린 이메일의 안내에 따라 업데이트해 주세요.";
+// Fuzzy
 "payment.donation_reason.title" = "Kiwix와 ZIM 파일이 최신 상태로 유지될 수 있도록 도와주세요.";
 "payment.donation_cell.description" = "광고 없음, 추적 없음. 기부금으로 운영되고 있습니다";
 "payment.donation_is_encrypted" = "기부는 Apple의 내장 보안 기능으로 암호화됩니다.";
