@@ -134,7 +134,6 @@ final class WebViewController: UIViewController {
         fatalError("init(coder:) has not been implemented")
     }
 
-    @MainActor
     deinit {
         didScrollTask?.cancel()
     }
