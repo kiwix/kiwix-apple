@@ -43,6 +43,7 @@ final class DownloadService {
         configuration.allowsCellularAccess = true
         configuration.isDiscretionary = false
         configuration.sessionSendsLaunchEvents = true
+        configuration.requiresDNSSECValidation = true
         let operationQueue = OperationQueue()
         operationQueue.underlyingQueue = queue
         self.session = URLSession(

@@ -73,6 +73,7 @@ enum LibraryState {
         categories: CategoriesProtocol = CategoriesToLanguages(withDefaults: UDefaults()),
     ) {
         self.urlSession = urlSession
+        self.urlSession.configuration.requiresDNSSECValidation = true
         self.process = processFactory()
         self.defaults = defaults
         self.categories = categories
