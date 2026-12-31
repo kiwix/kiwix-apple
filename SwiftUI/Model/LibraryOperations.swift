@@ -67,10 +67,7 @@ struct LibraryOperations {
     /// Revalidate ZIM files from url bookmark data
     /// Marks all missing zimfiles in the DB
     @MainActor
-    static func reValidate(
-        context: NSManagedObjectContext = Database.shared.viewContext,
-        revalidateBookmark: ((Data, UUID) async throws -> Data?)? = nil
-    ) async {
+    static func reValidate() async {
         guard !isReValidating else {
             return
         }
@@ -79,14 +76,11 @@ struct LibraryOperations {
             isReValidating = false
         }
         var successCount = 0
+        let context = Database.shared.viewContext
         let request = ZimFile.fetchRequest(predicate: ZimFile.Predicate.isDownloaded())
 
         guard let zimFiles = try? context.fetch(request) else {
             return
-        }
-
-        let revalidate = revalidateBookmark ?? { data, fileID in
-            try await ZimFileService.shared.revalidate(fileURLBookmark: data, for: fileID)
         }
 
         for zimFile in zimFiles {
@@ -94,7 +88,7 @@ struct LibraryOperations {
 
             let downloadPath = zimFile.downloadURL?.absoluteString ?? "unknown"
             do {
-                if let data = try await revalidate(data, zimFile.fileID) {
+                if let data = try await ZimFileService.shared.revalidate(fileURLBookmark: data, for: zimFile.fileID) {
                     zimFile.fileURLBookmark = data
                 }
                 zimFile.isMissing = false
