@@ -84,7 +84,7 @@ struct LibraryOperations {
         }
 
         for zimFile in zimFiles {
-            guard let data = zimFile.fileURLBookmark else { return }
+            guard let data = zimFile.fileURLBookmark else { continue }
 
             let downloadPath = zimFile.downloadURL?.absoluteString ?? "unknown"
             do {
@@ -111,10 +111,8 @@ ZIM file cannot be opened: \(zimFile.name, privacy: .public) |\
 """)
             }
         }
-        await MainActor.run { 
-            if context.hasChanges {
-                try? context.save()
-            }
+        if context.hasChanges {
+            try? context.save()
         }
         Log.LibraryOperations.info(
             "Re-validated \(successCount, privacy: .public) out of \(zimFiles.count, privacy: .public) zim files"
