@@ -133,6 +133,11 @@ final class WebViewController: UIViewController {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+
+    @MainActor
+    deinit {
+        didScrollTask?.cancel()
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -174,9 +179,11 @@ final class WebViewController: UIViewController {
         // navigated to webView
         if !Brand.disableImmersiveReading, let parent {
             navController = parent.navigationController
-            didScrollTask = Task { @MainActor in
-                for await notif in NotificationCenter.default
-                    .notifications(named: .webViewDidScroll) where (notif.object as? WKWebView) === webView {
+            didScrollTask?.cancel()
+            didScrollTask = Task { @MainActor [weak self] in
+                for await notif in NotificationCenter.default.notifications(named: .webViewDidScroll) {
+                    guard !Task.isCancelled, let self else { return }
+                    guard (notif.object as? WKWebView) === webView else { continue }
                     switch notif.userInfo?["direction"] as? String {
                     case "up":
                         navController?.setNavigationBarHidden(false, animated: true)
