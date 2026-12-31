@@ -158,16 +158,14 @@ final class KiwixURLSchemeHandler: NSObject, WKURLSchemeHandler {
     }
 
     // MARK: Writing content
-    
+    @MainActor
     private func writeContent(
         to urlSchemeTask: WKURLSchemeTask,
         from dataStream: DataStream<URLContent>
     ) async throws {
         for try await urlContent in dataStream {
-            await MainActor.run {
-                guard isStartedFor(urlSchemeTask.hash) else { return }
-                urlSchemeTask.didReceive(urlContent.data)
-            }
+            guard isStartedFor(urlSchemeTask.hash) else { return }
+            urlSchemeTask.didReceive(urlContent.data)
         }
     }
 
