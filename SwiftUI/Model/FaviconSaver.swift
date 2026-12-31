@@ -21,8 +21,7 @@ import os
 final class FaviconSaver: @unchecked Sendable {
     
     static let shared = FaviconSaver()
-    private var store: [URL: Data] = [:]
-    private let lock = OSAllocatedUnfairLock()
+    private let store = OSAllocatedUnfairLock<[URL: Data]>(initialState: [:])
     private let subject = PassthroughSubject<Void, Never>()
     private var cancellable: AnyCancellable!
     
@@ -31,10 +30,12 @@ final class FaviconSaver: @unchecked Sendable {
             .debounce(for: .seconds(0.75), scheduler: RunLoop.main)
             .sink { [weak self] _ in
                 guard let self else { return }
-                let dictToSave = store
-                self.lock.withLock {
-                    self.store.removeAll()
+                let dictToSave = self.store.withLock { dict -> [URL: Data] in
+                    let snapshot = dict
+                    dict.removeAll()
+                    return snapshot
                 }
+                guard !dictToSave.isEmpty else { return }
                 Task {
                     await Self.bulkSaveToDB(dict: dictToSave)
                 }
@@ -42,11 +43,13 @@ final class FaviconSaver: @unchecked Sendable {
     }
     
     func saveData(_ data: Data, for url: URL) {
-        lock.withLock {
-            if store[url] == nil {
-                store[url] = data
-                subject.send(())
-            }
+        let shouldSend = store.withLock { dict -> Bool in
+            guard dict[url] == nil else { return false }
+            dict[url] = data
+            return true
+        }
+        if shouldSend {
+            subject.send(())
         }
     }
     
