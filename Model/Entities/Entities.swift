@@ -66,7 +66,7 @@ struct Language: Identifiable, Comparable {
 
     init?(code: String, count: Int) {
         guard let name = Locale.current.localizedString(forIdentifier: code),
-            count > 0 else { return nil }
+              count >= 0 else { return nil }
         self.code = code
         self.name = name
         self.count = count
