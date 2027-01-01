@@ -36,8 +36,7 @@ struct Email {
         let sharingService = NSSharingService(named: NSSharingService.Name.composeEmail)
         sharingService?.recipients = [address]
         sharingService?.subject = subject
-        let bodyItem = body.addingPercentEncoding(withAllowedCharacters: .alphanumerics)
-        sharingService?.perform(withItems: [bodyItem as Any])
+        sharingService?.perform(withItems: [body])
     }
 #else
     func create() {
@@ -55,7 +54,7 @@ struct Email {
     static func separator(count: Int = 1) -> String {
         assert(count > 0)
 #if os(macOS)
-        let newLine: String = "<br>"
+        let newLine: String = "\n"
 #else
         let newLine: String = "\r\n"
 #endif
