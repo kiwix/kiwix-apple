@@ -34,8 +34,8 @@ enum DownloadDiagnostics {
         guard let destinationURL = DownloadDestination.filePathFor(downloadURL: testURL) else {
             return
         }
-        if let tempDir = ProcessInfo().environment["TMPDIR"],
-           let tempDirURL = URL(string: tempDir) {
+        if let tempDir = ProcessInfo().environment["TMPDIR"] {
+            let tempDirURL = URL(fileURLWithPath: tempDir, isDirectory: true)
             let tempFileURL = tempDirURL.appendingPathComponent(testURL.lastPathComponent)
             let tempPath = tempFileURL.path(percentEncoded: false)
             let destinationPath = destinationURL.path(percentEncoded: false)

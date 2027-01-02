@@ -24,7 +24,7 @@ struct SessionRestoreTests {
 
     @Test
     func readSessionFromPathWithSpacesAndNonASCII() throws {
-        let dirName = "Kiwix Test Café \(UUID().uuidString)"
+        let dirName = "Kiwix Test Café 100% \(UUID().uuidString)"
         let dirURL = FileManager.default.temporaryDirectory
             .appending(path: dirName, directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: dirURL, withIntermediateDirectories: true)
