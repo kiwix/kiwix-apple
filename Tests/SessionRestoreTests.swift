@@ -31,10 +31,8 @@ struct SessionRestoreTests {
         defer { try? FileManager.default.removeItem(at: dirURL) }
 
         let sessionURL = dirURL.appending(path: "session.json", directoryHint: .notDirectory)
-        let frameJSON = try String(
-            decoding: JSONEncoder().encode(CGRect(x: 0, y: 0, width: 800, height: 600)),
-            as: UTF8.self
-        )
+        let frameData = try JSONEncoder().encode(CGRect(x: 0, y: 0, width: 800, height: 600))
+        let frameJSON = try #require(String(data: frameData, encoding: .utf8))
         let json = """
         [
           {
