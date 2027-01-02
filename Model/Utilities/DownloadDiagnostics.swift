@@ -30,38 +30,31 @@ enum DownloadDiagnostics {
     }
     
     static func testWritingAFile() {
-        let testURL = URL(string: "https://kiwix.org/diag.test")!
-        guard let destinationURL = DownloadDestination.filePathFor(downloadURL: testURL) else {
+        guard let folder = DownloadDestination.downloadLocalFolder() else { return }
+        guard let tempDir = ProcessInfo().environment["TMPDIR"] else {
+            Log.DownloadService.error("cannot access temp directory")
             return
         }
-        if let tempDir = ProcessInfo().environment["TMPDIR"] {
-            let tempDirURL = URL(fileURLWithPath: tempDir, isDirectory: true)
-            let tempFileURL = tempDirURL.appendingPathComponent(testURL.lastPathComponent)
-            let tempPath = tempFileURL.path(percentEncoded: false)
-            let destinationPath = destinationURL.path(percentEncoded: false)
-            if FileManager.default.fileExists(atPath: destinationPath) {
-                try? FileManager.default.removeItem(at: destinationURL)
-            }
-            
-            if FileManager.default.createFile(atPath: tempPath, contents: Data("test".utf8)) {
-                do {
-                    try FileManager.default.moveItem(atPath: tempPath, toPath: destinationPath)
-                    Log.DownloadService.notice("successfully moved test file to downloads folder")
-                    try FileManager.default.removeItem(at: destinationURL)
-                    Log.DownloadService.notice("successfully removed test file in downloads folder")
-                } catch {
-                    Log.DownloadService.error("""
-        moving temp file failed: \(error.localizedDescription, privacy: .public)
-        """)
-                }
-            } else {
-                Log.DownloadService.error("cannot write to temp directory")
-            }
-        } else {
-            Log.DownloadService.error("cannot access temp directory")
+        // Never overwrite an existing file in the user's Downloads folder.
+        let destination = folder.appendingPathComponent("kiwix-\(UUID().uuidString).test")
+        do {
+            try writeAndMoveTestFile(tempDir: tempDir, destination: destination)
+            Log.DownloadService.notice("successfully moved test file to downloads folder")
+            try FileManager.default.removeItem(at: destination)
+            Log.DownloadService.notice("successfully removed test file in downloads folder")
+        } catch {
+            Log.DownloadService.error("download file test failed: \(error.localizedDescription, privacy: .public)")
         }
     }
-    
+
+    static func writeAndMoveTestFile(tempDir: String, destination: URL) throws {
+        let source = URL(fileURLWithPath: tempDir, isDirectory: true)
+            .appendingPathComponent(destination.lastPathComponent)
+        try Data("test".utf8).write(to: source, options: .withoutOverwriting)
+        defer { try? FileManager.default.removeItem(at: source) }
+        try FileManager.default.moveItem(at: source, to: destination)
+    }
+
     private static func logPath(prefix: String, path: String) {
         let isWritable = FileManager.default.isWritableFile(atPath: path)
         Log.DownloadService.notice("""
