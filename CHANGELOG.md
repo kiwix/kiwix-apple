@@ -1,4 +1,6 @@
 # 3.21.0
+- FIX:
+    - Store the catalog eTag only once the catalog was saved, so a failed refresh is not reported as complete on the next one (#1920)
 
 # 3.20.0
 - NEW:
