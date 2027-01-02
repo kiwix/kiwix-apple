@@ -133,7 +133,7 @@ enum CategoryBy: Equatable {
         case .category(let category):
             return category.name
         case .search:
-            return LocalString.search_result_header_text
+            return LocalString.common_search
         }
     }
 }
